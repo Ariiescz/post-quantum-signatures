@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact path characterization of OptimalOTS DAG visited and evaluated sets: parent closure modulo disclosure",
+  "claim": "For every pinned OptimalOTS.Dag.Graph G and disclosure set A, G.Visited A v holds if and only if v is reachable from G.root by a parent chain whose every step leaves a node outside A (the final node v may itself lie in A), stated as Relation.ReflTransGen of the step relation w not in A and u in (G.kind w).parents. Hence v is in G.evaluated A if and only if v is so reachable and v is not in A; evaluated nodes are parent-closed modulo A (every parent of an evaluated node is disclosed or itself evaluated); every visited node satisfies v <= G.root in node order; and in every pinned Scheme, every evaluated node at every cut index is path-reachable from the root and is not a secret source. Zero custom definitions. This is a structural reachability law for the pinned DAG model, not a parameter set, so no (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) tuple is claimed and no FORS predicate is used.",
+  "novelty": "Searched on 2026-12-15: open research-base PRs (dag-visited-path, ReflTransGen Dag, visited ancestor disclosure and evaluated parent closure returned none; Visited path OptimalOTS returned only #615 shadowed disclosures), the upstream research branch (both dag-visited-path-exact slug paths 404), and the local merged research tree (no ReflTransGen visited-path statement). Nearest results differ: dag-disclosure-exact proves evaluated antitonicity, exact cost/revealBits differences, root membership and disjointness, with no path characterization or parent closure; #615 proves verifier read-set/shadowed-node pruning and malleability, not the reachability equivalence; wholewords-word-aligned (#1576) and the staged dag encode/decode law concern alignment and payload codec accounting, not the visited walk. The new step is the exact two-way identification of the inductive Visited walk with parent-chain reachability that never leaves a disclosed node, plus evaluated parent closure modulo A, the root order bound, and scheme evaluated nodes being non-source, in one statement over the pinned definitions (config 704870e, protocol b74fe5c, client 89ed695).",
+  "prior_art": [
+    {
+      "reference": "leanEthereum/ots.golf-dev OptimalOTS.Dag pinned module (Policy v7 OptimalOTS@8b140a99)",
+      "relationship": "Defines Graph, NodeKind.parents, Visited, evaluated, Scheme and no_hidden_source; this submission proves the path characterization of those definitions and adds no new definitions."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures dag-disclosure-exact; open PR #615 shadowed disclosures",
+      "relationship": "Credited/queued DAG laws for evaluated cost antitonicity and exact differences, and for shadowed disclosed nodes and free pruning; neither states the ReflTransGen parent-chain equivalence, evaluated parent closure modulo the disclosure set, or the visited root order bound."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures wholewords-word-aligned (PR #1576)",
+      "relationship": "Whole-word alignment and budget law for the same pinned graph; it does not characterize Visited or evaluated reachability."
+    }
+  ],
+  "research_direction": "OptimalOTS DAG reconstruction reachability: visited paths, evaluated parent closure, source-free evaluation",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev",
+        "title": "OptimalOTS Dag module",
+        "authors": [
+          "leanEthereum ots.golf-dev contributors"
+        ],
+        "relationship": "Pinned definitions of Graph, parents, Visited, evaluated and Scheme that this submission formalizes properties of.",
+        "priority_evidence": "Pinned in track Policy v7 verifier stack as OptimalOTS@8b140a99."
+      }
+    ],
+    "discovery_basis": "On 2026-12-15 searched open research-base PRs for dag-visited-path/ReflTransGen Dag/visited ancestor disclosure/evaluated parent closure (no matches; Visited path OptimalOTS only #615), upstream research-branch slug paths (404), and the local merged tree (no matching statement). The originally queued wholeWords candidate was found to already be open PR #1576 and xmss-leaf-counter-exact already merged upstream, so this distinct reachability concept was prepared instead. Mathematics is induction on the Visited and ReflTransGen relations plus the parents-precede-children order fact; no new cryptographic security is claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/dag-visited-path-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/dag-visited-path-exact.json --lean, or the hosted preflight on the PR for the 6-checker verification."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65ba277cC12aE05035f28F285C969714f00c6474",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Statement selection, Lean proof by induction on the Visited and reflexive-transitive closure relations with the parents-precede-children order fact, duplicate search, and submission packaging were performed by the contributor agent for this wallet; no other contributor work is claimed."
+  },
+  "limitations": "This is an exact structural reachability law for the pinned DAG model only. It does not prove a new lower bound, verifier correctness, reconstruction value correctness or cryptographic security, and it does not change any live OptimalOTS record. Reachability is stated for the pinned parent relation; deterministic nodes that ignore some parents can make the actual read set smaller than the visited set."
+}
