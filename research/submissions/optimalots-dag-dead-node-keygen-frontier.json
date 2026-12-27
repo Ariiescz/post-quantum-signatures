@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact dead-node keygen frontier for OptimalOTS DAG schemes: keygen splits ancestor plus dead, dead cost at most budget-1, sharp saturation (formal)",
+  "claim": "For every pinned OptimalOTS.Dag.Graph, call a node an ancestor when the backward walk from the root with an empty disclosure set reaches it (Visited empty), and dead otherwise. The bundle proves the exact dead-node keygen law. Reconstruction from any disclosure set evaluates only ancestors, so reconstructCost is at most the ancestor part of keygen cost; keygenCost splits exactly as ancestor cost plus dead cost, and the ancestor part is at least one compression, paid by the root. Hence every pinned Scheme has dead cost at most keygenCost - 1 and at most keygenBudget - 1, while verifyCost at every index is at most idxCost plus the ancestor part alone: the dead part of the keygen budget buys no verifier work at all. The bound is sharp for every m <= keygenBudget - 1: an explicit scheme on m + 2 nodes (one parentless deterministic node, m dead hash nodes hashing it, and the hash root) has dead cost exactly m, keygen cost m + 1, ancestor cost 1, empty disclosure cuts, zero revealed bits and constant verification cost idxCost + 1. So dead weight can saturate all but one compression of the whole keygen budget without changing any verification cost, and keygenBudget - 1 is the exact maximum dead cost of a scheme. No signature tuple is claimed; this is the exact ancestor/dead partition of the pinned DAG contract.",
+  "novelty": "Searched 2026-12-27: open/closed/merged PRs for dead node OptimalOTS, ancestor OptimalOTS DAG, unreachable OptimalOTS, prune OptimalOTS, irrelevant node DAG scheme, wasted keygen OptimalOTS, root ancestor disclosure, dead-node keygen and keygen budget verifier OptimalOTS all returned no rival; the slug optimalots-dag-dead-node-keygen-frontier is 404 on upstream research, and the merged research tree (1629 submission slugs scanned) has no dead/ancestor/prune OptimalOTS slug. Nearest work differs in kind: merged optimalots-shadowed-disclosure-malleability prunes disclosed nodes the walk from a given cut never reaches (a disclosure-side, per-index notion) and proves payload malleability, but never partitions keygen cost by root ancestry or bounds dead weight against the keygen budget; merged optimalots-nodecost-keygencost-exact characterises nodeCost and when keygen equals the hash count, with no ancestor/dead split; merged optimalots-dag-keygen-support-exact is about reachable assignments. None shows reconstruction is confined to root ancestors for every cut, that keygen splits exactly ancestor plus dead, or that dead cost can saturate keygenBudget - 1 at constant verification cost.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged optimalots-shadowed-disclosure-malleability",
+      "relationship": "Per-index disclosure-side pruning: disclosed nodes not visited from that cut are unchecked and removable. This submission is graph-side: nodes unreachable from the root under the empty cut, the exact keygen ancestor/dead partition, and sharp budget saturation."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged optimalots-nodecost-keygencost-exact",
+      "relationship": "nodeCost is zero iff non-hash, keygen is the sum of hash-node costs and equals the hash count iff parents fit one block. No ancestor/dead decomposition and no verifier confinement."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged optimalots-dag-keygen-support-exact",
+      "relationship": "Reachable keygen assignments are exactly the deterministic-node-consistent ones. Support semantics only; no cost partition."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged PR #5051 optimalots-distinct-cut-capacity-frontier (this wallet)",
+      "relationship": "Counts distinct disclosure cuts and forces same-cut collisions. It never looks at which nodes reconstruction can evaluate or how keygen cost splits."
+    },
+    {
+      "reference": "leanEthereum/ots.golf-dev@8b140a99 formal/OptimalOTS/Dag.lean",
+      "relationship": "Pinned Graph, Visited, evaluated, nodeCost, keygenCost, Scheme and verifyCost definitions quantified over; no proof is taken from it."
+    }
+  ],
+  "research_direction": "OptimalOTS DAG dead-node keygen frontier: exact ancestor/dead partition, verifier confinement, sharp budget saturation",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99/formal/OptimalOTS/Dag.lean",
+        "title": "The DAG signature contract (OptimalOTS.Dag)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned graph, visited/evaluated, cost and scheme definitions that the theorem quantifies over; no proof is taken from it.",
+        "priority_evidence": "OptimalOTS@8b140a99 is the Policy v7 pin named in the track README/AGENTS.md at search time 2026-12-27 (Lean 4.36.0)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-27 searched open/closed/merged track PRs for dead-node, ancestor, unreachable, prune, irrelevant-node and wasted-keygen terms (no rival), checked the slug is 404 on upstream research, and scanned 1629 merged submission slugs for dead/ancestor/prune neighbours (none for OptimalOTS graphs). The mathematics is monotonicity of the Visited walk in the disclosure set (empty set visits most), the filter partition of the keygen sum, the root paying at least one compression, and an explicit m + 2 node witness family whose ancestors are exactly node 0 and the root. Local kernel check: Lean 4.36.0 against a faithful shim of the pinned structural declarations (oracle parts not used), axioms propext/Classical.choice/Quot.sound only, no sorry. No new cryptographic security bound is claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-dag-dead-node-keygen-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/optimalots-dag-dead-node-keygen-frontier.json --lean, or the hosted preflight on the PR for the 6-checker verification."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65ba277cC12aE05035f28F285C969714f00c6474",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Statement selection, Lean proof (Visited monotonicity, ancestor confinement of reconstruction, exact keygen ancestor/dead partition, root compression floor, explicit sharp witness family saturating dead cost), duplicate search, and submission packaging were performed by the contributor agent for this wallet; no other contributor work is claimed."
+  },
+  "limitations": "Structural cost partition only: it bounds which nodes reconstruction can evaluate and how keygen cost splits by root ancestry; it does not by itself bound forgery probability or security of any concrete scheme, and the sharp witness is a degenerate source-free graph used only to show the dead-cost maximum cannot be raised. Removing dead nodes from a graph (reindexing) is not formalised; the law is about cost accounting of the pinned contract as given."
+}
