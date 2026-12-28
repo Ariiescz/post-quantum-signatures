@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Scheme-constraint independence frontier for OptimalOTS DAG schemes: each of the four Dag.Scheme fields violated alone, budget violations sharp by one (formal)",
+  "claim": "For the pinned OptimalOTS.Dag.Scheme (OptimalOTS@8b140a99), the four scheme constraints are exactly independent. Every scheme satisfies all four: the root is in no disclosure cut, no visited undisclosed node is a secret source, every disclosed payload plus nonceBits fits maxSignatureBits, and keygenCost fits keygenBudget. Conversely, for each constraint there is a two-node graph with a cut family satisfying the other three while violating that one: disclosing the root (payload 256, keygen cost 1); an undisclosed visited secret source feeding the root (empty payload, keygen cost 1); disclosing a 5377-bit deterministic node, so payload plus nonce is 5505 = maxSignatureBits + 1 at keygen cost 11; and a 512*2^20+1-bit deterministic parent feeding the root hash, so keygen cost is 1048577 = keygenBudget + 1 with empty disclosure. Both budget violations are sharp by a single unit, and no Dag.Scheme field is implied by the other three. No parameter tuple is claimed and no FORS predicate is used.",
+  "novelty": "Searched 2026-12-28 in the local merged research tree (1705 submissions): no scheme-constraint or constraint-independence slug and no submission stating that the four Dag.Scheme fields are independent. GitHub PR search on MuncleUscles/post-quantum-signatures the same day: 'optimalots scheme constraint independence' 0, 'optimalots root_not_mem' 0, 'optimalots no_hidden_source independence' 0, 'optimalots Dag.Scheme fields' 0, open 'optimalots independence' 0; 'scheme independence' only the key-generation distribution frontier PRs #3311/#4061, a different statement. Nearest neighbours differ: optimalots-admissible-exact-frontier and optimalots-admissible-cost-field-independence prove field independence for the OracleAlgorithm Scheme.Admissible structure, not for the four Dag.Scheme graph/cut constraints; optimalots-signature-size-source-floor-exact-frontier and optimalots-dag-visited-path-cost-frontier use the scheme fields to bound payload and verification cost without separating them. Fresh open-PR duplicate search must be repeated immediately before submit when the one-claim gate opens.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged optimalots-admissible-exact-frontier",
+      "relationship": "Field independence for the five non-cost OracleAlgorithm Admissible fields; this bundle separates the four Dag.Scheme constraints (root_not_mem, no_hidden_source, reveal_le, keygen_le) instead, with two-node graph witnesses."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged optimalots-signature-size-source-floor-exact-frontier",
+      "relationship": "Payload ceiling and visited-source floor derived from reveal_le and no_hidden_source together; this bundle shows each of those constraints can fail while the other holds, with the payload violation sharp by one bit."
+    }
+  ],
+  "research_direction": "OptimalOTS DAG scheme-constraint independence: the four Dag.Scheme fields separated by sharp two-node witnesses",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99/formal/OptimalOTS/Dag.lean",
+        "title": "The DAG signature contract (OptimalOTS.Dag)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned Graph, NodeKind, Graph.Visited, Graph.revealBits, Graph.keygenCost, Scheme and its four constraint fields that the theorem quantifies over; no proof is taken from it.",
+        "priority_evidence": "OptimalOTS@8b140a99 is the pin named in merged track submissions at search time 2026-12-28 (Lean 4.36.0)."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99/formal/OptimalOTS/Model.lean",
+        "title": "OptimalOTS model constants and query cost",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned hashBits, blockBits, blockCost, maxSignatureBits and keygenBudget values used in the sharp-by-one budget witnesses.",
+        "priority_evidence": "Same OptimalOTS@8b140a99 pin as the Dag contract."
+      }
+    ],
+    "discovery_basis": "On 2026-12-28 searched the local merged tree (1705 submissions) and GitHub PRs for scheme-constraint independence and the Dag.Scheme field names (no rival; see novelty). The mathematics is four explicit two-node witnesses (deterministic or source node 0 feeding the hash root 1) with constant cut families, plus the scheme fields themselves for the joint direction; the budget witnesses sit exactly one unit past maxSignatureBits and keygenBudget. Local kernel check: Lean 4.36.0 full compile, exit 0, no warnings, against a faithful structural shim of the pinned declarations used (Model constants/blockCost; Dag NodeKind/Graph/Visited/revealBits/keygenCost/Scheme with the pinned field order; oracle parts not used), axioms propext/Classical.choice/Quot.sound only, no sorry, no rewrite tactic. Implicit instances audited: keygenCost sums over Fin size (Fintype instance supplied by the bundle's Mathlib.Data.Fintype.Card import, as in earlier credited bundles), Finset singleton/empty membership uses the standard DecidableEq (Fin n) instance, no filter or DecidablePred occurs, and the bundle also sets attribute [local instance] Classical.propDecidable. No new cryptographic security bound is claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-dag-scheme-constraint-independence-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/optimalots-dag-scheme-constraint-independence-frontier.json --lean, or the hosted preflight on the PR for the 6-checker verification."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65ba277cC12aE05035f28F285C969714f00c6474",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Statement selection, Lean proof (four sharp two-node witnesses separating the Dag.Scheme constraints, keygen/reveal computations), duplicate search, and submission packaging were performed by the contributor agent for this wallet; no other contributor work is claimed."
+  },
+  "limitations": "Structural independence statement only: it shows none of the four Dag.Scheme constraints follows from the other three and bounds neither forgery probability nor security; the witnesses are degenerate two-node graphs used only to separate the constraints."
+}
