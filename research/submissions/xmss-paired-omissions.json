@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "algorithm",
+  "title": "Exact attainable EthLib XMSS prover lengths from binary omission conflicts on paired keys",
+  "claim": "Fix a message and d distinct public keys with valid signatures, each occurring exactly twice in arbitrary ordered rows. Tag the two copies separately. A mark hits its own position and all later positions of its row. For every natural s, a ragged signature matrix makes XMSSProver.claimSet emit an accepted proof of exactly 1620s bytes iff s <= 2d and there are at least 2d-s distinct marks hitting at most one copy of each key in total. This is a binary conflict test on marks, including self conflicts. Every safe choice expands to a covering prefix layout by omitting exactly the hit positions. Conversely every covering layout omits a safe set already closed under hits.",
+  "novelty": "One fixed conflict system determines all attainable lengths for the actual input. Marks need not themselves form suffixes. Closing them cannot create an extra conflict, even at keys without marks. Recover any requested intermediate length by restoring omitted entries. For [a,a,b,b] only the last position can be marked, so the minimum is three frames even though the unrestricted checker needs two.",
+  "limitations": "Paired occurrences and one message, including pairs in the same row. Tags distinguish positions and are erased before proving. Existence of a mark set may require combinatorial search. No running time, signature security or consensus claim. Tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1620s aggregate bytes, N/A, N/A, N/A, N/A).",
+  "research_direction": "Sharp signature aggregation byte bounds for EthLib XMSS.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1448",
+      "relationship": "Accepted byte lengths for unrestricted checker proofs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2485",
+      "relationship": "Stripping and deletion tolerance of overlapping proofs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5297",
+      "relationship": "Fixed byte stream membership in the prover image."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5739",
+      "relationship": "Encodes set cover with repeated padding. Does not solve arbitrary given paired instances."
+    },
+    {
+      "reference": "https://arxiv.org/abs/0801.1300",
+      "relationship": "Generic clause deletion for Almost 2-SAT. Our conflict test concerns omitted positions and realizes native outputs."
+    }
+  ],
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean",
+        "title": "EthLib XMSS claim-set model",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Native claim-set semantics and codec. Local round-trip proof follows the private pinned encoding lemma.",
+        "priority_evidence": "Policy v7 pinned EthLib."
+      }
+    ],
+    "discovery_basis": "The suffix forced by an omitted position remains inside any later suffix closure. This transfers binary incompatibilities to covering prefixes. I reuse my local XMSS-Private-Tail-Spectrum codec and ragged prefix bridge. Its varying-workload theorem does not determine lengths for a fixed instance."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-paired-omissions.json",
+    "reproduce": "Check Paired.result with the pinned Policy v7 Signatures verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin with Codex assistance. Paired mark criterion, suffix closure, interval realization and formal proof."
+  }
+}
