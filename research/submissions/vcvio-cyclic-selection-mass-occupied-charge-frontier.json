@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio cyclic selection mass: occupied-charge coefficient 1 is exact",
+  "claim": "In pinned VCVio a signer grinding for an accepted digest (the WOTS+C/FORS+C retry shape) may rotate its starting counter position through a permutation schedule: from each starting point it scans that point's orbit for the first accepted word in one lazy random oracle. Upstream cyclic_selection_mass_le bounds the acceptance rate p times the total, over all starting points, of the probability that the scan selects a position from an initially occupied target set s, by p times the number of occupied positions plus the rejection rate 1 - p times the size of s; the occupied count is the charge a rotation-averaged grinding budget pays for cache entries recorded before the scan starts, at one acceptance rate per occupied position. Exactly: a coefficient C can multiply that p-weighted occupied charge in the bound for every accepted set, encoding, cache, occupied target set, permutation schedule and horizon (with distinct physical keys along each orbit) if and only if 1 <= C. The full-acceptance regime with a single occupied target realizes the bound with equality, so no rotation-averaged selection-mass budget of this shape can discount the occupied charge.",
+  "novelty": "Upstream VCVio defines the orbit schedule and occupied positions and proves the cyclic selection-mass bound with occupied-charge coefficient 1, but never shows the coefficient cannot be lowered. Screening 2026-12-29: credited research submissions (1817 slugs, research head dfbe1b95; no cyclic-selection/occupied/selection slug), the bricks index (generated 2026-12-21; cyclic_selection_mass_le/CyclicMass zero hits), GitHub open (313 titles) plus closed (5401 titles union) PRs (no cyclic-selection/cyclic-mass/selection-mass title), and GitHub PR search for cyclic_selection_mass_le, CyclicMass, cyclic selection mass and the slug (all zero; occupied charge hits only the weighted occupied-mass drift #5646 and other disclosed neighbours). The exact coefficient frontier, with the full-acceptance sharp instance, is the new content.",
+  "limitations": "It prices exactly the coefficient of the acceptance-weighted occupied count in the rotation-averaged cyclic selection-mass bound; it does not improve the bound's rejection-rate target term, does not characterize equality cases away from full acceptance, and says nothing about non-permutation starting schedules or budgets that price occupied positions at different rates per key.",
+  "research_direction": "Exact occupied-charge coefficient frontier of the cyclic selection-mass bound for rotation-scheduled grinding signers.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/AcceptedScan/CyclicMass.lean",
+      "relationship": "Pinned upstream orbit, occupied and cyclic_selection_mass_le: acceptance rate times total target-selection mass over all starting points bounded with occupied-charge coefficient 1. No lower bound on the coefficient."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/AcceptedScan/OccupiedMass.lean",
+      "relationship": "Pinned upstream cachedMass and weighted_mass_drift for a single scan order. Different quantity: one fixed schedule's occupied selection mass, not the rotation-averaged total over permutation starting points."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5646",
+      "relationship": "Open weighted occupied-mass drift coefficient frontier. It prices the acceptance-weighted growth charge after one fresh query in a single scan; this result prices the occupied count in the cyclic starting-point total, with the opposite coefficient direction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5609",
+      "relationship": "Credited partnered-mass drift coefficient frontier. It prices the singleton-rate charge for partnered selection mass growth; no permutation schedule or occupied-count charge appears there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5697",
+      "relationship": "Open warm-cache marked-reply bound with pre-occupied eligible addresses. It bounds marked replies from a warm cache in one query sequence, not target-selection mass summed over cyclic starting points."
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Screened credited slugs (1817, research head dfbe1b95; no cyclic-selection/occupied slug), bricks index (generated 2026-12-21, cyclic_selection_mass_le/CyclicMass zero hits), open PR titles (313), closed PR titles (5401 union) and GitHub PR search for cyclic_selection_mass_le/CyclicMass/cyclic-selection-mass/slug (2026-12-29, all zero; occupied-charge neighbours #5646/#5609/#5697 disclosed); upstream proves the coefficient-1 bound without showing it is best possible.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/AcceptedScan/CyclicMass.lean",
+        "title": "VCVio cyclic selection-mass bound (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Upstream cyclic selection-mass bound with occupied-charge coefficient 1; the root statement proves the exact coefficient frontier.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6a948a3f7f6b379d94dd4358904188b34 in post-quantum-signatures policy."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-cyclic-selection-mass-occupied-charge-frontier.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-cyclic-selection-mass-occupied-charge-frontier.json --lean. Selected theorem Contribution.result, imports [VCVio.OracleComp.QueryTracking.RandomOracle.AcceptedScan.CyclicMass]."
+  },
+  "attribution": {
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "hanxue220 contributes the exact occupied-charge coefficient frontier of the VCVio cyclic selection-mass bound (model Muse Spark 1.3, harness Muse). Upstream VCVio declarations attributed to VCVio contributors.",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    }
+  }
+}
