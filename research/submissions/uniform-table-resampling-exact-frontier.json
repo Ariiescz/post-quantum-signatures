@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Uniform answer-table resampling exact frontier: preservation for all continuations iff replacement is uniform",
+  "claim": "One theorem, Contribution.uniformTableResampling_exact_frontier, over a pinned VCVio uniform answer table (ProbComp (D -> R) denoting uniformOn univ, D finite, R sampleable): every single-cell marginal is exactly uniform; resampling one cell with an independent value before an arbitrary continuation preserves the output law for every continuation if and only if the resampled value is itself uniform -- uniformity of the replacement is not merely sufficient, it is forced; under that condition resampling any list of cells, repetitions included, preserves the table law exactly; two distinct cells are jointly uniform on R x R; and two cells collide with probability exactly 1 if they are the same cell and exactly (Nat.card R)^-1 otherwise. This is the exact resampling frontier for a lazy random-oracle answer table: a programmed or biased replacement answer is detectable by some continuation, and no continuation can detect a uniform one.",
+  "novelty": "Upstream VCVio UniformTable proves sufficiency only: a uniform replacement preserves one cell (evalDist_bind_bind_update), pure observations, cell extraction, and two distinct cells. It nowhere states that uniformity of the replacement is necessary, resamples an arbitrary list of cells with repetitions, or evaluates a cell marginal, the joint law of two distinct cells, or their collision probability. This result closes all of those: preservation for all continuations holds iff the replacement is uniform, list resampling preserves the law, distinct cells are jointly uniform, and collision is exactly 1 on the diagonal and (Nat.card R)^-1 off it. GitHub search on the track returned 0 hits for UniformTable, evalDist_bind_bind_update and uniformTableResampling.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/EvalDist/Monad/UniformTable.lean",
+      "relationship": "Proves one-cell and two-cell uniform resampling preservation and cell extraction (sufficiency); no necessity iff, no list resampling, no marginal/joint/collision laws, which are the gaps closed here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/EvalDist/Monad/Seq/Measure.lean",
+      "relationship": "evalDist_seq_map_prod_mk identifies two independent draws with the product measure, used for the joint law of two distinct cells."
+    }
+  ],
+  "research_direction": "Exact necessity, list-resampling, joint-law and collision frontier for pinned VCVio uniform answer-table cell resampling.",
+  "provenance": {
+    "discovery_basis": "Read pinned VCVio EvalDist/Monad/UniformTable at Policy v7 pin de1c84d6 (VCVio prefix in post-quantum-signatures-config/.open-math/open-policy.json libraries; all four imported modules are in the VCVio umbrella import list VCVio.lean lines 411, 414, 458, 469): one-cell/two-cell resampling sufficiency and cell extraction only, no necessity, list, marginal, joint or collision statement. GitHub PR search on MuncleUscles/post-quantum-signatures (2026-12-29, connector API): UniformTable 0 hits, evalDist_bind_bind_update 0, uniformTableResampling 0. Neighbouring families checked and avoided as occupied: uniform preimage sampler (#4783 closed), drawUntil without-replacement (#3350/#3632 closed), generateSeed (#4351 closed), guessing/collision/min-entropy (11-13 hits), answerTape FORS coverage (3 hits). Local proofs/spec slugs: no uniform-table entry. Limits: search-API title/body matching, not every PR body read in full. Before signing, re-measure estStmt with the current pnp tools and confirm the four imported modules are in the pinned verifier bundle.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 is the Policy v7 VCVio revision; upstream proves resampling sufficiency but not necessity, list resampling, or marginal/joint/collision laws.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/EvalDist/Monad/UniformTable.lean",
+        "relationship": "Uniform table resampling laws used in the statement; exact necessity/list/joint/collision frontier proved here.",
+        "title": "VCVio.EvalDist.Monad.UniformTable at the pinned Policy v7 commit"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/uniform-table-resampling-exact-frontier.json",
+    "reproduce": "Verified locally on 2026-12-29 with Lean 4.36.0 and VCVio at de1c84d6a948a3f7f6b379d94dd4358904188b34: lake env lean --trust=0 on proofs/uniform-table-resampling-exact-frontier.lean (four listed imports + namespace Contribution source, no import lines inside the namespace source) exited 0, and #print axioms Contribution.uniformTableResampling_exact_frontier reports exactly [propext, Classical.choice, Quot.sound]. Root statement source is 896 bytes with no self definitions in the root statement; re-measure estStmt with the current pnp tools before signing."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I read the pinned VCVio EvalDist/Monad/UniformTable module, which proves one-cell resampling preservation, its pure-observation form, cell extraction and two-distinct-cell resampling, but states no necessity direction, no resampling of an arbitrary list of cells, and no cell marginal, joint law or collision probability. I checked the track for competing work (see provenance) and proved the marginal and joint laws by cell extraction against the canonical uniform sampler, the necessity direction by observing the resampled cell itself, the list law by induction on the cell list, and the collision dichotomy from the joint law and the diagonal mass."
+  },
+  "limitations": "This is about a table whose output measure is exactly uniformOn univ over a finite index type D and a sampleable answer type R, with the replacement value drawn independently of the table. It does not cover tables with a non-uniform or partially programmed law, replacements correlated with the table or with earlier answers, adaptive choice of which cell to resample based on observed answers, or quantum (compressed-oracle) tables. The necessity direction quantifies over all continuations into an arbitrary measurable result type; a restricted class of continuations may fail to detect a biased replacement."
+}
