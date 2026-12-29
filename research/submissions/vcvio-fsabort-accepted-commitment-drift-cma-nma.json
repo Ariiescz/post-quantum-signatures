@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Fiat-Shamir with aborts: EUF-CMA to EUF-NMA with accepted commitment collisions and random-table abort drift",
+  "research_direction": "Classical random-oracle unforgeability reductions for Fiat-Shamir-with-aborts signatures with accepted commitment collisions and table abort drift.",
+  "claim": "AcceptedCommitmentDrift.result bounds SignatureAlg.unforgeableAdvantage for FiatShamirWithAbort.inROM under the standard lazy random-oracle runtime M in VCVio. Fix an identification scheme with aborts ids, generable relation hr, finite message type M and finite commitment type Commit (with decidable equality), sampleable challenge type Chal and function-table type (M x Commit -> Chal), retry cap n, any public-key simulator sim, and any EUF-CMA adversary adv making at most s signing queries and h hash queries on every key pair k = (pk, sk) in support hr.gen (via FiatShamir.signHashQueryBound).\n\nFor each key pair k, write P = ids.honestExecution k.1 k.2, p = Pr{let t <- P}[t = none], and G = sum_{i < n} p^i. Let a = sup_{w : Commit, c : Chal} Pr{let x <- ids.commit k.1 k.2, followed by z <- ids.respond k.1 k.2 x.2 c}[x.1 = w /\\ z != none] be the supremum joint probability of committing to w and not aborting on challenge c. Let v = sup_{m : M} wp ($^t (M x Commit -> Chal)) (fun F => signAttemptAbortProbability ids M (fun q => pure (F q)) k.1 k.2 m - p) be the expected one-sided ENNReal excess abort probability over uniform challenge tables, and let z = measureETVDist (firstSome P n) (firstSome (sim k.1) n) be the capped-loop total variation distance.\n\nThen SignatureAlg.unforgeableAdvantage (runtime M) adv <= SignatureAlg.eufNmaAdvantage (runtime M) (simulatedEufNmaAdv ids hr M n sim adv) + wp hr.gen (fun k => s * z + G * (s * v + (s * h + s.choose 2) * a)). No p < 1 premise, no separate good-key event, and no per-attempt HVZK premise are required.",
+  "novelty": "Upstream FiatShamirWithAbort.euf_cma_to_eufNma pays raw commitment guessing eps at every retry in both the all-attempts and accepted-only reprogramming hops, incurring 2*s*(h+1)*eps/(1-p) + s*(s+1)*eps/(2*(1-p)^2). Post-pin upstream bounded variants remove p < 1 via cmaToNmaLossBounded, while prior track reductions either modify the simulator distance (loop-HVZK, capped affinity), average raw eps over keys, or reassign finite uniform seeds to cap commitment peaks at K/N >= 1/|Commit| before still calling cmaToNmaLoss.\n\nHere collisions are charged only on nonaborting (accepted) commitments via the joint mass a, and only once per occupied cache entry rather than twice, without uniform-seed assumptions or a 1/|Commit| floor. At each retry with continuation payoff r <= 1, the one-sided comparison between the completed table H = completeTable C F and fresh fallback table F bounds the hit excess by (1 - r) * A_H + r * A_F <= d * a. Completing the entire real loop and suffix once via evalDist_simulateQ_romImpl_run'_eq_completeTable preserves the same table across retries, extracts the committed cell via evalDist_bind_cell_extract, and isolates table-dependent rejection via the one-sided excess v without dividing by 1 - p or requiring p < 1. The finite sum G = sum_{i < n} p^i then composes adaptively across s signing queries via measureETVDist on firstSome.\n\nWhen at every generated key the joint probability of committing to w and not aborting on challenge c is (1 - p)/N for all w,c and the simulator is exact, every table has abort probability p, so v = z = 0 and G * a = (1 - p^n)/N. The additive loss reduces to (s*h + s.choose 2)*(1 - p^n)/N versus [2*s*(h+1)/(1-p) + s*(s+1)/(2*(1-p)^2)]/N in cmaToNmaLoss (which also bounds finite-seed reassignment peaks when K/N >= 1/N, giving over 32x smaller loss at s = h = 2^20, N = 2^144, p = 7/8, n = 256, comparing bounds rather than FIPS parameters).",
+  "limitations": "Classical random-oracle model (VCVio runtime M) only, with no QROM or strong unforgeability claim. Requires Finite M, Finite Commit, and SampleableType (M x Commit -> Chal) so the finite uniform fallback table exists in ProbComp. The drift term v uses a supremum over messages and ENNReal truncated subtraction, and a bounds the joint commitment-and-acceptance mass rather than conditional response probability alone. When table abort drift v is large, the pinned euf_cma_to_eufNma bound can remain smaller. Generic in the identification scheme and simulator, with no concrete scheme, FORS predicate, or signature byte and EIP-7623 gas 5-tuple instantiated.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort/Security.lean#L339-L365",
+      "relationship": "Upstream euf_cma_to_eufNma target with the same real and simulated NMA games. This theorem keeps its NMA bridge and replaces the per-attempt collision and simulator bounds."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort/Security/Loss.lean#L46-L71",
+      "relationship": "Defines cmaToNmaLoss charging raw commitment guessing eps across both reprogramming hops with 1/(1-p) and 1/(1-p)^2 factors, which this bound avoids when v is small."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/e7b308710a947e2db2b1c8ca2502e0e23de2e010/VCVio/CryptoFoundations/FiatShamir/WithAbort/Security.lean#L248-L293",
+      "relationship": "Post-pin bounded VCVio theorem euf_cma_to_eufNma_of_good_hvzk_bounded removing p < 1 via cmaToNmaLossBounded, while still paying raw commitment guessing eps and squared geometric factors."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/b3b7f0e9dbb8181067397b751f6008ddc0999af5/research/submissions/vcvio-fsabort-optimal-commitment-peak-from-nonabort-fibers.json",
+      "relationship": "Reassigns finite uniform seeds to replace raw eps by the responding fiber peak K/N >= 1/|Commit|, then delegates to cmaToNmaLoss. Here no uniform seed space is assumed and collisions pay accepted mass a directly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/3b26adf9e7143d4f69f19e599a2d7841be1a8656/research/submissions/vcvio-fsabort-loop-hvzk-cma-nma-frontier.json",
+      "relationship": "Shaves 1/(1-p) from the HVZK simulator term via loop-level distance, while retaining raw commitment collisions eps and 1/(1-p)^2 factors from the upstream reprogramming hops."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/c4b2d9ea19b88b83c2cfc23027d045953b60d9ba/research/submissions/vcvio-fsabort-cma-nma-key-averaged-commitment-guessing.json",
+      "relationship": "Averages raw commitment guessing eps across keys while preserving cmaToNmaLoss structure. Here each key pays accepted commitment mass a and random-table abort drift v."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/a3295407e163eddeb6f472fc7356a45747268a13/research/submissions/vcvio-fsabort-capped-affinity-euf-cma.json",
+      "relationship": "Replaces loop total variation with capped Hellinger affinity and a weight parameter t, while still relying on the upstream raw-eps collision lemmas."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/bc1f044b49d8f0d67b282291b2091fe2ff7abc05/research/submissions/vcvio-fs-clipped-overlap-cma-nma.json",
+      "relationship": "Bounds non-aborting Sigma Fiat-Shamir via clipped shared mass. Here the transform has aborts, retries, and random-table rejection drift."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the pinned VCVio real and simulated signers, cache completion, and uniform-cell extraction by comparing real and fresh-table attempts via retry-payoff interpolation and one-sided table abort drift."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fsabort-accepted-commitment-drift-cma-nma.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-fsabort-accepted-commitment-drift-cma-nma.json --lean under Policy v7 and inspect AcceptedCommitmentDrift.result."
+  },
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and formalized the accepted-commitment collision bound, random-table abort drift accounting, and adaptive EUF-CMA reduction in Lean 4 over VCVio with AI assistance."
+  }
+}
