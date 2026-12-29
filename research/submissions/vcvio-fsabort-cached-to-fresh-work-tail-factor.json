@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Fiat-Shamir with aborts: sharp cached-to-fresh factor for weighted signing query tails",
+  "claim": "Formalized as theorem result over pinned VCVio at commit de1c84d6a948a3f7f6b379d94dd4358904188b34, using FiatShamirWithAbort.inROM, QueryImpl.withAddCost, AddWriterT.runAdd, OracleSpec.romImpl, and uniformSampleImpl. Fix arbitrary types Stmt, Wit, Commit, PrvState, Chal, Resp, and M with DecidableEq M, DecidableEq Commit, Fintype Chal, and SampleableType Chal (neither M nor Commit is assumed finite). Fix an IdenSchemeWithAbort ids, a GenerableRelation hr, a key pair (pk, sk), a message msg in M, a natural number n, and a real number L. For each attempt cap k <= n + 1, query price function f : M x Commit -> Nat, and budget t : Nat, instrument A = (FiatShamirWithAbort.inROM ids hr M k).sign pk sk msg by charging 0 on unifSpec draws and f on hash queries via (QueryImpl.id' (unifSpec + (M x Commit ->_o Chal))).withAddCost and taking runAdd to form Q. Let C(k, f, t) be the real probability (.toReal) that t < z.2 when Q runs under the persistent cached random oracle (M x Commit ->_o Chal).romImpl from the empty cache, and let U(k, f, t) be the real probability (.toReal) that t < z.2 when Q runs under fresh uniform challenge answers unifSpec.passthrough + uniformSampleImpl. For each commitment w in Commit and challenge c in Chal, let b(w, c) be the real probability (.toReal) that ids.commit pk sk followed by ids.respond pk sk on c produces commitment w and abort outcome none, and let mu(w) = (sum_c b(w, c)) / |Chal|. Theorem result proves the exact equivalence: C(k, f, t) <= L * U(k, f, t) holds for every k <= n + 1, every price f, and every budget t if and only if 1 <= L and, for every w in Commit, (sum_c b(w, c)^n) / |Chal| <= L * mu(w)^n. Outside Lean, exact rational arithmetic shows that two schemes with identical unweighted cached abort curves at every cap can have different sharp factors: with commitment probabilities (1/3, 2/3), two equiprobable challenges, and conditional abort rows ((1, 0), (1/2, 1/2)) versus ((1/2, 1/2), (3/4, 1/4)), both share mu = (1/6, 1/3) and the same table abort distribution, yet at n = 3 (cap 4, budget 7) the first gives ratio 4 ((1/162) / (1/648) at prices (2, 1)) while the second gives ratio 7/4 ((7/162) / (2/81) at prices (1, 2)). For a general identification scheme with aborts, the track benchmark 5-tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (not fixed, not counted, not modeled, at most k hash queries at unit price, 1), and no FORS predicate applies.",
+  "novelty": "Pinned VCVio Cost.lean proves a pathwise upper bound of k times the maximum query price, while ExpectedCost.lean expresses unit-cost query tails only for a fixed stateless handler without comparing a persistent cached random oracle to fresh challenge sampling. Earlier formalizations on the cached signing loop bound unweighted completeness error, total abort moments, adaptive session failure probabilities, or expected distinct fresh-key charges in LoggedRun, none of which characterizes when weighted query-cost overrun probabilities under persistent caching stay within a multiplicative factor L of fresh-answer overrun probabilities across all prices and budgets. Theorem result closes this gap with a single necessary-and-sufficient criterion depending only on L >= 1 and one n-th challenge moment per commitment, with no division by an abort mass and no finiteness assumption on M or Commit. The proof fuses the additive cost writer into both handlers via QueryImpl.simulateQ_withAddCost_runAdd_fusion, restricts cached execution to the finite support of the commitment distribution via FiniteSupport and completeTable, derives a recursive weighted-tail law for fixed tables and fresh answers, and proves sufficiency by applying weighted AM-GM pointwise to n-factor padded normalized abort ratios before averaging over oracle tables so repeated commitments require no independence. Necessity extracts L >= 1 from one unit-priced attempt at budget zero and isolates the n-th moment at each commitment w using cap n + 1, budget 2n + 1, and prices 2 at w versus 1 elsewhere.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort.lean",
+      "relationship": "Defines fsAbortSignAttempt, fsAbortSignLoop, FiatShamirWithAbort.inROM, and runtime, distinguishing cached signing from stateless power-law bounds."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort/Cost.lean",
+      "relationship": "Establishes the pathwise weighted query cost cap n * w via AddWriterT, whereas this result compares cached and fresh overrun tail probabilities across all prices and budgets."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort/ExpectedCost.lean",
+      "relationship": "Proves unit-cost tail formulas for a fixed handler, without transferring weighted query overrun probabilities from fresh answers to a persistent cached random oracle."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/CachePartial/Cost.lean",
+      "relationship": "Supplies QueryImpl.simulateQ_withAddCost_runAdd_fusion used to fuse additive query weights directly into both the cached and fresh oracle handlers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/b177e07ccb0f0183550543018975d71fe3726a7d/research/submissions/vcvio-fsabort-cached-oracle-exact-abort-law.json",
+      "relationship": "Computes exact unweighted cached abort laws and cap-two completeness error, whereas two profiles with identical unweighted cached abort curves can have distinct sharp weighted-tail factors."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/80db8f5cae4188a5465a3d14b6b3d888c312ed40/research/submissions/vcvio-fsabort-adaptive-signing-failure-moments.json",
+      "relationship": "Bounds multi-request adaptive signing failure probabilities across a session, rather than single-call weighted query-cost overrun tails between cached and fresh handlers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/fc57e490d7794295e8b500ac6d4e0516bdff6df4/research/submissions/loggedrun-fresh-charge-exact-frontier.json",
+      "relationship": "Evaluates expected distinct fresh-key charges in LoggedRun, whereas this theorem bounds full overrun tail probabilities of additive query charges including cache hits."
+    }
+  ],
+  "research_direction": "Weighted signing query-cost tail distributions of Fiat-Shamir with aborts in the cached random oracle model",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the sharp cached-to-fresh multiplicative factor characterization for arbitrary weighted signing query overrun tails by combining pointwise padded AM-GM on single-commitment moments with a 2-versus-1 query price converse witness directly over the pinned VCVio FiatShamirWithAbort signer and cost-tracking APIs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fsabort-cached-to-fresh-work-tail-factor.json",
+    "reproduce": "Check research/submissions/vcvio-fsabort-cached-to-fresh-work-tail-factor.json against the pinned post-quantum-signatures Policy v7 Lean verifier (image ghcr.io/muncleuscles/open-math-full-lean-v7@sha256:ba418ed153df7860f7e42dd2d1bac0f94513c6b27a8518174c01b3e24521de2b). Single public theorem result, 7 pinned imports, zero dependencies, axioms propext, Classical.choice, and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated, proved in Lean 4, and verified locally with AI assistance under human direction on top of the pinned VCVio FiatShamirWithAbort and QueryTracking libraries."
+  },
+  "limitations": "This theorem analyzes one honest signing call for a fixed key pair and fixed message starting from an empty classical random oracle cache. It counts the additive charge of every hash query made during the signing loop, including repeated cache hits and runs that end without producing a signature. It does not model caches shared across multiple messages or signing calls, does not cover quantum random oracles or unforgeability security reductions, and does not fix a concrete signature size, verifier hash count, or EVM gas profile. The finite two-commitment example illustrates the exact factor gap outside Lean rather than a deployed signature scheme."
+}
