@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio Sigma exact: perfect completeness + unique responses pin the honest response, both hypotheses sharp (formal)",
+  "claim": "Exact frontier for honest-response determinism in the pinned VCVio ChallengeVerifyProtocol, the Sigma layer behind Fiat-Shamir/Fischlin signing. If a protocol is PerfectlyComplete and has UniqueResponses, then for every valid statement-witness pair, every commitment/private-state pair the honest commit can produce, every challenge, and every response the honest respond can return, that response accepts and it is the unique accepting response for that commitment and challenge: the honest signing response is pinned to a single value. Both hypotheses are necessary and the frontier is sharp. Dropping UniqueResponses, an always-accepting verifier with a uniform Bool response is perfectly complete yet returns both false and true as accepting honest responses. Dropping PerfectlyComplete, a verifier accepting only false has unique responses yet the honest prover returns true and is rejected, so completeness fails. Hence unique responses is exactly the hypothesis that, with perfect completeness, eliminates honest-response randomness and any second accepting response a forger could substitute for the same commitment and challenge.",
+  "novelty": "Upstream SigmaProtocol defines PerfectlyComplete and UniqueResponses separately and notes unique responses is required by the Fischlin transform, but never combines them. Merged sigma-challenge-encoding-reflection prices challenge encodings; closed #4030 restricts unique responses under encodings; closed #4486 prices simulated-transcript acceptance under perfect HVZK. None proves that perfect completeness plus unique responses forces honest-response determinism, nor that each hypothesis is necessary with explicit separating protocols. This is the exact two-hypothesis frontier a Fischlin/Fiat-Shamir signer relies on to rule out response substitution.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio CryptoFoundations/SigmaProtocol.lean (ChallengeVerifyProtocol.PerfectlyComplete, UniqueResponses, realTranscript, HVZK).",
+      "relationship": "Definitions and completeness sampled-challenge equivalence only; no determinism consequence and no necessity witnesses."
+    },
+    {
+      "reference": "Merged sigma-challenge-encoding-reflection-exact-frontier (#5140).",
+      "relationship": "Challenge-encoding reflection in the same module; does not address honest-response uniqueness."
+    },
+    {
+      "reference": "Closed #4030 Sigma unique responses restriction reflects iff encoding surjective.",
+      "relationship": "Encoding restriction of UniqueResponses; no completeness interaction."
+    }
+  ],
+  "research_direction": "Sigma-protocol Fiat-Shamir/Fischlin signing: exact hypotheses pinning the honest response.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search 2026-12-30: research tree at 0c00d27e3f14 (3704 paths) has no unique-response/honest-determinism slug; GitHub PR search UniqueResponses 2 hits (closed #4030 encoding restriction, #4696 bundled simulator), unique response deterministic and PerfectlyComplete+UniqueResponses searches return no same-topic PR; HVZK simulator accepting is closed #4486/#4727 distinct. In-judging #5781/#5808/#5812 are VC hiding/keyed-hash covering, distinct."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sigma-unique-response-honest-determinism-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports VCVio.CryptoFoundations.SigmaProtocol; lean --trust=0 exit 0; axioms propext/Classical.choice/Quot.sound; pp.all statement 7298B."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the exact two-hypothesis determinism frontier with sharpness witnesses, and verified locally with lean --trust=0."
+  },
+  "limitations": "Determinism is for honest commit outcomes on valid statement-witness pairs; commitments outside the honest support may have no accepting response, and UniqueResponses alone already forbids a second accepting response anywhere. The sharpness witnesses are the extremal always-accept and reject-honest protocols showing neither hypothesis can be dropped."
+}
