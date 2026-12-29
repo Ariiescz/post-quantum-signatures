@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanXMSS mixed-radix exact minimum r-exposure with plateau for unequal chain caps",
+  "claim": "Root specialization to leanXMSS: arbitrary unequal caps m : Fin LeanXmss.chainCount -> Nat (LeanXmss.chainCount = 64) with 1 <= m_i, signed layer {x <= m, sum x = LeanXmss.targetSum} (LeanXmss.targetSum = 133), K with sum m = LeanXmss.targetSum + K >= 1, and r >= 2 distinct signed words. Exposure E (layer words coordinatewise at least the coordinatewise minimum of the signed set) satisfies E >= max(r, t0), where t0 is the least t whose t largest truncated caps min(m_i,K) sum to at least K+1. The bound max(r,t0) is attained for r <= min(LeanXmss.chainCount,K+1) (deficit-one profiles). For min(LeanXmss.chainCount,K+1) < r <= J, the exact minimum is the plateau J, the minimum over residual profiles u <= min(m,K) with sum u = K+2 of (N1 choose 2)+N2 (N1=#{i:u_i>=1}, N2=#{i:u_i>=2}), and J is attained. The four parts are separate root theorems (leanXmss_mixed_radix_lower_bound, _plateau_lower, _attainment_one, _attainment_plateau) assembled by the selected leanXmss_mixed_radix_exact_minimum; the general signed-word results are private lemmas.",
+  "novelty": "Salvage of PR #5466, ruled invalid at intake on the target rule because its root statement used only generic v/T and no upstream declaration; the tracker invited a fix and a new PR. This version imports Statement.LeanXmss and states every root theorem over Fin LeanXmss.chainCount in the LeanXmss.targetSum layer, keeping arbitrary unequal caps and the exact minimum plus deficit-two plateau. It extends exact r-exposure minima from uniform caps to mixed-radix (unequal) caps, with the truncated-cap threshold t0 replacing the uniform support threshold. Distinguishing neighbours: #613 was jury-rejected on merit/novelty for its own (uniform-cap) classification and does not state the unequal-cap t0/J frontier; #1520 and #1601 stopped at intake (target/intake failures, no jury merit ruling) and likewise do not cover this root statement; #1274 (merged) is a mixed-radix compromise-profile result, not an exact exposure minimum or plateau. Neighbour check 2026-12-28 (open, closed and merged) found no mixed-radix/unequal-cap exposure-minimum PR or artifact; nearest closed neighbours are uniform-cap deficit spectrum #1665 and heterogeneous-cap layer counts #2467; uniform cases merged as PR #118 and PR #168.",
+  "prior_art": [
+    {
+      "reference": "PR #5466 (invalid at intake, target rule; salvage source)",
+      "relationship": "Same mixed-radix proof, but its root statement referenced no upstream declaration; this version roots every public theorem at LeanXmss.chainCount/LeanXmss.targetSum per the tracker invite to fix and open a new PR."
+    },
+    {
+      "reference": "PR #613 (jury-rejected)",
+      "relationship": "Jury-rejected neighbour classification; it does not give the unequal-cap truncated-threshold t0, the exact minimum max(r,t0), or the deficit-two plateau J proved here."
+    },
+    {
+      "reference": "PR #1520 and PR #1601 (intake failures)",
+      "relationship": "Both stopped at intake with no jury merit ruling; neither covers the leanXMSS-rooted unequal-cap exact minimum and plateau stated here."
+    },
+    {
+      "reference": "PR #1274 (merged, mixed-radix compromise)",
+      "relationship": "Mixed-radix precedent for compromise profiles; this result is the exact exposure minimum with plateau, not a compromise bound."
+    },
+    {
+      "reference": "PR #118 and PR #168 (merged, uniform-cap exposure minima)",
+      "relationship": "Uniform-cap predecessors; this result allows unequal caps over LeanXmss.chainCount chains and adds the plateau regime."
+    }
+  ],
+  "research_direction": "Exact exposure combinatorics for leanXMSS hash-chain layers with unequal chain caps.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/118",
+        "title": "Uniform-cap r-exposure minima",
+        "authors": [
+          "track contributors"
+        ],
+        "relationship": "Prior exact minima for equal caps; the mixed-radix statement and proof here are new.",
+        "priority_evidence": "Merged before this contribution (verified 2026-12-28)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1274",
+        "title": "Mixed-radix compromise profiles",
+        "authors": [
+          "track contributors"
+        ],
+        "relationship": "Shows mixed-radix profiles are in scope for the track; does not give the exact exposure minimum or plateau.",
+        "priority_evidence": "Merged before this contribution (verified 2026-12-28)."
+      }
+    ],
+    "discovery_basis": "Residual-profile analysis: with u the coordinatewise maximum residual profile, exposure counts residuals below u summing to K; deficit one gives support-size exposure and the t0 threshold, deficit two gives (N1 choose 2)+N2 and the plateau. Rooted at LeanXmss.chainCount/LeanXmss.targetSum after PR #5466 intake-target invalid; scout search found no mixed-radix exposure-minimum neighbour."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pqs-mixed-radix-exact-minimum-plateau.json",
+    "reproduce": "Run the official hosted Lean verification / pnp check --lean. Selected theorem: PqsMixedRadix.leanXmss_mixed_radix_exact_minimum (split root theorems leanXmss_mixed_radix_lower_bound, _plateau_lower, _attainment_one, _attainment_plateau in the same source). Locally compiled with Lean 4.36.0; #print axioms for all five root theorems gives only propext, Classical.choice, Quot.sound; no decide in source."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x4e4e1cd94f804d1abe46dd62ff37e965de9ff7a9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "workflow": "Formalized and compiled locally in Lean/Mathlib; axioms checked."
+    },
+    "contributions": "Original Lean proof prepared with Muse assistance."
+  },
+  "limitations": "Caps are arbitrary but must satisfy 1 <= m_i, K>=1, sum m = LeanXmss.targetSum + K, and sum of truncated caps at least K+1 for the combined statement (lower-bound parts need less); this is a statement about the LeanXmss.targetSum layer over Fin LeanXmss.chainCount with unequal caps, not about the deployed uniform digit caps or full signature security. t0 and J are stated via sInf over their defining sets, inlined in the root statements; no candidate-defined declaration appears in a root statement. The pinned-instance decide section of PR #5466 was dropped. Prior-art PR numbers as verified 2026-12-28/29, including jury-rejected #613 and intake failures #1520/#1601."
+}
