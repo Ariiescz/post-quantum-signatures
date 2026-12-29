@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Sharp k-way replay and Fiat-Shamir witness extraction",
+  "claim": "KWayReplayFork.result for k >= 1, uniform oracle i with h answers, Q = q(i)+1 slots. Set B(a) = Q * product_{j=0}^{k-1} max(0,a/Q-j/h).\n1. Under PathCfReachable, replay succeeds with prob >= B(Pr[f selects a slot]).\n2. Each success yields k outputs and logs preserving first-run invariants, selecting s with shared prefix of s prior i queries and distinct answers at i.\n3. Any decidable-predicate query bound N scales to k*N.\n4. For FiatShamir.inROM, replay feeds k verified pairs at one commitment to any support-level k-special-sound extractor on all commitments, or uniform fallback. With Q=qH+1 and h=|Chal|, hardRelationExperiment succeeds with >= B(FiatShamir.Fork.advantage) for managed-RO EUF-NMA adversaries.\n5. Over Unit -> Fin h, k*N is tight for all N >= 1 and every slot count Q >= 1, with equality B(m/h) at N=Q=1 for 1 <= m <= h.",
+  "novelty": "Extends two-run Bellare-Neven forking to k >= 1 over VCVio. Proves B(a) in ENNReal via one inductive tangent across occurrences, slots, and keygen, plus fiber exclusion, k-run prefix transfer, k*N scaling, FiatShamir.inROM extraction, and tightness. Contrasts with ReprogramExtraction (AFK) and https://github.com/MuncleUscles/post-quantum-signatures/blob/bc1f044b49d8f0d67b282291b2091fe2ff7abc05/research/submissions/vcvio-fs-clipped-overlap-cma-nma.json.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/ReplayFork.lean",
+      "relationship": "Two-run replay bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/ReplayForkCost.lean",
+      "relationship": "Two-run query bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Fork.lean",
+      "relationship": "Trace and cache coupling."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Reductions.lean",
+      "relationship": "Two-transcript reduction."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/d724b86e71b8f7bde03714759e1504be18809cf6/VCVio/CryptoFoundations/FiatShamir/Sigma/ReprogramExtraction.lean",
+      "relationship": "AFK reprogramming (expected calls <= k+Q(k-1), affine error) vs fixed-k replay."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/a3ed587ef89fea5e7ac7b5463401d9867a72d1da/research/submissions/vcvio-contextfork-common-prefix-extraction.json",
+      "relationship": "k=2 prefix extraction, generalized to k>=1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/4daf55231fb880945011f6d40402184f9cd79ced/research/submissions/vcvio-replay-fork-query-cost-exact-frontier.json",
+      "relationship": "k=2 query sharpness, generalized to k*N."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/6eee048a5d09e54b1b15c17cb39d369e2ece901b/research/submissions/vcvio-seeded-fork-bound-sharp-frontier.json",
+      "relationship": "k=2 seeded-fork sharpness vs N=Q=1."
+    }
+  ],
+  "research_direction": "Classical ROM signature reductions",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "k-way extension of two-run Bellare-Neven rewinding over VCVio, beyond k=2 PQS bounds and AFK reprogramming. Search: VCVio and PQS."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-k-way-replay-forking-lemma-generalized.json",
+    "reproduce": "pnp check research/submissions/vcvio-k-way-replay-forking-lemma-generalized.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved k-way replay and extraction with AI assistance."
+  },
+  "limitations": "Classical ROM. Fork.advantage counts verified live targets in the slots, not all forgeries. B(a)>0 needs a/Q > (k-1)/h (k>h impossible). qH is a slot cutoff, not a query budget. ext needs probability-1 extraction on all commitments, Part 4 gives no query bound on red. No QROM or CMA claim. No FORS predicate or (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) applies."
+}
