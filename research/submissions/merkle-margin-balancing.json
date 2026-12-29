@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "algorithm",
+  "title": "A unit subtree-load test for worst Merkle witness volume with both committee margins fixed",
+  "claim": "Take any number of committee rounds on one perfect tree. Fix every round size, every signer frequency and inclusive load bounds at each node in each round, including leaf availability. A feasible schedule maximizes the total length of the pinned EthLib Merkle.helpers lists iff none of the feasible schedules changing every round-subtree count by at most one in absolute value has larger total length. Rosters enumerate selected leaves in tree order. Rules are indexed by the number of rounds following the round.",
+  "novelty": "A single move can reassign many signers across rounds. Pairing occurrences within subtrees and balancing the resulting signer multigraph splits any pair of schedules into two feasible schedules closer to the first when the maximum discrepancy exceeds one. Their combined native witness volume cannot decrease. This turns any improvement into one within unit load distance, even with both margins and per-round quotas.",
+  "limitations": "Perfect binary layout, one separate uncached proof per round. Empty rounds contribute zero. The neighborhood may be large. No polynomial search, two-signer swap criterion, runtime or security claim. Tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, N/A, N/A, N/A, N/A).",
+  "research_direction": "Section 3.2 exact shared committee Merkle witness costs across constrained rounds.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5758",
+      "relationship": "Our previous peak-volume theorem permits varying row sizes and arbitrary caches. Here both margins and all node quotas bind without a cache."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/561",
+      "relationship": "Single eligible selection minimizing witness costs. Coupled rounds require simultaneous preservation of frequencies."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2678",
+      "relationship": "Weighted one-set greedy loss differs from an exact test with multiple fixed margins."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5773",
+      "relationship": "Our prior common ordering across two layouts uses pairing for a different objective. Here paired incidences balance signer totals across many rounds."
+    },
+    {
+      "reference": "https://d-nb.info/1063330726/34#page=19",
+      "relationship": "Classical two-laminar rounding explains the existence of balanced splits. The proof constructs a split directly and transfers its effect to native witness length."
+    },
+    {
+      "reference": "https://courses.csail.mit.edu/6.854/21/Scribe/s9-minCostFlow/s9-minCostFlow.html",
+      "relationship": "Classical residual-cycle optimality provides a different route to integer flow tests. We use direct midpoint descent without assuming a flow oracle."
+    }
+  ],
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Merkle/Multiproof.lean",
+        "title": "EthLib Merkle multiproofs",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Native recursive helper lists and their sorted lengths define the objective.",
+        "priority_evidence": "Policy v7 pinned EthLib source."
+      }
+    ],
+    "discovery_basis": "Derived a quota-preserving midpoint argument from the native active-subtree identity and balanced edge orientations. Reused the idea of filtering native child positions from our previous Merkle work. No prior bundle imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-margin-balancing.json",
+    "reproduce": "Verify Margin.result with the pinned Signatures Policy v7 Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin with Codex assistance. Native accounting, split construction, constrained optimality test and Lean proof."
+  }
+}
