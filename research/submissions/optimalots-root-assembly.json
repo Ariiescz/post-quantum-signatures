@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "A 254-cycle lower bound for unhinted RV64IM implementations of the 33-chain OptimalOTS verifier",
+  "claim": "Take the admissible secure realization of verify340Spec from #516. Every unhinted OptimalOTS.Riscv.Submission implementing the same oracle computation on every input has a supported execution of at least 254 cycles on the zero public key, zero message and 5,456 zero signature bits. Thus every CyclesAtMost certificate for such a submission has a bound of at least 254.",
+  "novelty": "The 191 compression cycles on the chosen path would yield 194 cycles by #980. An image-dependent repeated word forces the 800-byte final query to occupy at least 99 complete words absent from initial memory. The same path repeatedly changes from marked to zero chain inputs. One accounting invariant charges output footprint, input changes and stores together, allowing buffer overlap and register reuse.",
+  "limitations": "Worst-case lower bound in the pinned oracle machine for this verifier only. No claim of tightness, typical cost, a new upper record, an honest signing distribution or a new security guarantee.",
+  "research_direction": "Verification cycle lower bounds for unhinted OptimalOTS RV64IM submissions",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/516",
+      "relationship": "Supplies the verifier, admissible secure scheme, and bit-list readout lemma used directly in this proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/518",
+      "relationship": "Supplies a certified 339-cycle upper bound for one implementation of the same verifier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/980",
+      "relationship": "Transfers a compression lower bound with three overhead cycles and gives the uniform instruction threshold. The new argument uses the inputs on one branch and the memory they require."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3542",
+      "relationship": "Proves public input readback. Here only a bound on the initial memory alphabet is needed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3607",
+      "relationship": "Covers the output footprint for a single HASH. Here a budget follows the changing output register across the full run."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5172",
+      "relationship": "Gives block semantics and continuation rules. This proof charges all admitted instruction paths rather than a given code block."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5798",
+      "relationship": "My earlier sparse interpreter reproduces the oracle execution. Reproduction does not quantify the obligatory register changes and memory footprint across implementations."
+    }
+  ],
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/RiscvMachine.lean",
+        "title": "OptimalOTS RV64IM machine",
+        "authors": [
+          "OptimalOTS contributors"
+        ],
+        "relationship": "Defines the native image, admitted instruction set, byte metric, loader and verification execution.",
+        "priority_evidence": "The active Signatures policy pins OptimalOTS at 8b140a99."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/516",
+        "title": "OptimalOTS 339-cycle RV64IM-aligned hybrid OTS scheme",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Defines verify340Spec and proves its admissible secure realization.",
+        "priority_evidence": "Credited artifact pr-516-a5cbdf6166f3-75ea0ff43e08."
+      }
+    ],
+    "discovery_basis": "Compared the compression transfer in #980 with the chain transitions and long final input in #516. A repeated word missing from loaded data accounts for the unknown implementation layout."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-root-assembly.json",
+    "reproduce": "Verify Assembly.result under Signatures policy v7 with OptimalOTS.Riscv and the exact credited artifact from #516."
+  },
+  "dependencies": [
+    {
+      "id": "pr-516-a5cbdf6166f3-75ea0ff43e08",
+      "use": "Apply ots_riscv_340_scheme_exists to supply the scheme and transport its verifier equality. Use gOB3 for bit extraction and OtsSpec340 for the exact query sequence.",
+      "importance": "The dependency fixes the admissible secure signature verifier to which the universal machine lower bound applies."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin with Codex assistance. Derived the joint memory and register accounting, branch witness and native cost transfer."
+  }
+}
