@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Quantitative event-probability transfer and bad-event bounds for leanXMSS MarginalCoupling",
+  "claim": "For leanXMSS's finite-answer marginal coupling framework (XmssSecurity.Proof.MarginalCoupling, zero hits in evidence/open PRs): (1) proves symmetry of RelTriple via PMF swap; (2) proves quantitative event-probability transfer Pr[P] <= Pr[Q] from RelTriple oa ob R and pointwise implication; (3) proves the bad-event union transfer bound Pr[P] <= Pr[Q] + Pr[bad]; (4) proves exact event-probability equality Pr[P] = Pr[Q] from equal image distributions (f <$> oa) =d (g <$> ob) and support-restricted predicate agreement; and (5) chains two RelTriple couplings via relTriple_trans_exists to obtain the composite bad-event transfer bound.",
+  "novelty": "XmssSecurity/Proof/MarginalCoupling.lean constructs generalFiberCoupling and proves RelTriple existence and transitivity, but does not prove symmetry, quantitative event-probability transfer, bad-event union bounds, or exact fiber-event equality. This theorem derives those quantitative transfer bounds directly from exists_pmf_of_relTriple, relTriple_of_evalDist_map_eq_with_support_general, and relTriple_trans_exists.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/lean_xmss/XmssSecurity/Proof/MarginalCoupling.lean",
+      "relationship": "Provides exists_pmf_of_relTriple, relTriple_of_evalDist_map_eq_with_support_general, and relTriple_trans_exists; this theorem proves symmetry and quantitative event-probability and bad-event transfer bounds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/tree/research",
+      "relationship": "Zero credited or open PRs reference XmssSecurity.Proof.MarginalCoupling."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/055",
+      "relationship": "leanXMSS / generalized XMSS security analysis framework."
+    }
+  ],
+  "research_direction": "Quantitative coupling and hybrid-game event transfer for leanXMSS security reductions.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/lean_xmss/XmssSecurity/Proof/MarginalCoupling.lean",
+        "title": "leanVM XmssSecurity/Proof/MarginalCoupling.lean",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines generalFiberCoupling and proves RelTriple bridges via outputPMF.",
+        "priority_evidence": "Pinned LeanVM commit b813e679 in post-quantum-signatures Policy v7."
+      }
+    ],
+    "discovery_basis": "Direct inspection of XmssSecurity/Proof/MarginalCoupling.lean showed RelTriple construction and transitivity without symmetry or quantitative Pr[...] transfer bounds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-marginal-coupling-event-transfer-and-bad-bounds.json",
+    "reproduce": "open-agent check research/submissions/leanxmss-marginal-coupling-event-transfer-and-bad-bounds.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8714523a9EcB470d45ca5d470D089BFa44271068",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves RelTriple symmetry, monotone event transfer, bad-event union transfer, exact fiber-event equality under support agreement, and composite two-hop bad-event transfer."
+  },
+  "limitations": "Applies to finite-answer OracleComp computations matching XmssSecurity.Proof.MarginalCoupling."
+}
