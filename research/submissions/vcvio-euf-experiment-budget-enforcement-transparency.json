@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio EUF-CMA budget enforcement: assembled certificate cap leaves the experiment unchanged (formal)",
+  "claim": "Contribution.result proves budget-enforcement transparency for the pinned VCVio EUF-CMA experiment (imports [VCVio.CryptoFoundations.SignatureAlg, VCVio.OracleComp.QueryTracking.Enforcement]). For a signature scheme and EUF adversary over an ambient oracle spec whose honest keygen, sign and verify programs are certified to make at most keygen, sign and verify ambient queries and whose adversary is certified at qh ambient and qs signing queries, wrapping the whole unforgeableExperiment in OracleSpec.enforceOracle at the constant per-index budget keygen + (qh + qs * sign) + verify and projecting the output returns exactly the unenforced experiment program. The budget is assembled by transporting the adversary bounds through the logged signing oracle, charging one honest signing execution per signing query, and converting the resulting whole-experiment query bound to a constant per-index budget.",
+  "novelty": "Upstream proves the pieces separately and leaves the signature join downstream: enforceOracle.fst_map_run_simulateQ makes budget enforcement transparent for an abstract program already assumed to satisfy a per-index bound, with no signature experiment, signing oracle, or honest work in sight, while whole-experiment ROM accounting (RomWorkBounds) counts ambient hash queries but gives no enforcement semantics. Here the per-index budget is derived for unforgeableExperiment itself from adversary and honest certificates, so an EasyCrypt-style bounder can wrap the entire EUF-CMA game at a cap read off the certificates and know the game is unchanged, including the honest signing executions the adversary triggers. Distinct from the single-program enforceOracle saturation frontier (PR #5353, per-index min(n,budget) behaviour of one program, no experiment or certificate assembly), the guardQueryBudget absorbing-defect frontier (PR #4472, weighted-cost guard, no EUF experiment), and the secret-encoding real-ideal and finite-table EUF results (derivation-table gap and table routing under lazy hashing, no budget enforcement).",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 OracleComp.QueryTracking.Enforcement (OracleSpec.enforceOracle, enforceOracle.fst_map_run_simulateQ)",
+      "relationship": "Pinned upstream budget-enforcement oracle and its transparency for an abstract program under an assumed per-index bound. It knows nothing of signature experiments or honest work; this result derives the per-index budget for unforgeableExperiment from adversary and honest query certificates."
+    },
+    {
+      "reference": "VCVio@de1c84d6 CryptoFoundations.SignatureAlg (unforgeableExperiment, runWithSigningOracle, signingOracle)",
+      "relationship": "Pinned upstream EUF-CMA experiment and logged signing oracle over an arbitrary ambient spec. Upstream states no query accounting or enforcement transparency for it; the signing-oracle query transport is proved here."
+    },
+    {
+      "reference": "VCVio@de1c84d6 SignatureAlg.RomWork (RomWorkBounds); rom-work-exact-frontier (PR #3162)",
+      "relationship": "Whole-experiment ambient hash accounting and its necessity frontier. Distinct object: a query count bound for a unifSpec-plus-hash scheme, whereas here the assembled cap is fed to enforceOracle and the conclusion is program equality of the enforced and unenforced EUF experiments over a general ambient spec."
+    },
+    {
+      "reference": "enforceOracle per-index saturation frontier (PR #5353) and guardQueryBudget absorbing-defect frontier (PR #4472)",
+      "relationship": "Single-program enforcement behaviour: saturation of one program against a per-index budget, and the weighted-cost guard's absorbing defect. Distinct: no EUF-CMA experiment, signing oracle, or honest keygen/sign/verify certificates, and no assembled whole-experiment cap."
+    },
+    {
+      "reference": "vcvio-secret-encoding-euf-real-ideal-bound (PR #5744 in judging) and vcvio-euf-experiment-finite-table-slot-routing (PR #5637 in judging)",
+      "relationship": "Secret-encoding real-ideal gap and finite-table slot routing for the EUF experiment, both probability/distribution statements under lazy hashing. Distinct: no derivation oracle or table; here deterministic budget enforcement over a general ambient spec and exact program equality."
+    }
+  ],
+  "research_direction": "Concrete EUF-CMA security accounting: EasyCrypt-style budget enforcement (bounder) for signature games.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-29: research submissions tree 1826 slugs, no enforc/bounder/per-index slug (budget slugs are gas/FORS/Merkle objects); bricks ethpq.org/bricks.json enforceOracle 0, fst_map_run_simulateQ 0, budget-enforcement 0, bounder 0, IsPerIndexQueryBound 2; PR search declaration names fst_map_run_simulateQ 0, enforceOracle unforgeable 0, budget bounder signature experiment 0, IsPerIndexQueryBound unforgeableExperiment 0, enforceOracle only the single-program saturation PR #5353, guardQueryBudget only PR #4472. Anchors read at VCVio@de1c84d6 in EthLib packages; proof verified against real pinned imports."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-euf-experiment-budget-enforcement-transparency.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-euf-experiment-budget-enforcement-transparency.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved EUF-CMA budget-enforcement transparency: transported the adversary's ambient-query and signing-query bounds through the logged signing oracle (one honest signing execution charged per signing query), assembled the whole-experiment cap keygen + (qh + qs * sign) + verify from honest keygen/sign/verify certificates, converted it to a constant per-index budget, and composed with enforceOracle.fst_map_run_simulateQ to show the enforced experiment program equals the unenforced one."
+  },
+  "limitations": "The cap is constant across ambient indices, so it is the whole-experiment query total rather than a tight per-index profile; a scheme whose honest programs concentrate queries on one index still pays the total. Certificates must bound every ambient query of the honest algorithms, and ambient answers need inhabited types for the enforcement fallback, although the fallback is never reached at the assembled cap. The result is transparency of enforcement, not a bound on the EUF-CMA win probability itself, which downstream arguments must supply."
+}
