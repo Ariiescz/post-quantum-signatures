@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "EIP-8530 VRF reveal slot binding: honest reveal valid, accepted reveal is honest opening or explicit hash collision",
+  "claim": "For EthLib's EIP-8530 VRF tree of secrets (isValidVrfProof, depth 31, leaf H(\"VRF_LEAF\" || secret || LE_8(slot))), for every seed and slot below 2^31: the honest reveal computeVrfProof seed slot is valid under computeVrfRoot seed; and every reveal accepted under that root at any slot t congruent to slot modulo 2^31 either is the honest opening (secret equals computeVrfSecret seed slot and t = slot), or exposes an explicit collision: the Merkle findCollision search on the two climbs succeeds, or two different (secret, slot) pairs hash to one VRF leaf. So a client reading the secret of an accepted reveal reads the honest secret of the claimed slot, and replay at slot + k*2^31 is impossible without a hash collision.",
+  "novelty": "Upstream EthLib proves honest reveal validity (isValidVrfProof_computeVrfProof) and generic Merkle position binding (climb_binding) separately; neither gives the verifier-facing statement. Closed #3365 characterized acceptance exactly (unique accepting root, low-31-bit path, slots past 2^31 not rejected) but proves no uniqueness of the revealed secret and no replay binding. This piece joins honest completeness to collision-extracting slot binding at the actual isValidVrfProof verifier, covering replay slots congruent modulo 2^31.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3365",
+      "relationship": "Closed unmerged: exact acceptance frontier for isValidVrfProof (unique accepting root, low-31-bit path, past-2^31 slots not rejected). No honest-secret uniqueness, no collision extraction, no replay binding; this piece does not claim its frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1725",
+      "relationship": "Closed unmerged: abstract hash-based VRF uniqueness frontier for OTS-proof VRFs (fiber bounds). Different object; no EthLib Merkle reveal, no slot binding."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5567",
+      "relationship": "Open: VRF sortition grinding/stake-splitting fairness accounting. No reveal validity or slot binding."
+    }
+  ],
+  "research_direction": "RANDAO/VRF reveal soundness for EIP-8530: accepted reveals bind to the honest secret and slot modulo explicit hash collisions.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Upstream EthLib Consensus.Proofs.HonestVrf proves honest reveal validity and Cryptography.Proofs.Merkle.Binding proves climb position binding, but no statement joins them at isValidVrfProof; the low-31-bit climb path leaves replay slots congruent modulo 2^31 unaddressed. Live gh double-check 2026-12-29: VRF/isValidVrfProof search returns only closed #3365/#1725 and open #5567, none covering secret uniqueness or replay binding."
+  },
+  "limitations": "Collision extraction is disjunctive (node-hash search success or leaf-hash pair collision), not a computational reduction with a concrete advantage bound. Slots are bound modulo 2^31 congruence classes; a reveal at a slot in a different class is not addressed. Honest completeness needs slot below 2^31 as upstream.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vrf-reveal-slot-binding.json",
+    "reproduce": "Run pnp check on this submission; source compiles against pinned EthLib Consensus.Proofs.HonestVrf and Cryptography.Proofs.Merkle.Binding.Index with only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved honest completeness plus collision-extracting slot binding for EthLib EIP-8530 VRF reveals, including replay slots congruent modulo 2^31."
+  }
+}
