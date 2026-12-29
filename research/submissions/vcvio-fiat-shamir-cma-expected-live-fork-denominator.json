@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Fiat-Shamir EUF-CMA in VCVio: replace the worst-case fork denominator by the expected number of live challenge queries",
+  "claim": "Proves FiatShamirLive.result over pinned VCVio@de1c84d6 (VCVio.CryptoFoundations.FiatShamir.Sigma.Security) for any SigmaProtocol over DecidableEq types M, Commit, and Chal, SampleableType Wit, GenerableRelation Stmt Wit rel (hr), finite nonempty SampleableType Chal, SpeciallySound, an HVZK simulator sim with error zeta, and simCommitPredictability with error beta, together with any EUF-CMA adversary A for FiatShamir.inROM satisfying signHashQueryBound M (A.main pk) qS qH at every public key pk. Using the exact pinned wrapped adversary B := cmaToNmaAdv sigma hr M sim A and the exact pinned extraction reduction cmaReduction sigma hr M sim A qH, define D as the expected value of t.queryLog.length under Fork.runTrace and hr.gen, and define eps as SignatureAlg.unforgeableAdvantage (runtime M) A minus (qS * zeta + qS * (qS + qH) * beta). Then D <= qH + 1 and eps * (eps / D - challengeSpaceInv Chal) <= Pr[hardRelationExperiment hr (cmaReduction sigma hr M sim A qH) = true]. This weakly dominates FiatShamir.euf_cma_bound for the identical reduction and hypotheses by replacing qH + 1 with D, and strictly improves the bound whenever D < qH + 1 and eps > D / |Chal| (dropping the positive-bound threshold for eps from (qH + 1) / |Chal| to D / |Chal|, while matching the baseline when D = qH + 1 and leaving the signing simulation loss unchanged).",
+  "novelty": "Pinned VCVio FiatShamir.euf_cma_bound divides by qH + 1 regardless of how many live random-oracle misses occur. Here we split each slot of the first run with Cursor.splitAtValid so unreached slots have zero selection probability and reached slots pay the variational x^2 term only on Pr[s < t.queryLog.length], then average over keys and slots via mean_eq_tail_sum before setting x = a / D. Unlike the clipped-overlap CMA-to-NMA simulation-loss refinement (which stops at forkable NMA advantage without addressing the extraction denominator), unweighted qH + 1 slot-marginal bounds, seeded-fork replay query bounds, single-slot contextFork probability partitions, or thin corollary wrappers over euf_cma_bound, this leaves euf_cma_to_nma unchanged and reproves the end-to-end NMA-to-extraction replay-forking stage with expected live fork denominator D.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Security.lean",
+      "relationship": "Defines FiatShamir.euf_cma_to_nma and baseline FiatShamir.euf_cma_bound with worst-case denominator qH + 1."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Fork.lean",
+      "relationship": "Defines Fork.runTrace, Fork.advantage, Fork.forkPoint, and the cache-lockstep and queryLog length lemmas used in the proof."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/ReplayFork.lean",
+      "relationship": "Provides contextFork_propertyTransfer and the collision and guarded-component inequalities used per slot."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/PolyFun/blob/7f64d8b21a0e52d5f84b1a9477e9e65e44edf429/PolyFun/PFunctor/Free/Cursor/Occurrence.lean",
+      "relationship": "Provides Cursor.splitAtValid and Split.map_completeFork_found used to isolate reached oracle occurrences."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/5c87be71f1a0d1e49beb8a4688113bf4877eaec5/research/submissions/vcvio-fs-forking-slot-marginal-exact-frontier.json",
+      "relationship": "Prices the unweighted (qH + 1) algebraic forking marginal rather than replacing qH + 1 by expected live misses D."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/d5764b0fea19c084b9e3cfd07e7c7756bb63a1d5/research/submissions/replay-fork-exact-probability-partition.json",
+      "relationship": "Proves exact slot-level equality partitions for contextForkPair and contextFork without charging live query lengths into an EUF-CMA reduction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/a9007baa87ad37f13415a043bd9c9dffa13c8acd/research/submissions/seeded-fork-live-query-budget-exact-frontier.json",
+      "relationship": "Bounds replay queries of SeededFork rather than the expected first-run live query denominator in FiatShamir.cmaReduction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/bc1f044b49d8f0d67b282291b2091fe2ff7abc05/research/submissions/vcvio-fs-clipped-overlap-cma-nma.json",
+      "relationship": "Sharpens the orthogonal CMA-to-NMA signing simulation loss and stops at forkable NMA advantage without addressing the extraction denominator, whereas this theorem leaves euf_cma_to_nma unchanged and replaces qH + 1 by D."
+    }
+  ],
+  "research_direction": "Classical ROM Fiat-Shamir signature security bounds with expected live fork denominator",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived directly from pinned VCVio@de1c84d6 Cursor.splitAtValid, Fork.runTrace, and ReplayFork APIs by charging the variational quadratic term only on reached occurrences and optimizing after key and slot averaging."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fiat-shamir-cma-expected-live-fork-denominator.json",
+    "reproduce": "pnp check research/submissions/vcvio-fiat-shamir-cma-expected-live-fork-denominator.json --lean under pinned Docker image ghcr.io/muncleuscles/open-math-full-lean-v7@sha256:ba418ed153df7860f7e42dd2d1bac0f94513c6b27a8518174c01b3e24521de2b"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and formalized the expected live-fork-denominator Fiat-Shamir EUF-CMA security bound in Lean 4.36.0 with AI assistance."
+  },
+  "limitations": "Applies to the non-aborting FiatShamir.inROM signature transform in the classical random oracle model with finite nonempty sampleable challenge space under SpeciallySound, HVZK, simCommitPredictability, GenerableRelation, SampleableType Wit, and DecidableEq hypotheses, covering post-quantum identification-based Sigma protocols (such as hash-based, MPC-in-the-head, and code-based schemes without discrete-log or pairing assumptions) but not Fiat-Shamir with aborts or QROM adversaries. D depends on the distribution of live hash misses in Fork.runTrace for the wrapped adversary rather than being an adversary-independent constant. FiatShamirLive.result proves D <= qH + 1 without a separate Lean witness exhibiting D < qH + 1 and leaves the euf_cma_to_nma signing loss unchanged. The bound weakly dominates FiatShamir.euf_cma_bound and strictly improves it only when both D < qH + 1 and eps > D / |Chal| (otherwise truncated subtraction can yield zero on one or both bounds). No concrete FORS predicate or byte and EIP-7623 gas 5-tuple applies because this theorem covers generic Fiat-Shamir signature reductions for arbitrary query budgets qS and qH including 2^16 and 2^20."
+}
