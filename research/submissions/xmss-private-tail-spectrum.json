@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "algorithm",
+  "title": "Exact spectrum of minimum accepted EthLib XMSS prover bytes under row and key limits",
+  "claim": "Fix one message and d distinct keys, each with a valid signature. Vary statements covering exactly these keys over at most n rows of at most w keys each, without repeats within a row and with at most m occurrences per key (m positive). The minimum accepted claimSet prover output over all ragged signature arrays can be exactly 1620s bytes iff some natural k at most min(n,d) satisfies d <= s <= min(kw, k + min(k,m)(d-k)). Includes empty inputs.",
+  "novelty": "Every used prefix in a minimum has a globally private final key. The remaining slots obey simultaneous row and multiplicity bounds. Cyclic slices of the other keys and private final keys realize every allowed minimum, with no shorter accepted native output.",
+  "limitations": "Spectrum across statement families, not an algorithm for minimizing a given instance. One common message. EthLib claim-set byte model only. Signature tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1620s aggregate bytes including key and message per entry, N/A, N/A, N/A, N/A). No security or consensus claim.",
+  "research_direction": "Sharp signature aggregation byte bounds for EthLib XMSS.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1448",
+      "relationship": "Accepted byte lengths for unrestricted checker proofs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2485",
+      "relationship": "Stripping and deletion tolerance of overlapping proofs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5297",
+      "relationship": "Fixed byte stream membership in the prover image."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5739",
+      "relationship": "Set cover encoding via repeated padding within rows. Our spectrum forbids within-row repeats."
+    }
+  ],
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean",
+        "title": "EthLib XMSS claim-set model",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Native claim-set semantics and codec. Local round-trip proof follows the private pinned encoding lemma.",
+        "priority_evidence": "Policy v7 pinned EthLib."
+      }
+    ],
+    "discovery_basis": "Every used prefix in a minimum has a globally private final key. The remaining slots obey simultaneous row and multiplicity bounds. Cyclic slices of the other keys and private final keys realize every allowed minimum, with no shorter accepted native output."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-private-tail-spectrum.json",
+    "reproduce": "Check TailSpectrum.result with the pinned Policy v7 Signatures verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin with Codex assistance. Developed the private terminal bound, matching cyclic construction and Lean proof."
+  }
+}
