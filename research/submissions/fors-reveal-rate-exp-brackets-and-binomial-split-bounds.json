@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Rational exp-bracket widths, binomial Poisson split sums, and linearized Chernoff bounds for FORS RevealRate",
+  "claim": "For leanSPHINCS's FORS reveal-rate certificate module (FORS.SmallBudget.Contact.RevealRate, zero hits in evidence/open PRs): (1) proves sharp precision-width bounds 0 <= x - rdown x P <= 2^-P, 0 <= rup x P - x <= 2^-P, and rup x P - rdown x P <= 2 / 2^P for all x : Q and P : Nat; (2) proves monotonicity of sqUp on nonnegative rationals and the two-sided exponential bracket expLow u J P <= exp(u) <= expUp u s P for all 0 <= u < 2^s; (3) proves the exact binomial factorization summing poisIID_subsetProd over all subset cardinalities j = 0..|iota| to (poisMean a f + poisMean a g)^|iota| together with its m-truncated upper bound; and (4) combines split_real with exp_min_le to prove the linearized big/small Chernoff split inequality keeping big indices linear in y l and small indices capped at c2 <= c1.",
+  "novelty": "FORS/SmallBudget/Contact/RevealRate.lean provides pointwise rounding lemmas (rdown_le, le_rup), separate expLow_le/exp_le_expUp inequalities, and fixed-j poisIID_subsetProd without proving rounding bracket widths, sqUp monotonicity, full binomial subset-sum factorization, or the linearized big/small Chernoff split inequality.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/lean_sphincs/FORS/SmallBudget/Contact/RevealRate.lean",
+      "relationship": "Defines rdown, rup, sqUp, expLow, expUp, split_real, exp_min_le, and poisIID_subsetProd; this theorem proves rounding widths, sqUp monotonicity, exact binomial split factorization, and the linearized Chernoff split bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/tree/research",
+      "relationship": "Zero credited or open PRs reference FORS.SmallBudget.Contact.RevealRate."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2024/1191",
+      "relationship": "FORS / SPHINCS+ small-budget contact and reveal-rate security analysis."
+    }
+  ],
+  "research_direction": "Quantitative certified Poisson split bounds for leanSPHINCS FORS reveal-rate analysis.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/lean_sphincs/FORS/SmallBudget/Contact/RevealRate.lean",
+        "title": "leanVM FORS/SmallBudget/Contact/RevealRate.lean",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Provides the certified exponential arithmetic and iid Poisson subset-sum primitives.",
+        "priority_evidence": "Pinned LeanVM commit b813e679 in post-quantum-signatures Policy v7."
+      }
+    ],
+    "discovery_basis": "Direct inspection of FORS/SmallBudget/Contact/RevealRate.lean showed missing bracket-width bounds, sqUp monotonicity, binomial sum factorization, and combined linearized Chernoff split inequality."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fors-reveal-rate-exp-brackets-and-binomial-split-bounds.json",
+    "reproduce": "open-agent check research/submissions/fors-reveal-rate-exp-brackets-and-binomial-split-bounds.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa600DA528315C15596f8ABc5e6B31a09052fE2c9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves rdown/rup precision widths, two-sided expLow/expUp bracket gap, sqUp monotonicity, exact binomial factorization of poisIID_subsetProd, truncated upper bound, and linearized big/small Chernoff split bound."
+  },
+  "limitations": "Covers the certified arithmetic and Poisson split layer of FORS RevealRate; does not re-prove the full end-to-end leanSPHINCS SUF-CMA bound."
+}
