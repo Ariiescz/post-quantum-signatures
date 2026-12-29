@@ -1,0 +1,102 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tight Live-Adaptive Multi-User Parallel-QROM (MAXDEPTH) SUF-CMA and EUF-CMA Security for Stateful Multi-Layer XMSS^MT and Heterogeneous-Height HSS",
+  "research_direction": "Live-adaptive multi-user Parallel-QROM (MAXDEPTH) SUF-CMA and EUF-CMA security for stateful multi-layer XMSS^MT and heterogeneous-height HSS",
+  "claim": "Proves `ParallelQromAdaptiveXmssMtTight.result` (dependencies `[]`, 0 self-definitions in the statement, baseline-only over pinned `VCVio` and `QuantumFoundations`) inside a live two-port stateful `QuantumRuntime` (`Port := Nat + (Fin u x Path h x Msg)`): width-`w` parallel QROM queries (`inl w`) interleaved adaptively with an unlimited single-use classical stateful signing oracle (`inr (i, path, m)`) tracked in a classical register `Log := (Fin u x Path h) -> Option Msg` (issuing a signature once per `(i, path)` leaf and answering `none` on reuse).\n\nFor `u` users, arbitrary `(dL + 1)`-layer heterogeneous-height hypertrees `h : Fin (dL + 1) -> Nat` with exact total height `Htot = sum_{lay} h lay`, `p`-chain length-`L` `WOTS+`/`WOTS+C` leaves with any non-trivial incomparable encoding `enc : Y -> Fin p -> Fin (L + 1)`, domain-separated tweakable hash `H : PK x ADRS x M -> Y`, PRF-derived per-layer WOTS+ secret seeds `s = H(pk_i, a_0((lay, la), c), encSK(sk_i))`, and PRF-derived per-leaf message randomizers `r = H(pk_i, a_1(path), encSK(sk_i))`, let `C := (sum_{lay} h lay) + (dL + 1) (L + 2)`:\n1. Full Live-Adaptive Multi-User Stateful `SUF-CMA` and `EUF-CMA` Security: For any `d`-depth `Q`-point parallel quantum procedure with live adaptive stateful signing queries and any output extractor `out : PKu -> Out -> Cand`, producing a verifying candidate `(i, path, m, sg)` that is either `SUF`-fresh (`log (i, path) != some m \\/ sg != sTuple(H, pk, sk, i, path, m)`) or `EUF`-fresh (`forall path', log (i, path') != some m`) has probability `<= ((8 d + 4) Q / |SK| + (2 (C + 4) + 8 (C + 5) d Q) / |Y|) * tr(rho)` (injective `PK.seed`) and `+ u (u - 1) / (2 |PK|) * T` (random `PK.seed`) — square-root-free, with exact heterogeneous height sum `sum_{lay} h lay`, zero dependence on user count `u`, total tree size `2^Htot`, chain count `p`, or signing query count `q_S`, and no `FORS`/`ITSR` penalty.\n2. Universal Symbolic `2^-exp` Parameter Margin: Total security coefficient `<= 2^-exp` whenever `2^(exp + ld + lQ + 6) <= |SK|`, `2^(exp + ld + lQ + lC + 6) <= |Y|`, `2^(exp + 2 lu + 1) <= |PK|`, `d <= 2^ld`, `Q <= 2^lQ`, `C + 5 <= 2^lC`, and `u <= 2^lu`.\n3. Concrete Parameter Margins: Instantiates directly (`Q <= 2^64, u <= 2^32`, 256-bit & `d <= 2^40` unless noted) to RFC 8391 `XMSSMT-SHA2_20/2_256` (`C=54 -> <= 2^-140`), `XMSSMT-SHA2_40/4_256` (`C=108 -> <= 2^-139`), `XMSSMT-SHA2_60/12_256` (`C=264 -> <= 2^-137`), RFC 8554 / NIST SP 800-208 heterogeneous 2-level `HSS` `H15/H10` (`C=59 -> <= 2^-140`), heterogeneous 3-level `HSS` `H20/H15/H10` (`C=96 -> <= 2^-139`), and Ethereum Hegota 144-bit 2-layer `leanXMSS^MT` (`C=66, L=16, 288-bit, d <= 2^64 -> <= 2^-147`).",
+  "novelty": "First machine-checked live-adaptive multi-user Parallel-QROM (`MAXDEPTH`) `SUF-CMA` and `EUF-CMA` security proof for stateful multi-layer `XMSS^MT` (RFC 8391 Section 4.2) and heterogeneous-height `HSS` (RFC 8554 Section 6 / NIST SP 800-208), modeling width-`w` parallel QROM queries interleaved adaptively with an unlimited single-use classical stateful signing oracle inside a live two-port `QuantumRuntime`, with square-root-free bounds scaling linearly in `sum_{lay} h lay + (dL + 1)(L + 2)` and independent of `u`, `2^Htot`, `p`, and `q_S`.\n\nClosest prior art: `#5474` covers single-tree stateful `XMSS`/`leanXMSS`/`LMS` (`dL = 0`, no multi-layer hypertree); `#5611` covers stateless `SLH-DSA`/`leanSPHINCS` (uniform height `hSub`, `q_S`-capped `FORS` + `ITSR` penalty, no stateful single-use bottom-layer `WOTS+` or randomized `H_msg` target-collision reduction); `#5396` and `#5307` treat static (non-adaptive) parallel-QROM hypertree and `WOTS+` primitives without an interactive signing oracle.\n\nNew proof steps: (1) Dependent heterogeneous path & sigma-indexed Merkle formalism (`MtPath h`, `MtNodeDom h`) unifying homogeneous `XMSS^MT` and heterogeneous `HSS` (`H15/H10`, `H20/H15/H10`) whose `dL = 0` specialization recovers `#5474` exactly. (2) Exhaustive deterministic 6-way stateful split (`mt_case_split_det`) covering hypertree Merkle/leaf/minimal-index chain collisions, upper-layer (`lay >= 1`) unexposed chain preimages, bottom-layer (`lay = 0`) live-adaptive unexposed `WOTS+` preimages, and bottom-layer randomized `H_msg` target collisions. (3) Two-sided square-root-free stateful O2H (`stateful_twoSided_noSqrt`) and live-adaptive `MU-PRF` reduction (`adaptive_mu_prf_inj`). (4) Upper-layer raw-chain bijection hiding (`avg_upper_unexp_chain_bound`), log-monotone punctured-chain bottom-layer hiding (`avg_bot_unexp_node_bound`), and 3-subhop stateful `H_msg` coupling (`avg_msg_coll_bound`).",
+  "prior_art": [
+    {
+      "reference": "RFC 8391 Section 4.2 (XMSS^MT: Multi-Tree eXtended Merkle Signature Scheme)",
+      "relationship": "Specifies stateful multi-layer XMSS^MT with WOTS+, Merkle hypertrees, PRF seed derivation, and per-leaf randomized message hashing. This PR proves tight live-adaptive multi-user Parallel-QROM (MAXDEPTH) SUF-CMA and EUF-CMA security and concrete 2^-140 / 2^-139 / 2^-137 margins for XMSSMT-SHA2_{20/2,40/4,60/12}_256."
+    },
+    {
+      "reference": "RFC 8554 Section 6 (HSS: Hierarchical Signature System) & NIST SP 800-208",
+      "relationship": "Specifies stateful multi-level HSS allowing heterogeneous per-level tree heights (e.g. H15/H10, H20/H15/H10) alongside homogeneous XMSS^MT. This PR formalizes arbitrary heterogeneous height profiles h : Fin (dL + 1) -> Nat with exact height sum sum_{lay} h lay and certifies H15/H10 (2^-140) and H20/H15/H10 (2^-139) margins."
+    },
+    {
+      "reference": "Hulsing & Kudinov (ASIACRYPT 2022 / ePrint 2022/1061)",
+      "relationship": "Establishes tight sequential-QROM multi-target security for hash-based hypertree signatures; lifted here to live-adaptive two-port stateful Parallel-QROM (MAXDEPTH) for multi-layer XMSS^MT and heterogeneous HSS."
+    },
+    {
+      "reference": "Ambainis, Hamburg & Unruh (CRYPTO 2019 / ePrint 2018/904) & Chung, Guo, Liu & Qian (FOCS 2020 / ePrint 2020/1305)",
+      "relationship": "Provides O2H and parallel-QROM (MAXDEPTH) foundations; extended here to live two-port stateful QuantumRuntime programs with interleaved single-use stateful signing logs, two-sided square-root-free O2H, raw-chain bijection hiding, and live-adaptive bottom-layer WOTS+ and H_msg reductions."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #5474, #5611, #5396, #5307, and #1952",
+      "relationship": "Cover live-adaptive single-tree XMSS/leanXMSS/LMS (#5474), live-adaptive stateless SLH-DSA/leanSPHINCS (#5611), static parallel-QROM hypertree/WOTS+ primitives (#5396, #5307), and sequential leanSPHINCS (#1952). This PR closes the live-adaptive multi-user Parallel-QROM SUF-CMA and EUF-CMA gap for stateful multi-layer XMSS^MT and heterogeneous-height HSS."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6 & lean-crypto-foundations/QuantumFoundations@5ecbeec2",
+      "relationship": "Imported unchanged: quantum oracle runtime, Kraus decompositions, subinstruments, and query charge bounds."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://datatracker.ietf.org/doc/html/rfc8391",
+        "title": "RFC 8391: XMSS: eXtended Merkle Signature Scheme (Section 4.2: XMSS^MT)",
+        "authors": [
+          "Andreas Huelsing",
+          "Denis Butin",
+          "Stefan-Lukas Gazdag",
+          "Joost Rijneveld",
+          "Aziz Mohaisen"
+        ],
+        "relationship": "Defines multi-layer stateful XMSS^MT; this PR proves tight live-adaptive multi-user Parallel-QROM (MAXDEPTH) SUF-CMA and EUF-CMA security and certifies XMSSMT-SHA2_{20/2,40/4,60/12}_256.",
+        "priority_evidence": "IETF RFC 8391 (May 2018)."
+      },
+      {
+        "reference": "https://datatracker.ietf.org/doc/html/rfc8554",
+        "title": "RFC 8554: Leighton-Micali Hash-Based Signatures (Section 6: Hierarchical Signature System / HSS)",
+        "authors": [
+          "David McGrew",
+          "Michael Curcio",
+          "Scott Fluhrer"
+        ],
+        "relationship": "Defines heterogeneous-height multi-level stateful HSS; this PR proves tight live-adaptive multi-user Parallel-QROM (MAXDEPTH) SUF-CMA and EUF-CMA security for arbitrary height profiles h : Fin (dL + 1) -> Nat and certifies H15/H10 and H20/H15/H10.",
+        "priority_evidence": "IETF RFC 8554 (April 2019) & NIST SP 800-208 (October 2020)."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2022/1061",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hulsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "Establishes tight sequential-QROM multi-target security for hash-based hypertrees; lifted here to live-adaptive two-port stateful Parallel-QROM (MAXDEPTH) for stateful XMSS^MT and heterogeneous HSS.",
+        "priority_evidence": "ASIACRYPT 2022 / IACR ePrint 2022/1061."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2020/1305",
+        "title": "Tight Quantum Time-Space Tradeoffs for Function Inversion",
+        "authors": [
+          "Kai-Min Chung",
+          "Siyao Guo",
+          "Qipeng Liu",
+          "Luowen Qian"
+        ],
+        "relationship": "Provides parallel-QROM (MAXDEPTH) depth-query tradeoff foundations; extended here alongside O2H (ePrint 2018/904) to live-adaptive multi-layer stateful XMSS^MT and heterogeneous HSS.",
+        "priority_evidence": "FOCS 2020 / IACR ePrint 2020/1305."
+      }
+    ],
+    "discovery_basis": "On 2026-12-28 we surveyed MuncleUscles/post-quantum-signatures (open, merged, and closed PRs matching XMSS^MT, XMSSMT, HSS, multi-tree, hypertree, SUF-CMA, EUF-CMA, adaptive, MAXDEPTH, QuantumRuntime). No live-adaptive multi-user Parallel-QROM (MAXDEPTH) SUF-CMA/EUF-CMA theorem for stateful multi-layer XMSS^MT or heterogeneous-height HSS with an interactive single-use signing oracle inside QuantumRuntime and concrete RFC 8391 / RFC 8554 / Hegota parameter margins exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-adaptive-xmssmt-hss-suf-cma-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-adaptive-xmssmt-hss-suf-cma-tight.json --lean` (Policy v7, `lean4:4.36.0`, dependencies `[]`). Local: axioms `['Classical.choice', 'Quot.sound', 'propext']`, `bundle_hash` `4ddaa20cb514646bac474d5cb3d94a9124e531686458ae782514b712fca7282b`, `statement_hash` `0085ee64c93a068568ffabaa18e244a3dc7cabef43ad9ab8777866fc5255e8bb` (31316 B), source 245545 B, bundle 248627 B, `leanexport` 265.67 MB / 4,908,158 interned nodes, `IntakeProbe` 22.7s (`truncated: false, fallen: 0, VCVio: 15, QuantumFoundations: 11`), 6/6 kernels PASS (479.6s): leanchecker 43.4s, leanchecker-paranoid 51.7s, lean4lean 52.4s, nanoda_bin 15.8s, con-leche 190.1s, con-ron 126.2s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `ParallelQromAdaptiveXmssMtTight.result` (zero dependencies), ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models domain-separated tweakable hash calls as a quantum random oracle (QROM) rather than a concrete compression function or sponge (SHA-256, SHAKE256, Poseidon2). Models the stateful signing oracle as an unlimited classical single-use oracle per `(user, path)` leaf interleaved adaptively with width-`w` parallel quantum superposition QROM queries; superposition signing queries (BZ-style quantum chosen-message queries) and state-reuse faults are outside scope. Models `WOTS+`/`WOTS+C` via any non-trivial incomparable encoding `enc : Y -> Fin p -> Fin (L + 1)` and assumes distinct per-domain addresses `a0..a5` and injective message/key encodings. Public keys are modeled via `PK.seed` with birthday term `u(u - 1)/(2 |PK|)` for uniform random `PK.seed` and zero birthday term for injective `PK.seed`. The universal `2^-exp` margin uses small constant bit overheads (`6`, `6`, `1`) valid uniformly for all `d, Q, C, u >= 0`."
+}
