@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "One epoch collision in a delta-complete base admits a 1-query replay of advantage >= 1-delta: epoch lift to SyncSignatureAlg loses no completeness",
+  "claim": "What is proved: for any deterministic-verify SignatureAlg base scheme and any epoch encoding enc : E -> M -> M', there exists a SyncSignatureAlg scheme (epoch-tagged sign/verify, keygen characterized with SK' = PK x SK) such that (1) completeness transports with no loss: base Complete delta implies lift Complete delta at the same delta, for arbitrary runtime, by program equality of the two experiments; and (2) injectivity of enc is necessary: if two distinct epochs collide under enc and the base is Complete delta, there is a 1-query replay adversary whose unforgeableAdvantage is at least 1-delta. Why it matters: epoch signers (hash-based multisignature model) reusing a plain scheme per epoch need to know whether completeness is lost and whether epoch-encoding injectivity is load-bearing. This piece answers both: completeness is lossless for every enc, while for a delta-complete base, security collapses to advantage at least 1-delta (full mass at delta=0) as soon as enc has one collision. The scope of enc is cut exactly, not a loose universal.",
+  "novelty": "No credited or open piece constructs a generic lift from SignatureAlg to SyncSignatureAlg. Merged #5256 gives leanXMSS as a concrete synchronized scheme, no generic construction; #4148/#5347 price synchronized advantage structure (SUF=EUF+malleability, same-message extraction), no construction and no encoding necessity; open #5684 is a signing-query budget frontier. Merged #4944 characterizes a message-encoding wrapper for the one-time OptimalOTS Secure predicate (injectivity dividing line with preservation); this piece is a cross-type construction SignatureAlg -> SyncSignatureAlg with completeness transport at the same delta and a quantified 1-query replay lower bound, a different anchor, predicate and conclusion. Closed #5141/#5016 are frontier/threshold shapes, not construction+separation. Live double check 2026-12-29: epoch lift 0 hits, epoch replay only unrelated closed #811.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5256",
+      "relationship": "Merged leanXMSS as a concrete SyncSignatureAlg instance with correctness and SY-SUF-CMA; no generic lift from SignatureAlg and no epoch-encoding necessity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4148",
+      "relationship": "Merged synchronized advantage structure: SUF equals EUF plus exact malleability mass. No construction, no completeness transport, no replay bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5347",
+      "relationship": "Merged same-message SUF extraction of two distinct valid signatures at one epoch. Advantage structure only; no lift."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4944",
+      "relationship": "Merged message-encoding wrapper characterization for OptimalOTS: injectivity divides its Secure predicate, with preservation/reflection/replay sharpness. Different anchor (one-time OptimalOTS), predicate and conclusion; this piece is a cross-type SignatureAlg -> SyncSignatureAlg construction with same-delta completeness transport and a 1-query replay advantage >= 1-delta."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5684",
+      "relationship": "Open exact signing-query budget frontier (qs queries burn at most qs epochs). Budget counting, not a construction or encoding separation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5141",
+      "relationship": "Closed active-epoch frontier shape; not construction+separation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5016",
+      "relationship": "Closed correctness error threshold shape; not construction+separation."
+    }
+  ],
+  "research_direction": "Generic constructions into SyncSignatureAlg and load-bearing encoding hypotheses for epoch signers.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Limitations gap: upstream SyncSignatureAlg has no generic lift from SignatureAlg; the sign/verify interface mismatch (pk argument, monadic vs deterministic verify, Option failure) is undocumented as a construction, and whether epoch-encoding injectivity is load-bearing was unpriced. This piece constructs the epoch-tagging lift, transports completeness at the same delta, and shows one encoding collision admits a 1-query replay forgery of advantage at least 1-delta."
+  },
+  "limitations": "EUF preservation under injective enc (sync advantage at most plain advantage) is out of scope, a separate reduction. The deterministic-verify hypothesis hv is an interface characterization, not an artificial narrowing: SyncSignatureAlg verify is a pure Bool function by type, so genuinely randomized verify has no sync counterpart. Delta is arbitrary including 0; runtime arbitrary (program equality).",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/epoch-tagging-lift-sync-signature.json",
+    "reproduce": "Run pnp check on this submission; source compiles against pinned VCVio (VCVio.CryptoFoundations.SignatureAlg, VCVio.CryptoFoundations.SyncSignatureAlg.Unforgeability) with only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the epoch-tagging lift from any deterministic-verify SignatureAlg to SyncSignatureAlg: completeness transports at the same delta for every epoch encoding, and one encoding collision admits a 1-query replay forgery of advantage at least 1-delta, showing injectivity is load-bearing."
+  }
+}
