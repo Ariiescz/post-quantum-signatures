@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "#2961's seed-ratchet forward-security factor T is necessary: for seed-determined weak keys its bound is tight up to a factor 4 for T <= 2^k (formal)",
+  "claim": "Proves Fw.result in Lean 4.36.0 over the pinned Statement.SufCma (leanEthereum/leanVM@b813e679), with our credited #2961 as the one dependency: the factor T of #2961's forward-security bound for the Keccak-256 seed ratchet fs B T, which its record lists as 'not shown necessary', cannot be removed. #2961 bounds forgeries at an unbroken period by 2^(tau+1) times B's one-key bound plus additive cost terms, T <= 2^tau. For any scheme S of the pinned game with seeds Fin (2^256), wk k S is S whose key from seed s is flagged weak when s < 2^(256-k) (flag in the public key; a weak key accepts every forgery; key generation stays a function of the seed). In fs (wk k S) T the period seeds come from the ratchet, so the flags are not independent coins. For T >= 1, k <= 256, a forgery f0 that S's winning condition accepts on the empty transcript, and S's key generation, signing and verification of at most K, Sg, V permutation calls: (1) the strategy adv, which makes no query and names the first flagged period with f0, wins #2961's game with probability at least 1 - (1 - 2^-k)^T - T^2 eps(T(K+2) + V), eps(x) = x 2^-256 + (x+2)(x+3) 2^-510 (#2961's per-hop PRF loss); (2) if S's seeds are uniform, k <= bits and S is StronglyUnforgeable N slack bits, then wk k S is StronglyUnforgeable N (slack + 2^(bits-k)) bits, so it meets #2961's hypotheses and its one-key game is won with probability at most 2^-k plus S's bound. Reading (arithmetic, not a Lean clause): at q = 0 #2961 bounds fs (wk k S) T by about 2^(tau+1-k) plus S's terms, and 1 - (1 - 2^-k)^T >= T/(T + 2^k); for T = 2^tau <= 2^k the bound is attained up to a factor 4 and S's terms. Game and model: Statement/SufCma.lean lines 31-90, Statement/RandomPermutation.lean lines 97-115.",
+  "novelty": "New: (1) the first lower bound in #2961's forward-security game, showing its factor T tight up to a constant. (2) Its parts: #1036's PRF theorem read the other way through the negated distinguisher (hop) and carried along #2961's hybrid chain, t + 1 hops for period t (chain_lo); the disjoint per-period split as a lower bound (split_lo); the flag probability in the last ideal hybrid, where periods 0..t have uniform base seeds (ideal_lo); the one-key bound of the seed-determined variant, whose reduction fixes the flag to false (single). Unlike #1568 and our #5454, where each key's flag is an independent coin (with coins, #2961's game would only repeat #1568 with N = T), the flags here are functions of ratchet outputs, as for schemes with deterministic key generation. Reused by name: #2961's fs, Dg, gReal, link_eq, mask_eq, real_eq, gE_Dg, gA_game, gA_real, Dg_cost; #1036's prf and run_avg.",
+  "limitations": "The scheme wk k S is artificial (its weakness is a flag in the public key); nothing is said against leanXMSS or leanSPHINCS. The comparison with #2961's bound and the factor 4 are arithmetic from the two clauses and #2961's theorem, not one Lean clause; that #2961's additive terms and its extra bit are needed is not shown. The lower bound loses T^2 eps(T(K+2)+V), negligible for realistic T, K, V. The strategy uses no signing request and no break-in. Classical adversaries, Keccak-f[1600] modelled as a random permutation, as in #2961.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2961",
+      "relationship": "Ours, credited: forward security of the Keccak-256 seed ratchet with loss 2^(tau+1), factor T not shown necessary. Dependency; the factor is shown necessary here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1568",
+      "relationship": "brilliantnodes, credited: coin-flag weak keys show #532's factor N necessary. Pattern adapted to seed-determined flags; nothing imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5454",
+      "relationship": "Ours, credited: coin-flag weak keys show #1129's threshold factor n - |C| necessary. Same family; nothing used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1036",
+      "relationship": "PowerVANO, credited: derandomized signing, with Derand.prf (keyed single-block Keccak-256 is a PRF in the random-permutation model). Its prf theorem is applied in the reverse direction (through #2961)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5332",
+      "relationship": "PowerVANO, closed on statement size, not judged: the coin-flag weak-key pattern for #975's factor Q. Different scheme; nothing used."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/SufCma.lean#L31-L90",
+      "relationship": "The pinned SUF-CMA scheme, game and StronglyUnforgeable, imported unchanged."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/RandomPermutation.lean#L97-L115",
+      "relationship": "The pinned lazily sampled random permutation over Keccak-f[1600] states."
+    }
+  ],
+  "research_direction": "Security reductions for the pinned hash-based SUF-CMA games: matching lower bounds that show where proved losses are tight",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2961",
+        "title": "Forward-secure signatures from a Keccak-256 seed ratchet over any scheme of leanVM's SUF-CMA game: adaptive break-ins cost tau+1 bits (formal)",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Our record; its stated limitation (6), the factor T is not shown necessary, is the gap closed.",
+        "priority_evidence": "Credited record forward-secure-keccak-seed-ratchet-suf-cma."
+      }
+    ],
+    "discovery_basis": "Credited records and PR titles and bodies of every state up to #5699 were searched on 2026-12-29 for #2961, ratchet, forward secure, weak key, necessary and factor T: no lower bound for #2961's game exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/seed-ratchet-forward-security-factor-t-is-necessary.json",
+    "reproduce": "pnp check research/submissions/seed-ratchet-forward-security-factor-t-is-necessary.json --lean; selected theorem Fw.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2961-0c509d7065e8-c68e2946d6ff",
+      "use": "fs states the game; link_eq, mask_eq, real_eq, gE_Dg, gA_game, gA_real and Dg_cost carry clause 1 through its hybrid chain, and its dependency #1036's prf bounds each reversed hop.",
+      "importance": "Essential: the record is about this dependency's factor T and runs in its game."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "A Claude Opus agent working for the submitter designed the weak-key variant and proved the bound in Lean."
+  }
+}
