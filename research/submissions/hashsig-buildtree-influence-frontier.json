@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact influence frontier of pinned HashSig buildTree: leaf interval iff, every node coordinate essential, level/index rigid, leanXMSS root (formal)",
+  "claim": "Contribution.result is stated over pinned leanVM@b813e679 objects (imports Statement.LeanSphincs and Statement.LeanXmss), zero custom definitions in the root statement and zero hypotheses, in the identity monad. For HashSig.OverPermutation.buildTree: (1) locality: buildTree leaf node level index = buildTree leaf' node' level index whenever leaf and leaf' agree on the leaf interval [index*2^level, (index+1)*2^level) and node and node' agree at every coordinate (l,j) with l < level and index*2^(level-1-l) <= j < (index+1)*2^(level-1-l); (2) leaf exactness iff: equality for every node function holds iff leaf and leaf' agree on the whole leaf interval, so every leaf in the interval is essential and no leaf outside matters; (3) node essentiality: at every relevant coordinate (l0,j0) there are leaf, node, node' with node and node' differing only at (l0,j0) whose roots differ; (4) rigidity: equality of buildTree leaf node level index and buildTree leaf node level' index' for every leaf and node forces level = level' and index = index'; (5) leanXMSS instantiation: for every permutation function pi, parameter and seed, any leaf' agreeing with the honest oneTimePublicKey/leafHash leaf function on [0, 2^32) and any node' agreeing with tweakableHash (.node (l+1) j) at l < 32, j < 2^(31-l) gives buildTree leaf' node' 32 0 = LeanXmss.KeyGenerationAndSigning.treeNode pi param seed 32 0, the whole leanXMSS root.",
+  "novelty": "Duplication scan 2026-12-29 of MuncleUscles/post-quantum-signatures: newest 700 PR titles (#4970-5669) scanned by keyword (buildTree: 3 hits, all call-trace/merkleLevels-agreement records #5222/#5345/#5463; influence: 0; essential: 0; dependence: 0 in title search). No record states the exact dependence frontier of pinned buildTree. Nearest: buildTree leaf+node call trace exact (#5345, which calls happen and their schedule, not which leaf/node values the root depends on, with no essentiality or rigidity), merkleLevels agree with buildTree (#5463, leanSPHINCS levels versus buildTree values, not influence), merkleLevelsFrom reconstruction (#5242, which extra node answers rebuild a second table, not root dependence), sibling-flip sensitivity (#4997, EthLib climb intermediate values, not pinned buildTree leaf/node coordinates), climb-order rigidity (#4971, permuted sibling order, not level/index rigidity), authentication-path length frontier (#5669, honest path length, not subtree influence). The whole-scheme signer correctness shape (#5507, credited 225) and FORS ancestor counting/address separation (#5371, rejected routine) are deliberately not revisited: this is an exact iff/essentiality/rigidity frontier, not assembly or counting.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5345",
+      "relationship": "Distinct call-trace record: pinned HashSig buildTree leaf+node call trace exact, keygen budget and schedule value-independent. This proves which leaf and node values the root depends on: locality, leaf-interval iff over all node functions, essentiality of every node coordinate, and level/index rigidity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5463",
+      "relationship": "Distinct agreement record: pinned leanSPHINCS merkleLevels agree with HashSig buildTree at every level with a truncation frontier. This is about buildTree itself in the identity monad for all leaf/node functions, plus the leanXMSS treeNode root instantiation at level 32."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5242",
+      "relationship": "Distinct reconstruction record: exactly which additional node answers reconstruct a second leanSPHINCS merkleLevelsFrom table. This characterizes root dependence directly: agreement on the leaf interval and node coordinates is sufficient, every leaf in the interval and every node coordinate is essential, and (level,index) is rigid."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4997",
+      "relationship": "Distinct sensitivity record: EthLib Merkle climb sibling-flip sensitivity, intermediate values agree iff the sibling prefix agrees. This is the pinned HashSig buildTree subtree frontier over all levels, indices, leaf functions and node functions, with the leanXMSS root as the whole-system instance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4971",
+      "relationship": "Distinct rigidity record: XMSS authentication-path climb order rigidity, permuted sibling order reconstructs the root for all hashes iff identity. This rigidity is of the subtree coordinates themselves: buildTree equality for all leaf/node functions forces level and index equal."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5669",
+      "relationship": "Distinct path-length record: honest XMSS/FORS authentication path recovers the root for all hashes iff its length is the tree height. This is subtree influence: exactly which leaves and node coordinates a buildTree root, and in particular the leanXMSS treeNode root, depends on."
+    }
+  ],
+  "research_direction": "Hash-based signatures: exact influence frontier of pinned HashSig buildTree and the leanXMSS root",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/tree/b813e6792/formal/Statement",
+        "title": "leanVM Statement: HashSignatures, LeanSphincs and LeanXmss (pinned b813e679)",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Defines HashSig.OverPermutation.buildTree, nodePayload, littleEndianBytes and LeanXmss.KeyGenerationAndSigning.treeNode/oneTimePublicKey with Verification.leafHash/tweakableHash, whose exact dependence frontier is the statement; the track pins LeanVM@b813e679.",
+        "priority_evidence": "Checked 2026-12-29 against the pinned Statement sources used for local Lean verification."
+      },
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/205/final",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Merkle-tree background for the hash-based schemes whose pinned Lean definitions (leanXMSS treeNode over buildTree) the statement is about; the frontier itself is about the pinned Lean definitions.",
+        "priority_evidence": "Standard reference for the scheme structure; the statement itself is about the pinned Lean definitions."
+      }
+    ],
+    "discovery_basis": "Fresh-candidate audit 2026-12-29: whole-scheme signer correctness (#5507) credited only 225 against a 475 expectation, read as assembly, and FORS ancestor counting/address separation (#5371) was rejected routine, so this candidate moves to an exact iff/essentiality/rigidity frontier on a pinned surface the newest-700 title scan shows unstated: buildTree dependence. Locality is induction on level. Leaf exactness necessity uses a marker node function that selects, at each node on the path to a chosen leaf i, the payload half containing i (littleEndianBytes 16 injectivity identifies the leaf value at the bottom, a marker value distinct from 0 and from the rival leaf value propagates up), so a disagreement at any interval leaf is detected by some node function. Node essentiality uses an OR-of-children node function with one coordinate forced to 1: the root is 1 iff the forced coordinate lies in the subtree, by induction. Rigidity uses indicator leaves with the OR node function: equality for all leaf/node functions forces each interval endpoint into the other interval, hence equal lengths 2^level and equal starts. The leanXMSS clause is locality at level 32, index 0 applied to treeNode, which is definitionally buildTree of the honest leaf and node functions. Duplication scan of the newest 700 track PR titles (#4970-5669) on 2026-12-29 found no buildTree influence/essentiality record."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hashsig-buildtree-influence-frontier.json",
+    "reproduce": "pnp preflight on the PR (hosted 6-checker Lean verification of research/artifacts/hashsig-buildtree-influence-frontier.json, theorem Contribution.result, imports Statement.LeanSphincs and Statement.LeanXmss)"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: duplication scan of the newest 700 track PR titles, pinned-module inspection, and authoring of the Lean exact influence frontier proof for pinned HashSig buildTree."
+  },
+  "limitations": "Scope boundary: dependence is stated in the identity monad for arbitrary leaf/node functions, so it characterizes exactly which inputs can influence the root, not hash-collision resistance, query counts, or signer/verifier correctness. Node essentiality is existential over leaf/node functions (a fixed node function may ignore a coordinate); leaf exactness is the universal-node iff. The leanXMSS clause is the root locality instance, not a whole-scheme correctness or security statement."
+}
