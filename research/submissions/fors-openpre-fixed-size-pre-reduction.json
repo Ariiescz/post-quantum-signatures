@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "FORS leaf hashes: exact reduction from SM-DT-OpenPRE to k-target SM-DT-PRE by distinct adaptive opening count",
+  "claim": "For any tweakable hash, target cap N and adversary A in the standalone uniform-input SM-DT-OpenPRE game, let p(d) be the probability of winning and opening d distinct retained positions. The input type has a uniform sampler and a default value. Tweaks and outputs have decidable equality. Both games check validity at the end.\n\nTheorem result gives two identities. OpenPRE advantage equals the sum of p(d) for 0 <= d < N. For every k = r + 1, sum the ordinary SM-DT-PRE advantages of B(r,S) over all k-subsets S of the N positions. The sum equals the sum of choose(N-1-d,r) times p(d) over the same d.\n\nB runs the selection phase of A and keeps the first N tweaks. It requests ordinary PRE challenges at retained positions in S and samples the other inputs locally. PRE uses the identity embedding, no collection and cap k. After seed disclosure it supplies all images and answers openings from the local table, with a default at challenge positions. It forwards the candidate at the rank of its position in S only for distinct retained tweaks, a retained position in S and no opening of a retained position in S. Otherwise it returns index k.",
+  "novelty": "The canonical FORS leaf game has target cap N = 2^h * K * 2^a. This gives a choice of ordinary PRE target cap instead of the DSPR and TCR assumptions. Agreement until the first opening of a selected target handles adaptive queries without treating their log as independent. On a win, choose the other k-1 positions from N-1-d, even for a short commitment. Repeated and out-of-range openings do not increase the opening-count loss. If d <= s on wins and k <= N-s, dividing by choose(N,k) gives an average at least choose(N-1-s,k-1)/choose(N,k) times OpenPRE advantage. For example, with at most one distinct retained opening on wins and positive even N, k = N/2 retains at least N/(4(N-1)) of OpenPRE advantage, versus 1/N for k = 1. This example is arithmetic from the identities.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/HashSig/SLHDSA/Security/CanonicalGames.lean#L110-L114",
+      "relationship": "The FORS F problem uses this standalone uniform game. It motivates the reduction but is not imported."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/OpenPREFromTCRDSPR.lean",
+      "relationship": "Defines the separate DSPR plus three times TCR route, not a fixed-size PRE transfer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/178501d34fea0cffab264484903a4d28e83f2acb/research/submissions/sm-dt-openpre-le-dspr-plus-3tcr-coupling.json",
+      "relationship": "Proves that bound by coupling. Here the success weight depends on openings rather than preimage counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/4e975078620ffe88e52a5169b941a5d084e4f0d3/research/submissions/smdt-openpre-from-tcr-dspr-tight.json",
+      "relationship": "Constructs the counting interface and studies sharpness for the DSPR and TCR bound. Neither proof is a dependency."
+    }
+  ],
+  "research_direction": "Classical standard-model security reductions for the FORS leaf hash in SLH-DSA",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched PQS records and artifacts through f3a07885cf87de9fc840ab07df1d4d835dc6825c and open PQS requests for OpenPRE and SM-DT-PRE. Checked VCVio tweakable-hash games at de1c84d6a948a3f7f6b379d94dd4358904188b34 and changes through f245a817ec6f5b1ad38ac024786bdaedcb8cdfac. The initial search also covered archived reports through a559fa7fcefdb43871f39c96e86477db39417080. No matching adaptive mask identity found. The external literature search was not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fors-openpre-fixed-size-pre-reduction.json",
+    "reproduce": "Run pnp check research/submissions/fors-openpre-fixed-size-pre-reduction.json --lean with the pinned Policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the fixed-size reduction and proved the simulation and counting identities in Lean with AI assistance. The games and agreement theorem are from VCVio."
+  },
+  "limitations": "Exact for this construction, not optimality or a concrete hardness bound. Classical games only, with no collection access. No scheme-to-OpenPRE step, full unforgeability or quantum random oracle claim. Neither FORS cost predicate applies. The profile (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, N/A, N/A, N/A, N/A)."
+}
