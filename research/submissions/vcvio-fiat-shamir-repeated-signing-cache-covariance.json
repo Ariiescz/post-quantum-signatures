@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio Fiat-Shamir: exact joint acceptance of two honest signings under one cache; empty-cache defect is a fiber covariance (formal)",
+  "claim": "Proves `FiatShamirMultiQuery.result` (Lean 4.36.0, VCVio@de1c84d6, Policy v7, no dependencies). For every pinned SigmaProtocol σ with finite commitment, private-state, challenge and response types, and every message, two sequential honest sign-then-verify runs of FiatShamir.inROM σ under one FiatShamir.runtimeWithCache cache satisfy: (a) for every cache, the probability that both accept equals Σ_{c₁,e₁,c₂,e₂} m(c₁,e₁)·m(c₂,e₂)·[c₁ = c₂ ? shared_{c₁}(e₁,e₂; cache(msg,c₁)) : A_{c₁,e₁}(cache(msg,c₁))·A_{c₂,e₂}(cache(msg,c₂))], where m is the commitment law, a the per-challenge acceptance of the response, A the one-signing acceptance at a cached or fresh uniform challenge and shared the joint acceptance at one common challenge; (b) at the empty cache, Acc₂ − Acc₁² = Σ_{c,e₁,e₂} m(c,e₁)m(c,e₂)·Cov_r(a(c,e₁,r), a(c,e₂,r)) with r uniform; (c) for an explicit Unit/Bool instance the defect equals 1/4.",
+  "novelty": "New:\n1. #5607 (ours, credited) priced one signing and stated as limitation that no multi-query statement is made. Here two signings are priced exactly for every cache: acceptance is a block product, signings whose commitments collide share one cached or sampled challenge, distinct commitments get independent factors.\n2. The defect from the product of the one-signing marginals is identified exactly as a covariance over the shared challenge, summed over commitment fibers (clause b); it is not determined by the one-signing frontier of #5607.\n3. A strict instance (clause c): joint acceptance 1/2 against marginals 1/2, so the joint law of repeated honest signing is not the product of marginals.",
+  "research_direction": "Exact laws of pinned VCVio signature transforms under the cached random oracle: from one signing to repeated signing",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio/CryptoFoundations/FiatShamir/Sigma.lean",
+      "relationship": "Defines SigmaProtocol, FiatShamir.inROM and FiatShamir.runtimeWithCache; imported unchanged and used by name."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5607",
+      "relationship": "Our credited one-signing acceptance frontier under a programmed cache; this contribution answers its stated multi-query limitation. Not imported."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5607",
+        "title": "Exact VCVio Fiat-Shamir programmed-cache acceptance frontier",
+        "authors": [
+          "Mojtabaa09"
+        ],
+        "relationship": "Its limitation (no multi-query statement) is answered here.",
+        "priority_evidence": "Credited PR in this track."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma.lean",
+        "title": "Fiat-Shamir transform for sigma protocols",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Pinned definitions used by name.",
+        "priority_evidence": "Pinned VCVio revision de1c84d6."
+      }
+    ],
+    "discovery_basis": "Re-read the limitations of our credited #5607 (no multi-query statement) and expanded two sequential signings under the pinned cached runtime by hand before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fiat-shamir-repeated-signing-cache-covariance.json",
+    "reproduce": "Run `pnp check research/submissions/vcvio-fiat-shamir-repeated-signing-cache-covariance.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`). Locally the source compiles against the pinned VCVio with 0 errors, and `#print axioms FiatShamirMultiQuery.result` reports `[propext, Classical.choice, Quot.sound]`."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Idea from our #5607 limitation; statement gated and checked by Claude Code; Lean proof written by a teammate AI agent and compiled and packaged here. Work done by AI coding agents operated by the account holder."
+  },
+  "limitations": "(1) Exactly two signings of one fixed message; the general q-signing block formula is not stated. (2) The commitment-determines-state variance corollary and the programmed-cache optimum for two signings are not stated. (3) Non-aborting sigma protocols with finite types, as in #5607."
+}
