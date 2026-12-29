@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Two-sided seed-and-table bad-event hopping bound for Common.SufCma.romExperiment",
+  "claim": "Generalizes Common.SufCma.StaticSwap.success_eq for post-quantum signature schemes over Common.SufCma.romExperiment. Whenever two schemes S1 and S2 share sample, verify (unrestricted outside the honest query domain P), and win, and their keygen and sign algorithms query only a finite decidable domain P and agree on every tableAnswers P g for all support seeds outside a seed-and-table predicate Bad seed g, proves for every boolean outcome predicate E: (1) Pr[E (romExperiment S2 main).1] <= Pr[E (romExperiment S1 main).1] + badAvg, (2) the symmetric inequality Pr[E (romExperiment S1 main).1] <= Pr[E (romExperiment S2 main).1] + badAvg, where badAvg = (sum_g Pr[Bad seed g]) / |{d // P d} -> BitVec 256|, and (3) exact equality when Bad holds nowhere on support S1.sample.",
+  "novelty": "Common.StaticSwap.success_eq requires universal pointwise equality of keygen and sign across every hash answer function f and treats only the single event r.1 = true. This result relaxes agreement to hold outside a seed-and-table exception predicate Bad seed g over support seeds, keeps verify unrestricted outside P, handles arbitrary boolean outcome predicates E, derives the exact table-averaged error term, and proves both directions plus the zero-exception exact equality.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/common/Common/StaticSwap.lean",
+      "relationship": "Defines StaticSwap, eagerW, phase_eager, and success_eq for exact universal agreement on r.1 = true; this theorem relaxes exact agreement to a seed-and-table exception predicate Bad seed g with two-sided bounds for arbitrary predicates E."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/tree/research",
+      "relationship": "No credited PR or open PR targets Common.StaticSwap or proves the seed-and-table approximate hopping bound for romExperiment."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/leanVM/blob/b813e679/formal/common/Common/Signature.lean",
+      "relationship": "Defines SchemeWithHash, romExperiment, and prob_romExperiment used to drop the hash-call counter before applying eager sampling."
+    }
+  ],
+  "research_direction": "Approximate ROM game-hopping bounds for post-quantum hash-based signature schemes (Common.SufCma.romExperiment, Common.StaticSwap).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/common/Common/StaticSwap.lean",
+        "title": "leanVM Common/StaticSwap.lean",
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "relationship": "Provides run'_romImpl_evalDistEq_eagerW, phase_eager, run'_liftM_bind, and StaticSwap.success_eq generalized here.",
+        "priority_evidence": "Pinned LeanVM commit b813e679 in post-quantum-signatures Policy v7."
+      }
+    ],
+    "discovery_basis": "Because romGame samples the seed before key generation and eagerW samples the finite P-table independently, conditioning on (g, seed) turns any seed-and-table exception predicate Bad seed g into an additive error term equal to the table-averaged probability over support seeds, while leaving verify unconstrained outside P."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/staticswap-bad-event-rom-hopping-bound.json",
+    "reproduce": "open-agent check research/submissions/staticswap-bad-event-rom-hopping-bound.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdFe22784E10dD65Abd40F4f82C619D360bff5467",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqsStaticSwapBadEvent.result with 4 private helpers (prob_romExperiment_event, prEvent_sample_le_add_bad, prob_romExperiment_eager, badProb_eq_sum_div) using zero self-defined symbols in the public statement."
+  },
+  "limitations": "Requires keygen and sign (though not verify) to stay within a finite decidable domain P; adaptive query-dependent bad events depending on adversary queries outside P are not covered by the static table predicate Bad."
+}
