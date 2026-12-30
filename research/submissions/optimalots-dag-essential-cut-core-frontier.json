@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Essential-cut core frontier for OptimalOTS DAG schemes: every cut prunes to an inclusion-minimal essential sub-cut at equal work (formal)",
+  "claim": "For the pinned OptimalOTS.Dag.Graph/Scheme (OptimalOTS@8b140a99), a disclosed node x of a cut A is essential when removing it changes the evaluated set; a cut is essential when every disclosed node is. (1) x in A is essential iff x itself becomes evaluated under A.erase x, iff some root parent chain reaches x avoiding A.erase x at every step and A at every node other than x. (2) Removal is exact: reconstructCost (A.erase x) = reconstructCost A plus the total nodeCost of newly evaluated nodes, revealBits A = revealBits (A.erase x) + len x, and for essential x the extra work is at least nodeCost x, with equality iff no other newly evaluated node has positive cost. (3) Every cut A contains an essential sub-cut A' with the same evaluated set and reconstructCost, revealBits A = revealBits A' plus the total length of discarded nodes, A' inclusion-minimal among its sub-cuts with that evaluated set. (4) Essential nodes are exactly the core: x in A is essential iff x lies in every sub-cut B of A with evaluated B = evaluated A, hence in every essential equivalent sub-cut. (5) Any Scheme index i prunes to an essential sub-cut in a companion scheme on the same graph, verifyCost unchanged at i and elsewhere, revealed bits at i reduced by exactly the discarded length, all Scheme fields discharged. No parameter tuple is claimed and no FORS predicate is used.",
+  "novelty": "Searched 2026-12-29, local merged tree (1842 submissions): no OptimalOTS essential-node, minimal-sub-cut or cut-core submission; the only 'irredundant' hit, optimalots-shadowed-disclosure-malleability, means the weaker A subset Visited A and prunes nodes unvisited under A itself. GitHub PR search same day: 'optimalots irredundant' 0, 'optimalots minimal cut' 0, 'optimalots essential disclosure' 0, 'optimalots redundant disclosure' 0, 'dag irredundant cut' 0, 'optimalots core cut' 0. Shadowed pruning is strictly weaker (a visited node can still be redundant); dag-disclosure-exact gives antitonicity/tradeoff, not essentiality; disclosure-dominator values one extra disclosure, the opposite direction; cut-price optimises at a price, without essential/core structure. Repeat fresh duplicate search immediately before submit.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged optimalots-shadowed-disclosure-malleability",
+      "relationship": "Prunes nodes unvisited under the full cut (its 'irredundant' is A subset Visited A); here essentiality is removal changing the evaluated set, strictly stronger, with minimal essential sub-cut and core law."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged dag-disclosure-exact",
+      "relationship": "Antitonicity and exact revealBits tradeoff for A subset B; here exactly which disclosed nodes are essential, pruned to the essential core at equal work."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged optimalots-dag-disclosure-dominator-frontier",
+      "relationship": "Exact marginal value of one extra disclosure; here the complementary pruning direction and the minimal essential sub-cut that remains."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged optimalots-cut-price-frontier",
+      "relationship": "Optimisation over legal cuts at a bit price; here the exact essential/core structure of a given cut, no price."
+    }
+  ],
+  "research_direction": "OptimalOTS DAG essential-cut core frontier: exact essentiality characterisation, inclusion-minimal essential sub-cuts, and the core law for disclosure pruning",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99/formal/OptimalOTS/Dag.lean",
+        "title": "The DAG signature contract (OptimalOTS.Dag)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned Graph/Visited/evaluated/revealBits/reconstructCost/nodeCost/Scheme/verifyCost quantified over; no proof taken from it.",
+        "priority_evidence": "OptimalOTS@8b140a99 is the pin named in merged track submissions at search time 2026-12-29 (Lean 4.36.0)."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99/formal/OptimalOTS/Model.lean",
+        "title": "OptimalOTS model constants and query cost",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned maxSignatureBits used in the companion-scheme reveal bound.",
+        "priority_evidence": "Same OptimalOTS@8b140a99 pin as the Dag contract."
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-29 local merged tree (1842) and GitHub PRs (no rival; see novelty). Proof: Visited induction for root chains, visited-under-erase transfer, Finset sum splitting, strong induction on cut cardinality, companion Scheme discharging every field."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-dag-essential-cut-core-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/optimalots-dag-essential-cut-core-frontier.json --lean, or the hosted preflight on the PR for the 6-checker verification."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65ba277cC12aE05035f28F285C969714f00c6474",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Statement selection, Lean proof, duplicate search and packaging by the contributor agent for this wallet; no other contributor work claimed."
+  },
+  "limitations": "Structural pruning only: no forgery/security bound; essential sub-cut is inclusion-minimal, not unique or minimum-cardinality among all equivalent cuts."
+}
