@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanXMSS replica range transfer frontier: rebalancing interval safe iff boundary disjoint, quiesced reserved range, sharp repeats (formal)",
+  "claim": "RT.result: dynamic leaf-range transfer between two leanXMSS replicas of one key, arbitrary persist/sign/crash/restart runs before and after handover. Clean mode: donor pre/post capped at transfer start t, receiver post starts at or above t capped below its old range at u, receiver pre floor u; donor leaves below t, transferred leaves in [t,u), receiver pre leaves at or above u, joint nodup, cross order, signature separation, empty transfer forces no release, donor crash variant nodup. Quiesced mode: donor crashed record R, released below t at most R, receiver takes reserved [t,R) capped at R, donor resumes at or above R, joint nodup. Frontier: safety for all continuations from boundary data (donor final record at most R, receiver start at least s) iff R at most s. Sharpness: one-leaf overlap, non-quiesced memory, cap exceeded, already-released interval leaf and donor cap exceeded each repeat a leaf in a concrete schedule.",
+  "novelty": "Merged #5613 proves static disjoint-range replicas safe; its limitations name range assignment/rebalancing and overlapping-range replicas as outside. This is that excluded dynamic operation: pre/post handover phases, donor shrink, receiver expansion, quiesced reserved-interval mode where donor record exceeds receiver start (violating #5613 hypothesis; safety from crashed memory, released-disjointness and receiver cap), iff frontier over boundary data, repeat witnesses per dropped condition. #3045 signing-window lanes, #5617 universal-signature interface, #4580 single-signer trial batches; none transfers ranges. Live search 2026-12-30 incl closed: leaf range transfer signer, range reassignment XMSS, replica range safety, transfer interval replica, signer instances disjoint ranges, rebalancing all zero hits.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5613",
+      "relationship": "Static disjoint ranges; limitations name rebalancing as outside the theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3045",
+      "relationship": "Signing-window overlap lanes; no replica range transfer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5617",
+      "relationship": "Universal-signature interface frontier; no signer state or ranges."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4580",
+      "relationship": "Single-signer out-of-order trial batches; no replicas."
+    }
+  ],
+  "research_direction": "Stateful hash-based signing deployments: replica management, range rebalancing and crash recovery for leanXMSS.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5613",
+        "title": "Disjoint-range leanXMSS replicas jointly safe across crashes and restarts (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Static disjoint ranges; limitations name rebalancing as outside the theorem.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3045",
+        "title": "XMSS signing-window overlap exact frontier: r parallel lanes suffice iff no r+1 pairwise-overlapping windows",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Signing-window overlap lanes; no replica range transfer.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5617",
+        "title": "Exact leanXMSS universal-signature frontier: one signature for every message iff a one-signature cover, signability/usefulness separation (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Universal-signature interface frontier; no signer state or ranges.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4580",
+        "title": "When out-of-order leanXMSS trial batches can return the exact native signing result",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Single-signer out-of-order trial batches; no replicas.",
+        "priority_evidence": "The cited record precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Limitations-first: #5613 limitations name range assignment/rebalancing as outside its static disjoint-range theorem; transfer modes, iff frontier and sharpness witnesses are new."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sig-replica-range-transfer-frontier.json",
+    "reproduce": "RT.result in the artifact source, compiled against pinned EthLib Xmss Leaves module."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized this result for halihalibt. The static disjoint-range precedent is the cited record; the dynamic transfer modes, boundary iff frontier and sharpness witnesses are new formalization, and no theorem of another record is imported."
+  },
+  "limitations": "Two replicas; simultaneous multi-interval rebalancing and counter wrap inherited from upstream. Quiesced mode needs donor crashed and interval disjoint from released leaves, both necessary. Unforgeability not claimed; leaf separation only."
+}
