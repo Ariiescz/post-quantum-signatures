@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tight Parallel-QROM (MAXDEPTH) Straight-Line Linkability, Non-Slanderability, and Adaptive Anonymity for Post-Quantum Linkable Ring Signatures",
+  "research_direction": "Two-port Parallel-QROM (MAXDEPTH) straight-line linkability, non-slanderability, and adaptive anonymity for post-quantum linkable ring signatures",
+  "claim": "Proves `ParallelQromLinkableRingSigTight.result` (dependencies `[]`, 0 self-definitions in the statement, baseline-only over pinned `VCVio` and `QuantumFoundations`) for generic post-quantum Fischlin-Unruh linkable ring signatures (LRS) with salted ring-tag proofs and same-RO key/tag derivation (`pk = H(inPK sk)`, `tau = H(inTag (ctx, sk))`), inside a live two-port stateful `QuantumRuntime` interleaving width-`w` parallel QROM queries (`inl w`) with classical queries (`inr q`).\n\n1. Completeness & Linkability: For every `H, R, ctx, tau, m, r, a, resp`, `s := honSig H R ctx tau m r a resp` satisfies `((forall i c, sigVer R ctx tau (a i) c (resp i c) = true) -> lVer H R ctx m s)` and `s.1 = tau`.\n2. Universal Parallel-QROM (MAXDEPTH) Straight-Line Multi-Signature Extractor & Key/Tag RO Bounds (over any classical oracle `(g, nxt, l_0)` and `d`-depth `Q`-point procedure):\n   (2a) There exists a zero-query compressed-oracle wrapper `(B, rhoB, pj)` (`qB B 0 0`, `tr rhoB = tr rho`) such that for any `k`-special-sound `t`-fold sigma protocol (`decH` fiber `<= mu`), `m` outputs, and event `Cond`, there exists `exSK` with `Pr[Cond /\\ forall j < m, lVer ...] <= (sqrt(Pr_B[Cond /\\ forall j < m, memRing (outR p) (pkOf (exSK p' j)) /\\ tagOf (outC p) (exSK p' j) = (outS p j).1]) + extErr * sqrt(tr rho))^2`, where `extErr = sqrt(8 d Q mu (k-1)^t / |Y|) + sqrt(32 Q^3 / |Y|) + sqrt(2 m mu (k-1)^t / |Y|) + sqrt(2 m t / |Y|)` (zero rewinding, zero `|Chal|` loss).\n   (2b) For any injective `f : alpha -> X` (`inPK`, `inTag`), collisions satisfy `Pr[a != b /\\ H(f a) = H(f b)] <= (sqrt(32 d Q^2 / |Y|) + sqrt(8 / |Y|))^2 * tr rho` (Liu-Zhandry `MAXDEPTH`), and `U`-target preimages satisfy `Pr[H(f a) = ys u] <= (sqrt(8 d Q U / |Y|) + sqrt(2 / |Y|))^2 * tr rho`.\n3. Unified Multi-Witness Linkability Reduction: Given `U` ring keys (`|disc| <= ell` disclosed) and `ell + 1` extracted keys `skw` with ring-member `pkOf` and pairwise distinct tags, either some `skw j` hits an undisclosed key or two witnesses collide on `pkOf` (subsuming unconditional `(N+1)`-out-of-`N` rogue-key linkability, adaptive `(ell+1)`-out-of-`ell` linkability, non-slanderability, and ring authenticity).\n4. Adaptive Parallel-QROM (MAXDEPTH) Anonymity: Under `p_unopen`-min-entropy unopened responses and `eps_hvzk`-HVZK, for the two-phase left-or-right oracle issuing `(pk_0, pk_1)` and an honest salted LRS signature using `sk_b` with same-RO tag `H(inTag (ctx, sk_b))`, `|aAvg false - aAvg true| <= (8 sqrt(d Q/|Salt|) + 8 sqrt(d Q p_unopen) + 2 eps_hvzk + 8 sqrt(2 d Q/|SK|)) * tr rho` (zero `+ 1/|SK|` loss).\n5. Concrete Margins (`t=256, k=2, mu=1, m=ell+1`): Keccak-256 (`|Y|>=2^256, |Salt|,|SK|>=2^384, d<=2^32, Q<=2^38, ell,U<=2^20, p_unopen<=2^-384, eps_hvzk<=2^-154`) gives `extErr^2<=2^-132, collErr<=2^-140, preErr<=2^-160, anErr<=2^-151`; SHA3-512 (`|Y|,|Salt|,|SK|>=2^512, d<=2^64, Q<=2^120, ell,U<=2^32, p_unopen<=2^-512, eps_hvzk<=2^-161`) gives `<= 2^-142, 2^-200, 2^-290, 2^-158`.",
+  "novelty": "First machine-checked live two-port Parallel-QROM (`MAXDEPTH`) unified security proof for post-quantum linkable ring signatures (LRS) inside a live stateful `QuantumRuntime`, proving straight-line compressed-oracle multi-signature extraction (zero rewinding, zero `|Chal|` loss), Liu-Zhandry `MAXDEPTH` key/tag collision and no-sqrt multi-target preimage bounds, unified `(ell+1)`-out-of-`ell` adaptive and `(N+1)`-out-of-`N` rogue-key linkability, full adaptive same-RO anonymity (zero `+ 1/|SK|` loss), and concrete Keccak-256 and NIST `MAXDEPTH` SHA3-512 margins in one standalone zero-dependency theorem.\n\nClosest prior art: `#1278` and `#1472` analyze combinatorial ring anonymity fibers and link dichotomies without QROM, live `QuantumRuntime`, or extraction; `#2143` and `#2439` treat classical Merkle nullifiers; `#4957`, `#5676`, `#5756`, and `#5861` prove Parallel-QROM bounds for non-ring hash-based and blind signatures.\n\nNew proof steps: (1) Two-port stateful compressed-oracle engine (`R0b_CompEngine`) interleaving width-`w` parallel QROM queries with arbitrary classical protocol oracles (`compileCompUncomp`, `avg_winPure_eq_comp`) plus the `Q^3/|Y|` DB collision invariant. (2) Straight-line multi-signature LRS extractor (`R1_LrsExtraction`) extracting `m` witnesses from the final compressed DB (`lrs_extract_multi`) alongside standalone Liu-Zhandry `MAXDEPTH` collision (`ro_coll_maxdepth`), no-sqrt preimage (`ro_preimage_maxdepth`), and unified multi-witness linkability (`multi_witness_linkability_reduction`). (3) Four-hop adaptive Parallel-QROM anonymity hybrid (`R2a_LrsAnonymity`) combining salt decoupling (`8 sqrt(d Q/|Salt|)`), unopened-branch hiding (`8 sqrt(d Q p_unopen)`), statistical HVZK (`2 eps_hvzk`), and simultaneous same-RO key+tag hiding (`8 sqrt(2 d Q/|SK|)`, zero diagonal loss) plus verified Keccak-256 and SHA3-512 margins.",
+  "prior_art": [
+    {
+      "reference": "Joseph K. Liu, Victor K. Wei & Duncan S. Wong (ACISP 2004): Linkable Spontaneous Anonymous Group Signature for Ad Hoc Groups",
+      "relationship": "Introduces linkable ring signatures (LRS) and their core security notions (linkability, anonymity, and non-slanderability). Formalized and proved tightly secure here in the live two-port Parallel-QROM (MAXDEPTH) model with straight-line extraction and adaptive same-RO anonymity."
+    },
+    {
+      "reference": "Dominique Unruh (EUROCRYPT 2015 / ePrint 2014/587): Non-Interactive Zero-Knowledge Proofs in the Quantum Random Oracle Model",
+      "relationship": "Introduces the Unruh transform for straight-line QROM extractability of sigma protocols. Extended and formalized here inside a live two-port Parallel-QROM QuantumRuntime with compressed-oracle multi-signature LRS extraction and zero |Chal| loss."
+    },
+    {
+      "reference": "Mark Zhandry (CRYPTO 2019 / ePrint 2018/1079) & Qipeng Liu & Mark Zhandry (CRYPTO 2019 / ePrint 2018/1099)",
+      "relationship": "Introduce the compressed oracle technique and parallel-QROM (MAXDEPTH) collision bounds. Extended and formalized here inside a live two-port stateful QuantumRuntime for both straight-line multi-signature LRS extraction and standalone key/tag collision and no-sqrt preimage bounds."
+    },
+    {
+      "reference": "Ambainis, Hamburg & Unruh (CRYPTO 2019 / ePrint 2018/904) & Chung, Guo, Liu & Qian (FOCS 2020 / ePrint 2020/1305)",
+      "relationship": "Provide O2H and parallel-QROM (MAXDEPTH) depth-query tradeoff foundations; extended here to live two-port stateful QuantumRuntime programs for both compressed-oracle extraction and the 4-hop phase-O2H adaptive LRS anonymity hybrid."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #1278, #1472, #2143, #4957, #5676, #5756, and #5861",
+      "relationship": "Cover combinatorial ring-signature anonymity fibers and Merkle nullifiers (#1278, #1472, #2143) and Parallel-QROM non-ring hash-based or blind signatures (#4957, #5676, #5756, #5861). This PR provides the end-to-end live two-port Parallel-QROM straight-line linkability, non-slanderability, and adaptive anonymity theorem for post-quantum linkable ring signatures."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6 & lean-crypto-foundations/QuantumFoundations@5ecbeec2",
+      "relationship": "Imported unchanged: quantum oracle runtime, Kraus decompositions, subinstruments, and query charge bounds."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/978-3-540-27800-9_28",
+        "title": "Linkable Spontaneous Anonymous Group Signature for Ad Hoc Groups",
+        "authors": [
+          "Joseph K. Liu",
+          "Victor K. Wei",
+          "Duncan S. Wong"
+        ],
+        "relationship": "Defines linkable ring signatures (LRS) and linkability/anonymity/non-slanderability; formalized and proved here in the live two-port Parallel-QROM (MAXDEPTH) model.",
+        "priority_evidence": "ACISP 2004, LNCS 3108, pp. 325-335."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2014/587",
+        "title": "Non-Interactive Zero-Knowledge Proofs in the Quantum Random Oracle Model",
+        "authors": [
+          "Dominique Unruh"
+        ],
+        "relationship": "Introduces the Unruh transform for straight-line QROM extraction; formalized here inside a live two-port Parallel-QROM QuantumRuntime for multi-signature LRS extraction.",
+        "priority_evidence": "EUROCRYPT 2015 / IACR ePrint 2014/587."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/1079",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Provides the compressed oracle technique; extended here to live two-port parallel QROM queries with interleaved classical protocol oracles for straight-line LRS extraction and Liu-Zhandry MAXDEPTH key/tag bounds.",
+        "priority_evidence": "CRYPTO 2019 / IACR ePrint 2018/1079."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2020/1305",
+        "title": "Tight Quantum Time-Space Tradeoffs for Function Inversion",
+        "authors": [
+          "Kai-Min Chung",
+          "Siyao Guo",
+          "Qipeng Liu",
+          "Luowen Qian"
+        ],
+        "relationship": "Provides parallel-QROM (MAXDEPTH) depth-query foundations; extended here alongside O2H (ePrint 2018/904) to straight-line LRS extraction and 4-hop adaptive LRS anonymity with concrete Keccak-256 and SHA3-512 margins.",
+        "priority_evidence": "FOCS 2020 / IACR ePrint 2020/1305."
+      }
+    ],
+    "discovery_basis": "On 2026-12-30 we surveyed MuncleUscles/post-quantum-signatures (open, merged, and closed PRs matching ring, linkable, LRS, anonymity, non-slanderability, compressed oracle, Unruh, MAXDEPTH, QuantumRuntime). No live two-port Parallel-QROM (MAXDEPTH) straight-line linkability, non-slanderability, and adaptive same-RO anonymity theorem for post-quantum linkable ring signatures with concrete Keccak-256 and NIST MAXDEPTH SHA3-512 parameter margins exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-linkable-ring-sig-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-linkable-ring-sig-tight.json --lean` (Policy v7, `lean4:4.36.0`, dependencies `[]`). Local: axioms `['Classical.choice', 'Quot.sound', 'propext']`, `bundle_hash` `3b611149306f5ad17c9521a00f1ec61d5eb1924f36037be3b5a53e7a3f981fa5`, `statement_hash` `09415697bc2cf9446ace601902deec4f2e74599521c234d1a9275a9128f607fe` (32595 B), source 249764 B, bundle 253274 B, `leanexport` 256.81 MB / 4,738,836 interned nodes, `IntakeProbe` 106.2s (`truncated: false, fallen: 0, Init: 54, Mathlib: 47, PolyFun: 2, QuantumFoundations: 11, VCVio: 15`), 6/6 kernels PASS (234.1s): leanchecker 42.8s, leanchecker-paranoid 50.6s, lean4lean 51.3s, nanoda_bin 13.1s, con-leche 33.7s, con-ron 42.6s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `ParallelQromLinkableRingSigTight.result` (zero dependencies), ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models domain-separated hash calls (`inPK`, `inTag`, `inH`, `inG`) as a quantum random oracle (QROM) rather than a concrete sponge or compression function (Keccak-256, SHA3-512, SHAKE256). Models classical protocol oracles (key disclosure, signing, and the two-phase left-or-right anonymity challenge) as sequential classical queries interleaved adaptively with width-`w` parallel quantum superposition QROM queries; superposition signing queries (BZ-style quantum chosen-message queries) are outside scope. In extraction, the zero-query wrapper `B` reduces multi-signature LRS validity to extracted ring-key/tag witnesses with additive `O(Q^3 / |Y|)` compressed-oracle collision and `O(d Q mu (k-1)^t / |Y|)` extraction terms; key/tag collision (`O(d Q^2 / |Y|)`) and `U`-target preimage (`O(d Q U / |Y|)`) bounds are proved as standalone random-oracle theorems. In anonymity, the two-phase oracle models single-challenge adaptive ring/context/message selection over two honest keys (`pk_0, pk_1`) under statistical HVZK (`eps_hvzk`) and unopened-branch min-entropy (`p_unopen`) on the underlying sigma protocol."
+}
