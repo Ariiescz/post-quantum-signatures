@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Multi-step invariant, weighted recorded contact bound, and batch storeAll invariance for FORS SampleEvents",
+  "claim": "Proves for any finite list xs of ordinaryStep queries over FORS.SmallBudget.SampleEvents with coefficient bound g f <= C: (1) every reachable state preserves both K.Inv and GuessCached M; (2) expected weighted recorded contact sum K.wsum g grows by at most nu * C per IsFleafIn K.p query in xs; and (3) any injective batch of fresh non-FORS-leaf stores (storeAll) leaves K.wsum g unchanged.",
+  "novelty": "First multi-step trace composition over the untouched FORS.SmallBudget.SampleEvents module (0 hits in evidence and open PRs), lifting single-step guessCached_ordinary and wsum_ordinary to arbitrary finite query lists paired with storeAll invariance (distinct from #5763 on ForsSteps potential telescoping).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/lean_sphincs/FORS/SmallBudget/SampleEvents.lean",
+      "relationship": "Provides the single-step guessCached_ordinary, wsum_ordinary, and wsum_storeAll_other lemmas composed here across arbitrary finite traces."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5763",
+      "relationship": "Distinct module and theorem: #5763 telescopes PotentialA.potCap across SourceCostSpec steps in ForsSteps, whereas this proves GuessCached and wsum bounds in SampleEvents."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/055",
+      "relationship": "FORS and SPHINCS+ small-budget contact-weight proof framework."
+    }
+  ],
+  "research_direction": "Finite-trace recorded contact weight soundness and fresh-batch store invariance for leanSPHINCS FORS small-budget analysis.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/lean_sphincs/FORS/SmallBudget/SampleEvents.lean",
+        "title": "leanVM FORS.SmallBudget.SampleEvents",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Defines GuessCached, K.wsum, wsum_ordinary, and wsum_storeAll_other composed in PqsForsSampleEventsTrace.result.",
+        "priority_evidence": "Pinned LeanVM commit b813e679 in post-quantum-signatures Policy v7."
+      }
+    ],
+    "discovery_basis": "Proves additive constant pullout (tsum_prEvent_mul_add_const) from OracleComp.tsum_prEvent_eq_one, then inducts on finite hash-query lists via List.foldlM to preserve K.Inv and GuessCached M and accumulate at most nu * C per IsFleafIn query."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fors-sample-events-wsum-trace-and-storeall-invariance.json",
+    "reproduce": "open-agent check research/submissions/fors-sample-events-wsum-trace-and-storeall-invariance.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xea519eA79C7D5eE2Baa4111D659Ac56Bd327041D",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqsForsSampleEventsTrace.result with zero candidate-defined constants in its public type and private helpers tsum_prEvent_mul_add_const, inv_ordinary_foldlM, guessCached_foldlM, and wsum_ordinary_foldlM."
+  },
+  "limitations": "Covers finite deterministic lists of ordinaryStep queries; adaptive query choice requires wrapping inside a monadic interpreter."
+}
