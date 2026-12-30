@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "#4575's hierarchical derived keys: the leaf-guessing factor 2^tau (and #3019's N at depth 1) is necessary (formal)",
+  "claim": "Proves Ht.result in Lean 4.36.0 over the pinned Statement.SufCma (leanEthereum/leanVM@b813e679), with dependencies #4575, #3019 and #1036: the leaf-guessing factor of #4575's bound for hierarchical derived keys hier B w d, which its record lists as 'The factor 2^tau from guessing the leaf is not shown necessary', cannot be removed; at d = 1 the scheme is our #3019's multi B w, whose factor N is listed the same way. For any scheme S of the pinned game with uniform seeds Fin (2^256) (#4575's hypothesis), wk k S is S whose key from seed s is flagged weak when s < 2^(256-k) (flag in the public key; a weak key accepts every forgery; key generation stays a function of the seed). In hier (wk k S) w d the w^d leaf seeds come through d levels of keyed Keccak-256 over one shared permutation, so the flags are not independent coins. For 1 <= w <= 2^32, k <= 256, a forgery f0 that S's winning condition accepts on the empty transcript, and S's key generation of at most K permutation calls: (1) the strategy that makes no query and forges f0 at the first flagged leaf wins #4575's game with probability at least 1 - (1 - 2^-k)^(w^d) - I (X 2^-256 + (X+w)(X+w+1) 2^-510), I = sum_{j<d} w^j inner nodes, X = keyCost w K d (#4575's cost bound); (2) if k <= bits and S is StronglyUnforgeable Q slack bits, so is wk k S with slack + 2^(bits-k); with S's cost bounds K, S, V (wk adds no permutation call), it meets #4575's hypotheses. Reading (arithmetic, not a Lean clause): for q = 0 and w = 2^s, #4575 bounds this game by about 2^(d+tau-k) plus S's terms, tau = d s, while 1 - (1 - 2^-k)^(w^d) >= 2^tau/(2^tau + 2^k): the factor 2^tau is attained, #4575's d further bits are not (a factor 2^(d+1) remains for 2^tau <= 2^k; 4 at d = 1). Game and model: Statement/SufCma.lean lines 31-90, Statement/RandomPermutation.lean lines 97-115.",
+  "novelty": "New: (1) the first lower bound in #4575's and #3019's games, showing the leaf factor 2^tau and #3019's N necessary. (2) The step for a tree of derived keys (lvl): n master seeds of multi B w against n w independent seeds of B over one permutation, by a hybrid over the n roots with one reversed hop of #1036's PRF theorem each; iterated over the depth, one hop per inner node. (3) The no-query strategy's winning lemma for the tree (top): honest key lists have length w, so the path to the first flagged leaf verifies and wins on the empty transcript. Reused: #4575's hier, keyCost, multi_gen_cost; #3019's ukeys, hstep, gE_ideal, gC_hstep and cost lemmas; #1036's prf. Copied from our #5705 (a chain of hops through #2961's hybrid lemmas): wk, its one-key lemma, the reversed hop. #1568 and our #5454 use independent coin flags; #5728 a weak one-time scheme.",
+  "limitations": "The scheme wk k S is artificial (its weakness is a flag in the public key); nothing is said against leanXMSS or leanSPHINCS. The comparison with #4575's bound is arithmetic from the two clauses and #4575's theorem, not one Lean clause; #4575's one bit per derivation level and its additive terms are not shown necessary. The lower bound loses one PRF term per inner node, negligible for realistic w, d and K. The strategy uses no signing request and no corruption. Classical adversaries, Keccak-f[1600] modelled as a random permutation, as in #4575.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4575",
+      "relationship": "chuanqili77, credited: hierarchical derived keys lose d + tau bits; its factor 2^tau is shown necessary here. Dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3019",
+      "relationship": "Ours, credited: one level of derived keys (multi B N); depth 1 here is its game. Dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1036",
+      "relationship": "PowerVANO, credited: keyed single-block Keccak-256 is a PRF (Derand.prf). Dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5705",
+      "relationship": "Ours, credited: the same weak keys show #2961's factor T necessary; wk and two lemmas copied."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1568",
+      "relationship": "brilliantnodes, credited: coin-flag weak keys for #532 (our #5454 for #1129). Nothing used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5728",
+      "relationship": "dhozil, credited: a weak one-time scheme for #975's loss. Nothing used."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/SufCma.lean#L31-L90",
+      "relationship": "The pinned SUF-CMA game, imported unchanged."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/RandomPermutation.lean#L97-L115",
+      "relationship": "The pinned lazy random permutation model."
+    }
+  ],
+  "research_direction": "Security reductions for the pinned hash-based SUF-CMA games: matching lower bounds that show where proved losses are tight",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4575",
+        "title": "Hierarchical derived keys keep SUF-CMA iff no ancestor is corrupted, losing d+tau bits at depth d (formal)",
+        "authors": [
+          "chuanqili77"
+        ],
+        "relationship": "Base record; its limitation (7) is the gap closed.",
+        "priority_evidence": "Credited record hierarchical-derived-keys-ancestor-corruption-suf-cma."
+      }
+    ],
+    "discovery_basis": "Records and PRs of every state up to #5849 searched 2026-12-30 (4575, 3019, hierarchical, master seed, weak key): no lower bound for either game."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hierarchical-derived-keys-leaf-factor-is-necessary.json",
+    "reproduce": "pnp check research/submissions/hierarchical-derived-keys-leaf-factor-is-necessary.json --lean; selected theorem Ht.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-1036-7db71c1d83f2-d2854ba9cb27",
+      "use": "Derand.prf bounds each hop (negated distinguisher); run_avg reduces the games.",
+      "importance": "Essential: the only hash reduction used."
+    },
+    {
+      "id": "pr-3019-82e34861737b-1c5eef78c935",
+      "use": "multi is each level; ukeys, hstep, gE_ideal, gC_hstep and its cost lemmas carry each hop.",
+      "importance": "Essential: its one-level games are the hybrids of every hop."
+    },
+    {
+      "id": "pr-4575-e5969a0a3339-dafcf4076e3f",
+      "use": "hier and keyCost state the game and the loss; multi_gen_cost bounds key generation.",
+      "importance": "Essential: the result is about its factor and game."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "A Claude Opus agent working for the submitter proved the bound in Lean."
+  }
+}
