@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Adaptive GPV EUF-CMA sampler transfer by hidden-key batch overlap and salt survival",
+  "claim": "GpvBatchOverlap.result compares two real GPVHashAndSign EUF-CMA games in the classical random-oracle model. Fix a PreimageSampleableFunction P and a GenerableRelation hr. Form Q by replacing only P.trapdoorSample with T. Both samplers may depend on the public key, secret key and target. The target and salt types Y and S are sampleable, and Y, S and the message type M have decidable equality.\n\nLet A be an adversary against P and let B run A.main against Q. For every key pair in the support of hr.gen, signHashQueryBound limits the program at that public key to s signing and h direct hash queries. Public randomness is unrestricted. The final verification read does not count against h. Write Adv(P,A) and Adv(Q,B) for SignatureAlg.unforgeableAdvantage with GPVHashAndSign.runtime M S.\n\nFor either sampler F, let mass_F(pk,b) be the joint probability of public key pk and an ordered batch b of s target and output pairs. Draw one key pair from hr.gen. With that pair fixed, draw s independent uniform targets and run F independently at each target, allowing repeated targets. Sum over the secret key, retaining pk and the whole batch.\n\nFor any nonnegative real scale, let O be the sum over pk and b of min(mass_P(pk,b), scale * mass_T(pk,b)), where mass_P uses P.trapdoorSample. Let R be the product over 0 <= j < s of max(0, 1 - (h+j)/|S|). Then\n\nAdv(P,A) + R * O <= 1 + scale * Adv(Q,B).",
+  "novelty": "Taking the minimum after summing over secrets preserves agreement that per-secret total variation can miss. Multiplying the draw probabilities before that sum keeps the correlations from reusing one key. The proof tracks weighted failure under P plus weighted success under Q. After j signatures, the number of salts in the cache plus the remaining hash budget is at most h+j. An unused salt forces a fresh hash draw. For each sampler, the proof multiplies each secret weight by the probability of the next target and output given that secret. This proves the product bound without assuming independence between salt survival and the batch.\n\nArithmetic illustration, not a separate formal claim: take one public key, Y = Fin 4, X = Y x Bool and a uniform secret table of four independent fair bits. Evaluation returns the first coordinate and all outputs are short. At target y, P returns (y, table[y]) and T pairs y with a fresh fair bit. Set s = 2, h = 0, |S| = 8 and scale = 1. Distinct targets give identical batch laws. On a repeated target, the table returns the same bit twice while two fresh bits agree half the time. Thus O = 3/4 + (1/4)(1/2) = 7/8 and R = 7/8, giving additive loss 1 - (7/8)^2 = 15/64.\n\nIn contrast, the cited per-secret total variation bounds compare P and T before averaging over the hidden secret table. For every table and every target, the single-draw total variation distance between a fixed bit and a fair coin is 1/2, so a per-secret bound charges 2 * 1/2 = 1 (trivial) across two signatures. This is not a uniform improvement. For identical samplers, the batch bound can still charge for salt reuse.",
+  "research_direction": "Classical random-oracle unforgeability bounds for adaptive signing with secret-dependent GPV samplers",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/SamplerTransport.lean#L212-L294",
+      "relationship": "The pinned sampler comparison charges a uniform total variation bound for each signature. Here the comparison uses joint batch masses after averaging over secrets."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/FlagHandlers.lean#L498-L984",
+      "relationship": "Supplies the cache growth lemmas and the real signing handler, paired with AppendQuery.lean keygen-average identification. The induction carries two secret weights through those transitions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/afebee5cc62443b7138c5c20a91501f75f327822/research/submissions/vcvio-gpv-salt-collision-exact-frontier.json",
+      "relationship": "Computes the exact salt product for fixed cache families. Here the cache can depend on earlier replies and the two signing laws can differ even on fresh salts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/91757a2dbad654a2f12a9bbe380d5c4059d3d7b7/research/submissions/vcvio-gpv-euf-cma-cache-weighted-sampler-transport.json",
+      "relationship": "Charges mean target distance and cached excess before averaging over secrets. It retains cache hits, whereas the batch comparison only needs unused salts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/c78cd8b0b1172c67d0234aa8d160bf1b611d411b/research/submissions/vcvio-gpv-smooth-joint-sampler-euf-cma.json",
+      "relationship": "Uses per-key joint moments and a correct, regular reference to reduce forgery to other games. The comparator here is a second real EUF-CMA advantage."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/ecd04e1b8416a85e3ce720abb1759d5890be91c5/research/submissions/vcvio-gpv-adaptive-sampler-moment-threshold.json",
+      "relationship": "Concurrent unmerged submission, not a credited dependency, characterizing pure multiplicative domination via single-target q-th moments against a secret-independent reference. Here both samplers may depend on the hidden key and overlap is taken after summing over secrets across the whole s-batch."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/56e6f282396b0aba49fe7f28bd417f1feeff4e71/research/submissions/vcvio-gpv-euf-cma-quadratic-secret-key-dispersion.json",
+      "relationship": "Concurrent unmerged submission, not a credited dependency, bounding real EUF-CMA advantage differences for finite key and domain types by mixture bias plus quadratic worst-target secret dispersion. On the Fin 4 secret-table example that bound charges 15/16, whereas hidden-key batch overlap charges 15/64 without finiteness on PK, SK or X."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/aaf127f1893e3a35d66cf7603de1653398b888ab/research/submissions/vcvio-gpv-hop-product-upper-bound.json",
+      "relationship": "Concurrent unmerged submission, not a credited dependency, proving the same adaptive salt survival product for a real-versus-programmed hop under per-key regularity. Here both games are real signing games with arbitrary samplers that may differ on every fresh target."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The question arose from comparing the pinned sampler transport theorem with the real signing handler. Expanding a whole batch by its first target and output gives a recursion on two sets of secret weights. The proof applies that recursion at cache misses. The comparison covers the cited GPV work and related sampler bounds, not an exhaustive literature search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-gpv-euf-cma-hidden-key-batch-overlap.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-gpv-euf-cma-hidden-key-batch-overlap.json --lean under post-quantum-signatures Policy v7 with Lean 4.36.0. The target is GpvBatchOverlap.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the hidden-key batch comparison, formalized the adaptive GPV proof and checked the arithmetic example with AI assistance."
+  },
+  "limitations": "This is a classical ROM transfer bound, not an absolute security estimate or a claim about a concrete Falcon sampler. It does not cover quantum queries. The auxiliary batch includes targets that need not be visible to the adversary. The bound can be trivial at zero scale, with an exhausted salt space or with disjoint batch laws. It does not assert optimality. No FORS predicate or implementation cost model applies. (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) = (N/A, N/A, N/A, N/A, s) for arbitrary s including 2^16 and 2^20."
+}
