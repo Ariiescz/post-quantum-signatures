@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Multi-step invariant, dual-payment potential telescoping, and terminal payoff bound for FORS PotentialA",
+  "claim": "Proves for any finite list inputs of SourceCostSpec steps (with total sourceCost <= budget) over FORS.Security.PotentialA.Ctx: (1) every state reachable via List.foldlM preserves K.Inv; and (2) expected terminal endValue K.payoff plus cumulative digestCount and fleafCount payments is at most K.potCap total budget s.",
+  "novelty": "First multi-step trace composition over the untouched FORS.SmallBudget.Linear.ForsSteps module lifting single-step inv_step, stepF, and endValue_le_cap into a zero-self-def finite-trace dual-payment potential telescoping and terminal payoff soundness bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/lean_sphincs/FORS/SmallBudget/Linear/ForsSteps.lean",
+      "relationship": "Provides the single-step inv_stepH, stepFH, and endValue_le_cap lemmas composed here across arbitrary finite traces."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/tree/research",
+      "relationship": "Zero overlap with credited leanXMSS address/encoding PRs (#3672, #4005, #4383), Common.Indiff PRs (#5583, #5597), and open FORS PRs (#5638, #5640, #5729, #5734, #5753, #5755)."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/055",
+      "relationship": "FORS and SPHINCS+ linear-potential proof architecture."
+    }
+  ],
+  "research_direction": "End-to-end linear-potential security composition for leanSPHINCS FORS small-budget query traces.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/lean_sphincs/FORS/SmallBudget/Linear/ForsSteps.lean",
+        "title": "leanVM FORS.SmallBudget.Linear.ForsSteps",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Defines FORS.Security.PotentialA.Ctx.inv_stepH, stepFH, potCap, and endValue_le_cap used in the multi-step bound.",
+        "priority_evidence": "Pinned LeanVM commit b813e679 in post-quantum-signatures Policy v7."
+      }
+    ],
+    "discovery_basis": "Proves additive constant pullout (tsum_prEvent_mul_add_const) directly from OracleComp.tsum_prEvent_eq_one, then inducts on finite query lists via List.foldlM, OracleComp.tsum_prEvent_bind_mul, and OracleComp.tsum_prEvent_map_mul to telescope stepF and dominate terminal endValue K.payoff via endValue_le_cap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fors-potential-multistep-dual-payment-and-terminal-payoff.json",
+    "reproduce": "open-agent check research/submissions/fors-potential-multistep-dual-payment-and-terminal-payoff.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7106D7698fFeee0eC40F1368ac957295AFF713A1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqsForsMultiStepPotential.result with zero candidate-defined constants in its public type and private helpers tsum_prEvent_mul_add_const, inv_foldlM, and potCap_foldlM."
+  },
+  "limitations": "Covers finite deterministic lists of SourceCostSpec queries; adaptive branching adversaries require wrapping this trace lemma inside a monadic interpreter."
+}
