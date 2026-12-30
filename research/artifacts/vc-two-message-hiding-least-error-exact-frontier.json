@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.CryptoFoundations.VectorCommitment.Hiding"
+  ],
+  "theorem": "Contribution.result",
+  "dependencies": [],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-!\n# The optimal two-message hiding error is exactly the supremum advantage\n\nFor a pinned VCVio vector commitment, a fixed oracle-query budget `t`\nand a fixed opening size `q`, the set of errors `ε` for which\n`TwoMessageHiding vc t q ε` holds has a least element, namely the\nsupremum of `twoMessageHidingAdvantage` over all adversaries that make\nat most `t` queries and open exactly `q` positions.  The optimum is\nattained: the supremum itself is a valid hiding error, and no smaller\nerror works for every admissible adversary.  This holds also when no\nadmissible adversary exists (for instance `q` above the vector length),\nwhere the supremum over the empty family is `0`.\n-/\n\nnamespace Contribution\n\ntheorem result {X Y Msg Cm Td Pf : Type} {ℓ : ℕ}\n    [DecidableEq X] [SampleableType Y] [DecidableEq Msg]\n    (vc : VectorCommitment X Y Msg Cm Td Pf ℓ) (t q : ℕ) :\n    IsLeast {ε : ENNReal | vc.TwoMessageHiding t q ε}\n      (sSup {x : ENNReal | ∃ A : VectorCommitment.TwoMessageHidingAdversary X Y Msg Cm Pf ℓ,\n        A.MakesAtMostQueries t ∧ A.OpensExactly q ∧\n          x = vc.twoMessageHidingAdvantage A}) := by\n  constructor\n  · intro A ht hq\n    exact le_sSup ⟨A, ht, hq, rfl⟩\n  · intro ε hε\n    refine sSup_le ?_\n    rintro x ⟨A, ht, hq, rfl⟩\n    exact hε A ht hq\n\nend Contribution\n"
+}
