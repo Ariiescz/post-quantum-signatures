@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact worst-case WOTS+C retry curve for leanXMSS under total and overlapping lazy-permutation query budgets",
+  "claim": "Fix any leanXMSS public parameter, leaf index, seed, message and starting randomizer. Run LeanXmss.KeyGenerationAndSigning.otsSignFrom with queryPermutation from trial zero under lazyRandomPermutationOracles. For a starting log E let F_E(k) be the probability of returning none with k attempts, for every k from 0 through L = randomizerAttemptLimit = 2^32. Let W consist of the permutation inputs obtained by padding and absorbing the message hash inputs for counters 0 through L - 1 from the zero state. Consider all logs with distinct inputs and distinct outputs, at most Q edges in total and at most c inputs in W. Write N = 2^1600 and G = 2431602111493789746437827710854208 * 2^1472. For natural c and Q with c <= min(Q,L) and Q + L <= G, these functions have a greatest element in pointwise order. At k its value is (N - G - c)_d / (N - Q)_d, where d = max(k - c,0) and (a)_d is the product of d successive integers descending from a, with empty product 1. Every admissible log obeys the bound, and one admissible log attains it for all k simultaneously.",
+  "novelty": "The two budgets play different roles. A logged input in the search can spend a trial without a new draw. An unrelated edge can remove a passing output without spending a trial. The proof reduces each 80-byte message call to one forward query, recovers the counter from the absorbed input and counts passing states from the 64 base-4 digits summing to 133. It then evaluates the actual loop from an arbitrary partial bijection. A cached hit in the prefix makes exhaustion impossible. Otherwise e fixed edges, b used rejecting outputs and m covered prefix inputs give (N - G - b)_(k - m) / (N - e)_(k - m). Since b >= m, comparing the extra factors against the remaining denominator gives the uniform curve. Pairing the first c rows with rejecting outputs and Q - c rows outside W with passing outputs attains it. This separates shorter retry limits from full-cap failure bounds and does not assume independent digests.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean#L346-L365",
+      "relationship": "Defines the recursive signer and the separate derivation of its starting randomizer. The result concerns the recursive call with a fixed base and a variable attempt limit."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/RandomPermutation.lean#L56-L113",
+      "relationship": "Defines the shared log and sampling without replacement. The theorem uses these oracles directly rather than a random function."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/common/Common/XmssCost.lean#L156-L175",
+      "relationship": "Bounds permutation calls on every path. It does not give the probability that the loop exhausts a prefix."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/lean_xmss/XmssSecurity/Proof/OwnSecondLane.lean#L364-L726",
+      "relationship": "Supplies the count of valid digests. The selection law there uses a random function cache, not the changing set of unused permutation outputs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7e128c9f9255c4c6256f9e7f35efd87365ef7bc8/research/submissions/leanxmss-sign-rarely-fails.json",
+      "relationship": "Bounds full signing failure after an earlier computation, averaging over its randomness. Here the initial log is fixed and the maximum ranges over constrained logs for each prefix."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7e128c9f9255c4c6256f9e7f35efd87365ef7bc8/research/submissions/permutation-grinding-joint-stopping-law.json",
+      "relationship": "Counts stopping events for jobs with distinct query addresses. This result allows the deployed search to revisit logged inputs and optimizes over the initial log."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7e128c9f9255c4c6256f9e7f35efd87365ef7bc8/research/submissions/rpm-conditional-target-frontier.json",
+      "relationship": "Optimizes query choices for a fixed transcript and target rectangle. Here the signer fixes the order and the choice is the log under two budgets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7e128c9f9255c4c6256f9e7f35efd87365ef7bc8/research/submissions/pinned-lazy-permutation-probability-frontier.json",
+      "relationship": "Gives point probabilities for fresh queries. The present event includes cached answers and early stopping and has a common maximizer for all deadlines."
+    }
+  ],
+  "research_direction": "Quantify leanXMSS signer availability when a retry cap changes and earlier permutation calls overlap only part of the counter search.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched the post-quantum-signatures research tree through 7e128c9f9255c4c6256f9e7f35efd87365ef7bc8 for otsSignFrom, signer failure, retry, permutation grinding and conditional transcript laws. Compared the related submissions above and checked open track titles. Inspected the signer, hash layout, cache and codeword proofs in leanEthereum/leanVM through b813e6792f81be77b6b6bef8baae539a0426fe48 and the probability identities in Verified-zkEVM/VCVio through de1c84d6a948a3f7f6b379d94dd4358904188b34. I found no two-budget greatest retry curve for this loop in that scope. The proof is standalone. The search of external literature was not exhaustive and makes no claim of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-wotsc-warm-permutation-retry-frontier.json",
+    "reproduce": "Run pnp check research/submissions/leanxmss-wotsc-warm-permutation-retry-frontier.json --lean with the Policy v7 verifier and Lean 4.36.0. The selected theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the two-budget statement, the conditional counting proof and the simultaneous attainment argument with AI assistance. Formalized and checked the result against the pinned libraries."
+  },
+  "limitations": "This is conditional availability for the one-time signing loop over an ideal permutation. It does not assign a probability to the initial log, derive the randomizer base or bound full signing failure or forgery for concrete Keccak. The budget restriction leaves enough passing outputs for the comparison of falling products. No FORS predicate applies. The cost tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, N/A, N/A, N/A, N/A). Neither signature-count benchmark is a premise. Q counts fixed edges, not signing requests or total calls including repeats."
+}
