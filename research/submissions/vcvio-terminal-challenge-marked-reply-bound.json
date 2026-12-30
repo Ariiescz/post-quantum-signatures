@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Terminal-challenge marked-reply bound of pinned VCVio: joint match-or-hazard probability at most K - r * epsilon under occupied*epsilon + c <= K",
+  "claim": "For a pinned VCVio marked-reply layer (eligible addresses elig, mark predicate with per-address fresh-answer mark probability at most epsilon) run from a no-match cache with exactly r occupied eligible addresses, followed by an independent terminal draw mx whose hazard H x cache fires with probability at most c cache at every cache, the joint firing probability P of (a terminal marked reply or the terminal hazard) together with the budget condition occupied*epsilon + c cache <= K (K finite) is at most K - r*epsilon. The bound vanishes when K <= r*epsilon, P > 0 forces r*epsilon < K, it transfers to any run whose bad probability is at most P, and a uniform hazard cap c <= d gives the same bound for the joint event with occupied*epsilon + d <= K.",
+  "novelty": "Upstream MarkedReplies and credited #4200 bound a terminal marked reply alone (q*epsilon under a final-occupancy cap); in-judging warm-cache #5697 and expected-occupancy #5794 also price only the marked-match event. Neither charges an independent terminal challenge draw on top of the marked-reply potential: here the joint event (marked reply or terminal hazard) under occupied*epsilon + c <= K is at most K - r*epsilon, so a signing challenge issued after the oracle run is priced in the same budget as the replies it can match.",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/QueryTracking/RandomOracle/MarkedReplies.lean at pinned VCVio (occupiedAt, hasMatch, isPotentialStep_hasMatch) and FreshAnswer.lean (prEvent_bind_draw_and_le_of_potential), publicly imported by MarkedReplies",
+      "relationship": "Upstream defines the marked-reply potential occupied-count times epsilon and a generic potential engine with a terminal draw; it never instantiates the terminal-draw engine at the marked-reply potential, so the joint marked-reply-or-terminal-hazard budget bound and its consequences are not stated upstream."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited #4200 exact frontier of pinned VCVio marked replies",
+      "relationship": "Nearest credited work on the same import: terminal marked reply alone at q*epsilon under a final-occupancy cap; no terminal challenge draw or joint hazard event."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures open #5697 warm-cache marked-reply bound and #5794 expected-occupancy marked-reply bound",
+      "relationship": "In-judging marked-match bounds with warm-cache offset and expected-occupancy funding; both price only the marked-match event, not a joint terminal hazard."
+    }
+  ],
+  "research_direction": "Fiat-Shamir signing reductions: joint marked-reply and terminal-challenge hazard probability charged to one potential budget",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 2026-12-30 org:MuncleUscles all tracks open+merged+closed (issue search, bodies matched, rate 29 down to 16, no rate limiting): prEvent_bind_draw_and_le_of_potential total=0; terminal draw hazard potential total=1 (unrelated keccak #260); terminal challenge marked reply total=3 (credited #4200, closed #4507/#4469, no terminal-draw hazard); hasMatch terminal draw total=0; independent draw hazard oracle potential total=0; marked reply challenge draw bound total=0; slug vcvio-terminal-challenge-marked-reply-bound total=0; first-fire terminal draw total=0; hasMatch hazard total=0; occupiedAt terminal total=1 (credited #4200); isPotentialStep_hasMatch total=0; terminal hazard marked total=1 (unrelated blueprints #6339); challenge hazard cache epsilon total=0; post-run draw bad event bound total=1 (unrelated #1876). No org PR claims the terminal-challenge joint marked-reply bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-terminal-challenge-marked-reply-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-terminal-challenge-marked-reply-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Terminal-challenge marked-reply bound for pinned VCVio MarkedReplies: joint probability of a terminal marked reply or an independent terminal-draw hazard, under the occupied*epsilon + hazard-charge budget K, is at most K - r*epsilon from a no-match cache with r occupied eligible addresses, with vanishing, strict budget necessity, arbitrary-run bridge and uniform hazard-cap form. AI-assisted (Muse)."
+  },
+  "limitations": "The initial cache must contain no marked reply and exactly r occupied eligible addresses; the terminal draw is independent of the run and its hazard probability at each cache is at most the charge c of that cache; the joint bound is stated under the budget condition occupied*epsilon + c <= K with K finite, so it prices only paths whose final occupancy and hazard charge fit the budget."
+}
