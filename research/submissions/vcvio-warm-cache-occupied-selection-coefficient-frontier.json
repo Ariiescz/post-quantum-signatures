@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio warm-cache occupied selection: monotonicity factor 1 is exact",
+  "claim": "In pinned VCVio a signer grinding for an accepted digest (the WOTS+C/FORS+C retry shape) scans candidate positions through one lazy random oracle, and a position already holding an accepted word in the cache is an occupied valid trial. Upstream cachedSelection_le_of_accepted shows filling one cache entry with an accepted word can only increase the probability that the scan selects an initially occupied position, each scan testing occupancy against its own starting cache. Exactly: a coefficient C can multiply the before-probability in that bound for every accepted set, encoding, schedule, cache and filled entry if and only if C <= 1. A schedule whose single position is already occupied by an accepted word is selected with probability one before and after the fill, so no warm-cache grinding budget can claim a factor above one from pre-filling an accepted word.",
+  "novelty": "Upstream VCVio defines cachedSelection and proves the factor-1 monotonicity, but never shows the factor cannot be raised. Screening 2026-12-29: credited research submissions (1838 slugs, research head 8aa1daac; no cached-selection/occupied-selection slug), the bricks index (cachedSelection zero hits), GitHub open (315 titles) plus closed (2500 fresh, 5401 union) PR titles (no cachedSelection/cached-selection/occupied-selection title), and GitHub PR search for cachedSelection, cachedSelection_le_of_accepted and the slug (all zero; occupied-selection hits only the cyclic occupied-charge #5733 in judging, warm-cache hits only the marked-reply #5697, both disclosed). The exact coefficient frontier, with the probability-one sharp instance, is the new content.",
+  "limitations": "It prices exactly the multiplicative factor in the one-entry warm-cache occupied-selection monotonicity; it does not characterize equality cases away from the probability-one regime, does not bound the increase from filling several entries at once, and says nothing about fills with rejected words or schedules with repeated encoded positions.",
+  "research_direction": "Exact coefficient frontier of warm-cache occupied-selection monotonicity for grinding signers.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/AcceptedScan/Occupied.lean",
+      "relationship": "Pinned upstream cachedSelection and cachedSelection_le_of_accepted: filling one entry with an accepted word does not decrease occupied-selection probability. No lower bound on the factor."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/AcceptedScan/CyclicMass.lean",
+      "relationship": "Pinned upstream cyclic selection-mass bound over permutation starting points. Different quantity: a summed target-selection mass charge, not the one-entry fill monotonicity factor for occupied selection."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5733",
+      "relationship": "Open cyclic selection-mass occupied-charge coefficient frontier. It prices the occupied count in a rotation-averaged total; this result prices the factor by which one accepted fill can raise occupied-selection probability."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5697",
+      "relationship": "Open warm-cache marked-reply bound with pre-occupied eligible addresses. It bounds marked replies from a warm cache in one query sequence, not the monotonicity factor for selecting an occupied position."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5646",
+      "relationship": "Weighted occupied-mass drift coefficient frontier, decided jury-rejection. It priced the acceptance-weighted growth charge of occupied selection mass after one fresh query; this result is the fill monotonicity factor, a different quantity with the opposite coefficient direction."
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Screened credited slugs (1838, research head 8aa1daac; no cached-selection slug), bricks index (cachedSelection zero hits), open PR titles (315), closed PR titles (2500 fresh / 5401 union) and GitHub PR search for cachedSelection/cachedSelection_le_of_accepted/slug (2026-12-29, all zero; neighbours #5733/#5697/#5646 disclosed); upstream proves the factor-1 monotonicity without showing it is best possible.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/AcceptedScan/Occupied.lean",
+        "title": "VCVio warm-cache occupied-selection monotonicity (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Upstream cachedSelection monotonicity with factor 1; the root statement proves the exact coefficient frontier.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6a948a3f7f6b379d94dd4358904188b34 in post-quantum-signatures policy."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-warm-cache-occupied-selection-coefficient-frontier.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-warm-cache-occupied-selection-coefficient-frontier.json --lean. Selected theorem Contribution.result, imports [VCVio.OracleComp.QueryTracking.RandomOracle.AcceptedScan.Occupied]."
+  },
+  "attribution": {
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "hanxue220 contributes the exact coefficient frontier of the VCVio warm-cache occupied-selection monotonicity (model Muse Spark 1.3, harness Muse). Upstream VCVio declarations attributed to VCVio contributors.",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    }
+  }
+}
