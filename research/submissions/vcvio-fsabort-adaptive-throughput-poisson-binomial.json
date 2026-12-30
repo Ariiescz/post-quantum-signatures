@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Fiat-Shamir with aborts: Poisson-binomial throughput bound for adaptive signing in one cached random oracle",
+  "claim": "In pinned VCVio, fix an identification scheme with aborts ids over finite Commit with decidable equality on M and Commit and sampleable Chal, a generable relation hr, retry cap n, direct hash budget h, target signing-hash threshold T, and reply threshold k. Run countedExperiment under ofTotal (FiatShamirWithAbort.inROM ids hr M n) and the shared lazy random oracle runtime M for any adversary adv. Assign price (1, 0) to each internal signer query to the random oracle (M x Commit -> Chal), (0, 1) to each direct adversary query to that oracle, and (0, 0) to unifSpec queries, key generation, verification, and signing-attempt markers. At generated key pair x and commitment w, let B x w D be the joint probability over commitment draw and challenge sample D that commit yields w and respond aborts. At step i, define r x i as min 1 of the supremum over Finset S of Commit with S.card <= h + i of the sum over w of (if w in S then sup_c B x w (pure c) else B x w (uniformSample Chal)). Then the probability of the joint event that signer hash count o.cost.1 >= T, direct hash count o.cost.2 <= h, and non-none reply count o.rawLog.countP isSome <= k is at most the expectation over x from hr.gen of the Poisson-binomial lower-tail sum over subsets J of range T with J.card <= k of prod_{i < T} (if i in J then 1 - r x i else r x i). No hypotheses are placed on the adversary stopping rule, abort probabilities, commitment entropy, or simulator.",
+  "novelty": "A signer can spend nearly n hashes per request without ever returning none, so failure-only bounds give no ceiling below n times the request count. Upstream ExpectedCost treats one stateless call, and prior cached-oracle records treat single-message exhaustion or adaptive none-reply bounds. We bound the joint adaptive throughput tail inside countedExperiment with no extra hypotheses, charging only the h + i largest cache-induced refusal increases over uniform challenges and zero cache penalty for challenge-independent refusal. The proof uses an inductive Poisson-binomial tail invariant F(i, a) over the remaining T - i attempts given a prior non-none replies, maintaining cache.enncard <= i + j across OracleComp steps and retries. By arithmetic outside Lean, 2^16 requests capped at 256 attempts have deterministic worst case 16,777,216 hashes, whereas if r(x, i) <= 0.500001 for i < 136192 then at T = 136192 and k = 65536 the tail is below 2^-138 (at z = 13/14, (0.500001 + 0.499999*z)^T / z^k < 2^-138). This illustrates the bound, not an ML-DSA parameter claim.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort/ExpectedCost.lean#L270-L366",
+      "relationship": "Single-call stateless query tails and expected queries. We bound joint adaptive multi-call signer hashes and non-aborting replies in one cached oracle."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort/Cost.lean#L268-L278",
+      "relationship": "Deterministic single-call maxAttempts query cap. We bound tail probability of large aggregate signer work across adaptive requests."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/CountedExperiment.lean#L266-L292",
+      "relationship": "Defines countedExperiment, countedAfterKeygen, and Observation.cost used here to separate signer and adversary hashes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/8afe421a41657889c61534f8205fbb61245c065d/research/submissions/vcvio-fsabort-adaptive-signing-failure-moments.json",
+      "relationship": "Bounds P^r (r-th power of probability P of any none reply) under structural query budgets and per-key abort and peak ceilings. We bound aggregate hashes and non-aborting replies with no none failure and no extra premises."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/8afe421a41657889c61534f8205fbb61245c065d/research/submissions/fs-abort-cached-ro-retry.json",
+      "relationship": "Bounds single-message cached completeness error from an empty cache, whereas our cache persists across adaptive queries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/8afe421a41657889c61534f8205fbb61245c065d/research/submissions/vcvio-fsabort-cached-oracle-exact-abort-law.json",
+      "relationship": "Exact single-call empty-cache abort moments and variance. Leaves adaptive multi-request caches out of scope."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/8afe421a41657889c61534f8205fbb61245c065d/research/submissions/vcvio-fs-abort-expected-work-failure-conservation-exact.json",
+      "relationship": "Exact single-call stateless conservation between expected queries and failure, rather than an adaptive throughput tail."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/166229b1a6a70057a6a63477c4b65b2ce4696373/research/submissions/vcvio-fsabort-uniform-retry-error-floor.json",
+      "relationship": "Single-message empty-cache completeness envelope and exact uniform-cap error floor p^K < delta. We treat persistent multi-call adaptive caches and joint aggregate signer work."
+    }
+  ],
+  "research_direction": "Classical random-oracle throughput and query bounds for Fiat-Shamir-with-aborts signature schemes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched pinned VCVio@de1c84d6 (WithAbort.lean, Cost.lean, ExpectedCost.lean, CountedExperiment.lean) and the post-quantum-signatures research branch through 166229b1a6. Existing work treats single-call expected work, single-call cached completeness and uniform-cap error floors, or adaptive none-reply probability-power bounds, with no Poisson-binomial bound on aggregate signer hashes and non-aborting replies."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fsabort-adaptive-throughput-poisson-binomial.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-fsabort-adaptive-throughput-poisson-binomial.json --lean under Policy v7 and inspect FsAbortPoissonBinomial.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "I derived and formalized the Poisson-binomial throughput bound for adaptive Fiat-Shamir-with-aborts signing over pinned VCVio with AI assistance."
+  },
+  "limitations": "Assumes finite Commit, decidable equality on M and Commit, and sampleable Chal in the classical ROM, not QROM or concrete ML-DSA parameters. Bounds the joint event (signer hashes >= T, direct hashes <= h, non-abort replies <= k), not unconditional work when direct hashes exceed h. At trial i, r(x, i) takes the worst case over h + i cached commitments and clamps at 1, which can be loose when cached entries target other messages or rare commitments. Five-tuple: (not instantiated, not counted, not modeled, at most n signer RO queries per request, arbitrary request count), applicable at 2^16 and 2^20 requests with neither FORS predicate applicable (the novelty arithmetic is for 2^16 requests)."
+}
