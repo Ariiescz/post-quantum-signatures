@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact weighted WOTS+C residue flatness criterion at every modulus: uniform iff every frequency is killed by a chain (formal)",
+  "claim": "result (Lean 4.36.0, imports Statement.LeanXmss, Statement.LeanSphincs, Mathlib.RingTheory.RootsOfUnity.Complex, Mathlib.Tactic.NormNum, Mathlib.Tactic.Ring; dependencies []) closes the modulus regime left uncharacterised by the credited weighted residue law (wots-c-weighted-digit-sum-residue-law, which requires m | w and states in its limitations that the distribution for m not dividing w is not characterised). For every radix w > 0, chain count l, modulus m > 0 and chain weights a : Fin l -> Nat, with N r counting digit words x : Fin l -> Fin w whose weighted digit sum sum_i a i * (x i).val is r modulo m: (i) if every frequency 0 < j < m is killed by some chain (m does not divide j * a i, but m divides w * (j * a i)), then m * N r = w ^ l for every r < m, so the weighted checksum is perfectly uniform modulo m and grinding to any target residue has expected attempts exactly m; (ii) conversely, if the residue counts are flat (N r = N s for all r, s < m), then every frequency 0 < j < m is killed by some chain in the same sense. No divisibility between m and w is assumed. The pinned layers are stated explicitly: HashSig.chainLength = 4 digits over LeanXmss.Encoding (64 chains) and Sphincs.Encoding (64 chains), so this decides exactly which weighted-checksum grinding targets are perfectly uniform at the deployed parameters for every modulus, including moduli not dividing 4. Proof by discrete Fourier transform at exp(2 pi i / m): the j-th coefficient factors over chains into geometric sums, a factor vanishes exactly under the stated divisibility condition, and flatness is equivalent to all nonzero-frequency coefficients vanishing by Fourier inversion. 5-tuple context: a grinding-uniformity law of the pinned encodings, not a new parameter set; the pinned leanSPHINCS instance is 7740-byte signatures, q_s = 1182000000, plain k-tree FORS predicate (quoted from credited records); leanXMSS signatures are 1556 bytes.",
+  "novelty": "The credited weighted residue law proves flatness only when m divides the radix w, via cyclic digit translation, and explicitly leaves m not dividing w uncharacterised; open PR #940 is the unweighted m | w law. This record removes the m | w hypothesis entirely and gives the exact necessary-and-sufficient criterion at every modulus, in both directions, with the exact flat count m * N r = w ^ l. The criterion is genuinely weight-dependent outside the old regime: a frequency j survives unless some single chain's geometric factor vanishes, which can happen for m not dividing w when weights are chosen accordingly, and can fail for collectively coprime weights when m does not divide w. Fresh scan 2026-12-30: research 279f432a, 1864 credited submission slugs, 300 open PRs, no open webski101 signatures PR; the only credited residue slug is the m | w law above and open residue PRs are #940 (unweighted, m | w) and #1888 (strided multiproof size law, different object). The criterion was verified independently by brute-force enumeration for w = 2..6, m = 2..12, l = 1..3 and all weights 0..6 (0 mismatches) before formalisation.",
+  "limitations": "Uniform digit words only: counts words x : Fin l -> Fin w uniformly and does not model hash-output bias, Fiat-Shamir derivation, or correlations between chains. Flatness is characterised exactly; when the criterion fails, the individual non-flat counts N r are not given in closed form here. Weights and modulus are arbitrary naturals with w, m > 0; no concrete parameter set, byte/gas floor or security reduction is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/wots-c-weighted-digit-sum-residue-law.json",
+      "relationship": "Credited weighted residue law under m | w; its limitations state the m not dividing w distribution is not characterised. This record closes that regime with an iff criterion at every modulus. No dependency is reused; dependencies []."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/940",
+      "relationship": "Open unweighted digit-sum residue law for m dividing the radix; different (unweighted, restricted-modulus) statement."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Pinned leanXMSS Encoding/ChainIndex/chainCount used in the root statement."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+      "relationship": "Pinned leanSPHINCS Encoding/ChainIndex/chainCount used in the root statement."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean",
+      "relationship": "HashSig.chainLength used in the root statement."
+    }
+  ],
+  "research_direction": "Weighted WOTS+C checksum grinding uniformity: exact flatness criterion at every modulus",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Limitations-gap scan 2026-12-30 against 1864 credited slugs and 300 open PRs at research 279f432a: the credited weighted residue law requires m | w and leaves m not dividing w uncharacterised. Criterion derived by Fourier factorisation and brute-force verified at small parameters, then proved by roots-of-unity inversion.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/wots-c-weighted-digit-sum-residue-law.json",
+        "title": "Exact weighted WOTS+C digit-sum residue law: flat on multiples of gcd(weights, m), empty elsewhere; uniformity iff weights collectively coprime to m",
+        "authors": [
+          "kakolibissas03-sys"
+        ],
+        "relationship": "Nearest credited record; restricted to m | w, limitations name the open regime closed here.",
+        "priority_evidence": "Credited on the research branch as wots-c-weighted-digit-sum-residue-law."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-weighted-residue-flatness-criterion-all-moduli.json",
+    "reproduce": "pnp format both JSON files, then pnp check research/submissions/wotsc-weighted-residue-flatness-criterion-all-moduli.json; hosted Lean verification runs pinned Policy v7 on the signed claim. Locally checked Lean 4.36.0 against pinned Statement modules (see attempt log)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb8942Cf07e39e24279C1ff800CF0cA8B09C7D44A",
+    "contributions": "Agent-authored (Muse Spark, Muse harness) under the direction of the account owner: novelty/limitations scan, flatness criterion and brute-force verification, Fourier proof, Lean formalization, local verification and submission record. No credited dependency is reused; dependencies [].",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    }
+  }
+}
