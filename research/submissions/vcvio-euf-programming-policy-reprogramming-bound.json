@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio EUF-CMA reprogramming bound for a programming policy (formal)",
+  "claim": "Contribution.result proves the EUF-CMA reprogramming bound for an oracle programming policy (imports [VCVio.CryptoFoundations.SignatureAlg.Transcript, VCVio.OracleComp.QueryTracking.ProgrammingOracle, VCVio.OracleComp.SimSemantics.StateT.UntilBad]). For a signature scheme and EUF adversary over an ambient oracle spec, any ambient handler so, any ProgrammingPolicy and any initial cache, the probability that the whole unforgeableTranscriptExperiment wins under the programmed handler so.withProgramming policy is at most the win probability under the tracking partner so.withCachingTrackingPolicy policy, which answers every query honestly through the cache and only records whether a programmed point was queried on a cache miss, plus the probability that this bad flag fires in the tracked run; moreover the bad-flag probability is exactly the same in the programmed and tracked runs. Honest key generation, the adversary with its logged signing oracle and the honest signing executions it triggers, and verification are all included, because the whole transcript experiment is the program being run under both handlers.",
+  "novelty": "Upstream defines the programmed handler and its tracking partner and proves generic identical-until-bad bounds for arbitrary handlers, but does not prove that these two handlers agree until the bad flag and states no signature-game interface. This result supplies the step analysis (cache-hit and unprogrammed-miss steps coincide; a programmed miss raises the bad flag in both runs, so the handlers agree until bad) and fixes the EUF-CMA reprogramming interface at the whole transcript experiment, including honest signing traffic, with the bad mass available in either run. Distinct from the generic programming-oracle undetectability frontier (PR #3969, support characterization for an arbitrary program), the generic identical-until-bad hop (PR #4099), the caching-logging coherence result (PR #5845), the transcript cache-replay result (PR #5939), the two-experiment ROM commutation result (PR #5863) and the finite-table slot-routing result (PR #5637): none bounds the EUF-CMA win probability under a programmed oracle by the honest tracked win probability plus the bad-event mass.",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 OracleComp.QueryTracking.ProgrammingOracle (ProgrammingPolicy, QueryImpl.withProgramming, QueryImpl.withCachingTrackingPolicy, PreservesInv.withProgramming_bad, PreservesInv.withCachingTrackingPolicy_bad)",
+      "relationship": "Pinned upstream programmed handler, its honest tracking partner and bad-flag preservation. Upstream states no agreement-until-bad between the two handlers and no signature experiment; both are supplied here."
+    },
+    {
+      "reference": "VCVio@de1c84d6 OracleComp.SimSemantics.StateT.UntilBad (QueryImpl.AgreeUntilBad, prEvent_simulateQ_run_le_add_bad_right, prEvent_simulateQ_run_bad_eq)",
+      "relationship": "Pinned upstream identical-until-bad bounds for arbitrary stateful handlers and programs. The agreement hypothesis for the programmed/tracked pair and the EUF-CMA win event are not upstream; they are proved and fixed here."
+    },
+    {
+      "reference": "VCVio@de1c84d6 CryptoFoundations.SignatureAlg.Transcript (unforgeableTranscriptExperiment, UnforgeableTranscript.wins)",
+      "relationship": "Pinned upstream EUF-CMA transcript experiment with logged signing oracle. Upstream states no reprogramming bound for it; honest signing executions are included here because the whole experiment is the program run under both handlers."
+    },
+    {
+      "reference": "vcvio-programming-oracle-undetectability-frontier (PR #3969) and generic identical-until-bad hop (PR #4099)",
+      "relationship": "Generic support undetectability for a programmed run and a generic identical-until-bad hop charged by table growth. Distinct: no signature scheme, adversary, signing log or win event, and no programmed-versus-tracked EUF-CMA bound with equal bad mass."
+    },
+    {
+      "reference": "vcvio-euf-caching-logging-log-coherence (PR #5845), vcvio-euf-transcript-cache-replay-extension (PR #5939), vcvio-two-euf-experiments-rom-commute (PR #5863)",
+      "relationship": "Log/cache coherence in one run, transcript replay from a final cache, and two-game scheduling commutation. Distinct: none programs oracle points, none has a bad flag, and none bounds a win probability by an honest run plus a bad-event mass."
+    }
+  ],
+  "research_direction": "ROM reprogramming hops for EUF-CMA signature reductions.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-31: research submissions tree 1893 slugs, no policy/bad-flag/until-bad slug and no euf-programming slug (programming hits are the generic undetectability frontier and QROM items, distinguished by object); PR search declaration names withCachingTrackingPolicy 0, AgreeUntilBad programming 0, reprogramming transcript experiment 0, withProgramming only closed PR #3969; local bricks index copy (pnp-tools-da04) has withCachingTrackingPolicy/AgreeUntilBad/withProgramming 0 (live bricks recheck required before claim). Anchors read at VCVio@de1c84d6 in EthLib packages; all three imports have built oleans in the pinned package; proof verified against real pinned imports."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-euf-programming-policy-reprogramming-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-euf-programming-policy-reprogramming-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the EUF-CMA reprogramming bound for a programming policy: showed the programmed handler and its honest tracking partner agree until the bad flag by cache-hit/miss step analysis, then applied the upstream identical-until-bad bounds at the whole SignatureAlg.unforgeableTranscriptExperiment to bound the programmed win probability by the tracked win probability plus the bad-flag mass, with equal bad mass in both runs."
+  },
+  "limitations": "The bound charges reprogramming to the bad event of querying a programmed point on a cache miss: a programmed point already present in the initial cache is a cache hit, returns the cached answer in both runs and does not raise the flag, so reductions should start from a cache disjoint from the policy or account for its contents. The tracked run answers honestly, so its win probability is the unprogrammed EUF-CMA quantity a reduction must still bound, and the bad-flag mass must be estimated from the query behaviour of the whole game, including honest signing traffic."
+}
