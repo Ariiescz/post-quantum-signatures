@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact reachable-acceptance frontier for pinned VCVio inductive Merkle verification: acceptance reachable iff depth positive or leaf equals root (formal)",
+  "claim": "Exact reachable-acceptance frontier for the pinned VCVio inductive Merkle verifier (InductiveMerkleTree.verifyProof at VCVio@de1c84d6, run in OracleComp over the binary hash oracle spec): for every leaf index, leaf value, claimed root and authentication path of the exact depth, true is in the support of verifyProof if and only if the index depth is positive or the leaf equals the claimed root. At depth zero the putative root is the leaf itself, so acceptance is reachable exactly when leaf equals root; at any positive depth the final hash query can answer the claimed root, so acceptance is reachable for every leaf, root and path.",
+  "novelty": "Upstream InductiveMerkleTree.Defs defines spec, singleHash, getPutativeRoot and verifyProof and proves simulateQ equations, but no reachable-acceptance classification; the neighbouring credited piece #5533 prices the hash-query count of this verifier, and #3439 is about opening binding under an injective hash, neither of which determines when acceptance is reachable at all. This is that exact frontier at the top-level verifyProof entry point: the depth-zero case is forced because no hash query is issued, and every positive-depth case is attained because the last oracle answer is unconstrained in the support semantics, with no injectivity, collision or nonemptiness hypothesis.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/MerkleTree/Inductive/Defs.lean",
+      "relationship": "Pinned InductiveMerkleTree.spec, singleHash, getPutativeRoot and verifyProof declarations anchored in the root statement; upstream proves simulateQ_getPutativeRoot but no support or reachable-acceptance classification, which is proved here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/Support.lean",
+      "relationship": "Pinned OracleComp.mem_support_query (every oracle answer is reachable) used for the positive-depth direction; mem_support_bind_iff and mem_support_pure_iff from VCVio.EvalDist.Monad.Support decompose the verification program."
+    }
+  ],
+  "research_direction": "Hash-based signatures: exact Merkle authentication-path verification frontiers in the ROM",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/MerkleTree/Inductive/Defs.lean",
+        "title": "Pinned VCVio inductive Merkle tree definitions",
+        "relationship": "Pinned InductiveMerkleTree.verifyProof/getPutativeRoot/singleHash/spec declarations anchored in the root statement; statement and proof formalized here.",
+        "priority_evidence": "Policy v7 in-scope territory: hash-based signature schemes, Merkle/hypertree geometry and ROM query bounds for signature schemes via VCVio.",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Fresh dedup 2026-12-30 (GitHub search/issues repo:MuncleUscles/post-quantum-signatures type:pr, open+merged+closed): verifyProof 1 hit (#5533 credited, hash-query count frontier, different statement), getPutativeRoot 1 hit (#3145 leaf-hashing modes), InductiveMerkleTree 4 hits (#5533/#3439/#4917/#3462, query count, opening binding and batch openings), inductive merkle verify reachable 0; research slug artifact and submission JSONs both 404; evidence index live (7167456 bytes, 4683 entries, blob read) verifyProof 1 entry (#5533 credited query-count), inductive-merkle-verify 0, reachable-acceptance 0. Closest neighbours distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-inductive-merkle-verify-reachable-acceptance-depth-iff.json",
+    "reproduce": "pnp check research/submissions/vcvio-inductive-merkle-verify-reachable-acceptance-depth-iff.json --lean; locally assembled lean 4.36.0 --trust=0 exits 0 against a same-shape stub (OracleComp modelled by reachable-output sets, support the identity, query reaching every answer, Skeleton/SkeletonLeafIndex/List.Vector transcribed), axioms within the allowed three."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xEa638907C9eC408546aE074B2E933b08268D7f27",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact reachable-acceptance depth frontier for the pinned VCVio inductive Merkle verifier in Lean."
+  },
+  "limitations": "This classifies reachable acceptance in the support semantics of the oracle program, where every hash answer is possible; it is not a statement about acceptance probability under a random oracle, nor about binding, which needs hash injectivity or collision resistance. Local verification used a same-shape stub (OracleComp modelled by reachable-output sets, support the identity, query reaching every answer, Skeleton/SkeletonLeafIndex/List.Vector transcribed with head/tail); the hosted verifier against the real pinned VCVio imports is decisive."
+}
