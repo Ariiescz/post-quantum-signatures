@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanXMSS WOTS+C verification: optimal three-round cyclic plan with fixed-capacity public hash buffers",
+  "claim": "For every pinned leanXMSS encoding with the required digit sum and every deterministic permutation, WotsBounded.result proves an explicit cyclic plan of 59 remaining chain steps. Its three rows have 20, 20 and 19 distinct chain slots, with the row flags at each chain equal to the prefix-work residue test. Walking the active rows in order recovers exactly Verification.recoverChain using its original parameter, key, chain index and absolute step; any three-round plan that runs every required chain step needs at least 20 slots. The executable native fixed-buffer version needs no heap allocations for the recovered public chain endpoints on the measured inputs. It changes neither the signature format, cryptographic algorithm nor actual number of addressed hash calls.",
+  "novelty": "PR #3295 studies the existence of a parallel schedule via total-work and longest-chain tests; #5107 establishes the FIFO non-preemptive joint latency/residency frontier. We do not claim that capacity inequality as novel. The new part is an explicit prefix-residue schedule with exact row membership and endpoint semantics, attaining the capacity and permitting reusable fixed-size input, digest and index buffers for the actual WOTS+C verifier. #5359 concerns full-chain public-leaf generation rather than verifier suffix recovery. Exact native replay at pinned b813e679 and current 982946bf matched 514 valid digit profiles each (32,896 and 41,120 public endpoints), including the two extreme slot distributions. The maximum live input-row width observed is 59 to 20 and 80 to 27; requested peak heap for the extremal profile is 6,176 to 0 and 10,144 to 0 bytes (8 and 9 allocations to 0, instrumented). Explicit fixed scratch arrays occupy 2,004 and 2,645 bytes, excluding output and backend stack. Timings are not asserted as a speedup: medians on a shared AVX2 runner were 10.90 to 10.11 and 14.54 to 14.46 microseconds. The benefit is deterministic bounded scratch, not reduced hash work.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3295",
+      "relationship": "Abstract three-round feasibility frontier using mandatory-chain greedy selection, closed without merge; no fixed-buffer implementation or concrete cyclic row-membership formula."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5107",
+      "relationship": "Credited FIFO non-preemptive batch latency with joint resident-state and lane limits. This result permits interrupted chain schedules and gives exact concrete per-row slot bounds for one codeword."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5359",
+      "relationship": "Credited full-chain generation of public leaves with fused serialized records. The present result concerns public verifier suffixes with variable starting positions, not full-chain key generation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1327",
+      "relationship": "Closed abstract scratchpad tiling frontier; no explicit cyclic per-codeword verifier schedule proved here."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/pull/308",
+      "relationship": "Guest template and hashing optimizations, not the native public chain_ends fixed-capacity row plan."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Pinned specification of valid encodings and addressed chainWalk/recoverChain."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/lean_xmss/src/wots.rs",
+      "relationship": "Pinned native step-major chain_ends baseline and public endpoint ordering."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/982946bf6b0b49253ab427531560723dc5967a58/crates/lean_xmss/src/wots.rs",
+      "relationship": "Current 160-bit native verifier still uses stage-major allocations; separate empirical check."
+    }
+  ],
+  "research_direction": "Bounded native leanXMSS WOTS+C public verification with exact fixed-capacity cyclic schedules.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Inspected pinned and current chain_ends code, prior abstract scheduling theorems and upstream optimization PRs. Rebuilt the concrete native verifier suffix in local copies, preserved every endpoint and independently measured peak allocation on codeword profiles."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-bounded-cyclic-verifier.json",
+    "reproduce": "Run pnp check research/submissions/leanxmss-bounded-cyclic-verifier.json --lean. In each exact upstream revision listed in the artifact source comment append its Rust test module to crates/lean_xmss/src/wots.rs, then run cargo test --release -p lean_xmss --lib wots::bounded_public_recovery_test::bounded_equivalence -- --exact --nocapture --test-threads=1 using Rust 1.101.0. The allocator counts live requested heap for the warmed extremal synthetic profile."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "OpenAI",
+      "harness": "Codex",
+      "effort": "high"
+    },
+    "contributions": "Designed and proved the explicit fixed-capacity cyclic row plan and tested the bounded native public verification implementation."
+  },
+  "limitations": "The proof concerns the pinned 128-bit codeword and deterministic hash permutation, ordered endpoint semantics, and minimal number of per-round hash slots among schedules using three rounds. It does not prove Rust machine code, arbitrary effectful reordering, full verifier security, side channels or total stack usage. The modern 160-bit variant is empirical only. Allocator data is requested live heap in the warmed endpoint subroutine on a synthetic valid encoding, not whole-process RSS. Explicit stack-array sizes exclude the output, scalar locals and the backend stack; no measured speedup or new security or signature size/gas floor is asserted."
+}
