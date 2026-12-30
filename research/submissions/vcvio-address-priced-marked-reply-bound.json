@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Address-priced marked-reply bound of pinned VCVio: per-address rates epsilon t, joint match probability at most K minus initial rate sum",
+  "claim": "For a pinned VCVio marked-reply layer (eligible addresses E, mark predicate m) where each eligible address t has its own fresh-answer mark rate epsilon t (no uniform rate assumed), run from a cache with no marked reply, the joint probability P of a terminal marked reply together with the budget condition that the sum of epsilon t over occupied eligible addresses is at most K (K finite) is at most K minus that same rate sum over the initially occupied eligible addresses. It transfers to any run whose bad probability is at most P, and under a uniform cap epsilon t <= d with at most q occupied eligible addresses at the end it gives q*d minus the initial rate sum.",
+  "novelty": "Upstream MarkedReplies and credited #4200 assume one uniform fresh-mark rate epsilon for every eligible address and charge occupied-count times epsilon; open #5968 terminal-challenge also uses the uniform rate. Signature hash domains differ per address (different ranges and mark densities), so a uniform rate overcharges cheap addresses and underprices expensive ones. Here each address carries its own rate epsilon t, the potential is the sum of rates of occupied eligible addresses, and the bound K minus initial potential is strictly sharper whenever rates vary, recovering the uniform form under a cap d as q*d minus initial potential.",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/QueryTracking/RandomOracle/MarkedReplies.lean at pinned VCVio (occupiedAt, hasMatch, isPotentialStep_hasMatch) and FreshAnswer.lean (prEvent_and_le_of_potential), publicly imported by MarkedReplies",
+      "relationship": "Upstream charges a single uniform rate epsilon per occupied eligible address (potential occupied-count times epsilon); it never states a per-address rate function or the rate-sum potential, so the address-priced bound and its consequences are not stated upstream."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited #4200 exact frontier of pinned VCVio marked replies",
+      "relationship": "Nearest credited work on the same import: terminal marked reply at q*epsilon under a uniform per-address rate; no heterogeneous rates or rate-sum potential."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures open #5968 terminal-challenge marked-reply bound",
+      "relationship": "In-judging joint marked-reply-or-terminal-hazard bound, still at a uniform rate epsilon with potential r*epsilon; no per-address pricing."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed #5646 VCVio weighted occupied-mass drift",
+      "relationship": "Different object: AcceptedScan occupied-mass drift coefficient exactness for a first-accepted scan, not a marked-reply probability bound with per-address rates."
+    }
+  ],
+  "research_direction": "Hash-based signature reductions with heterogeneous hash domains: address-priced marked-reply probability charged to a rate-sum potential budget",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 2026-12-31 org:MuncleUscles all tracks open+merged+closed (issue search, bodies matched, rate 28 down to 15, no rate limiting): heterogeneous marked reply total=0; per-address epsilon potential total=0; weighted occupied potential total=1 (closed #5646 AcceptedScan weighted occupied-mass drift, different object); address-weighted marked total=1 (unrelated closed #659 FORS occupancy); hasMatch weighted total=0; varying epsilon marked reply total=0; isPotentialStep_hasMatch total=0; marked reply potential budget total=1 (open #5968 terminal-challenge, uniform rate); occupiedAt sum rates total=0; slug vcvio-address-priced-marked-reply-bound total=0; Contribution.frontier hasMatch total=0; sum of rates occupied addresses total=0; marked replies different epsilon total=0; hasMatch occupiedAt epsilon total=1 (credited #4200 uniform rate). No org PR claims the address-priced marked-reply bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-address-priced-marked-reply-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-address-priced-marked-reply-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Address-priced marked-reply bound for pinned VCVio MarkedReplies: each eligible address is charged its own fresh-mark rate epsilon t, the potential is the sum of rates of occupied eligible addresses, and the joint marked-reply probability under that potential budget K is at most K minus the initial potential, with arbitrary-run bridge and uniform-cap form. AI-assisted (Muse)."
+  },
+  "limitations": "The initial cache must contain no marked reply; each eligible address needs its own fresh-answer mark rate epsilon t, and the joint bound prices only paths whose final occupied-address rate sum fits the finite budget K, so addresses with large rates consume budget faster than a uniform-rate accounting would suggest."
+}
