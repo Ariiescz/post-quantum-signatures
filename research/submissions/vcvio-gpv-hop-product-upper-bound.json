@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio GPV real-vs-programmed hop: TV ≤ 1 − ∏_{j<q}(1 − (h+j)/|Salt|) for every PSF and adversary, replacing (q+h)²/(2|Salt|) (formal)",
+  "claim": "Proves `GpvProd.gpv_measureTVDist_real_programmed_le_one_sub_prod` (Lean 4.36.0, VCVio@de1c84d6, Policy v7, no dependencies). For every preimage-sampleable function, generable relation, key pair and adversary of the pinned `GPVHashAndSign` game with at most q signing queries and h hash queries (pinned `signHashQueryBound`), under the pinned regularity hypothesis `hreg` and h + q ≤ |Salt|: measureTVDist(realGameRun, progGameRun) ≤ 1 − ∏_{j<q} (1 − (h + j)/|Salt|). The hypotheses are exactly those of the pinned headline `gpv_measureTVDist_real_programmed_le_collisionBound` plus h + q ≤ |Salt|; the pinned conclusion is (collisionBound Salt q h).toReal = (q + h)²/(2|Salt|).",
+  "novelty": "New: the exact collision product, not a union bound, bounds the pinned hop. 1. The pinned bound charges (q + h)²/(2|Salt|), which includes h²/(2|Salt|) for hash-hash pairs although only signing salts can collide; credited #3507 priced that slack and #4793 removed it with the linear sum Σ_{j<q}(h + 1 + j)/|Salt| inside the EUF-CMA bound. Here the hop itself is bounded by 1 − ∏_{j<q}(1 − (h + j)/|Salt|), which is at most the linear sum Σ_{j<q}(h + j)/|Salt| and strictly smaller as soon as two of its terms are strictly between 0 and 1. 2. Method: in the pinned cardinality telescope the signing step keeps the factor Pr[salt not yet keyed] that the pinned proof drops, giving a + ε(1 − a) ≤ 1 − (1 − ā)(1 − ε) at each step and a product telescope with capped factors, so no size condition is needed inside the induction. 3. The value 1 − ∏(1 − (h + j)/|Salt|) is the exact salt-collision probability for saturating caches (credited #4750), and the game adversary of our pending #5776 reaches (1 − 1/|Range|) times it; together the hop is determined up to the factor 1 − 1/|Range|.",
+  "research_direction": "Exact frontiers of pinned VCVio hash-and-sign proofs: tight salt-collision terms",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio/CryptoFoundations/GPVHashAndSign/GameIdentification.lean and FlagHandlers.lean",
+      "relationship": "Defines the game runs and proves gpv_measureTVDist_real_programmed_le_collisionBound and gpv_orig_flag_le_collisionBound_aux; the identical-until-bad step is used by name and the telescope is adapted (Apache-2.0)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4750",
+      "relationship": "Our credited exact value 1 − ∏(1 − |c_j|/|Salt|) of the salt-collision telescope for fixed caches. This contribution bounds the full game hop by the saturating-cache value."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3507",
+      "relationship": "Credited exact slack between collisionBound and the linear telescope sum. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4793",
+      "relationship": "Credited EUF-CMA bound with the linear salt sum Σ(qHash + 1 + j)/|Salt|. This contribution gives the product form for the hop distance; the product is at most the sum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5776",
+      "relationship": "Our pending lower bound (1 − 1/|Range|)(1 − ∏(1 − (h + j)/|Salt|)) for one adversary and the identity PSF. Not a dependency; this is an independent upper bound for every PSF and adversary."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4750",
+        "title": "Pinned VCVio GPV salt-collision exact frontier",
+        "authors": [
+          "Mojtabaa09"
+        ],
+        "relationship": "Exact telescope value for fixed caches; here it bounds the game hop.",
+        "priority_evidence": "Merged into research."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/GameIdentification.lean",
+        "title": "GPV Hash-and-Sign: game identification",
+        "authors": [
+          "Quang Dao",
+          "Oleksandr Vovkotrub"
+        ],
+        "relationship": "Pinned headline bound and game runs.",
+        "priority_evidence": "Pinned VCVio revision."
+      }
+    ],
+    "discovery_basis": "A paper check of the pinned telescope showed that the signing step discards the factor Pr[salt not yet keyed]; keeping it gives the product, and a small counterexample showed that the size condition h + q ≤ |Salt| is needed for the uncapped form."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-gpv-hop-product-upper-bound.json",
+    "reproduce": "Run `pnp check research/submissions/vcvio-gpv-hop-product-upper-bound.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`). Locally the source compiles against the pinned VCVio with 0 errors and 0 warnings, and `#print axioms GpvProd.gpv_measureTVDist_real_programmed_le_one_sub_prod` reports `[propext, Classical.choice, Quot.sound]`."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "A teammate AI agent wrote the statement design notes and the proof; the statement binders were fixed against the pinned headline, and compile errors were repaired and the file checked and compiled here. Work done by AI coding agents (Claude Code and teammate agents) operated by the account holder."
+  },
+  "limitations": "(1) Upper bound only; it is not claimed equal to the hop for every adversary (the realized lower bound of #5776 carries the factor 1 − 1/|Range| and is for the identity PSF). (2) Needs h + q ≤ |Salt| for the uncapped product (the capped product is used internally). (3) Statement about the pinned real/programmed hop only; the full EUF-CMA bound is not restated."
+}
