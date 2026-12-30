@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "HashAndSign delta-completeness exact: composed acceptance is the hash-key average, factor 1 sharp, pointwise converse false (formal)",
+  "claim": "HSDelta.result: exact delta-completeness transport for pinned VCVio HashAndSign.scheme. For every short-message scheme sig, keyed hash family H and long message, composed honest acceptance equals exactly the hash-key average (lintegral over H.keygen) of short acceptance at the digest H.hash s msg. Hence SignatureAlg.Complete delta transports from sig to the composed scheme with factor 1, the composed Complete delta condition is exactly the average lower bound at every message, reachable-digest sandwich and constant-average bounds hold, the error identity 1-acceptance = average short error holds, a pure hash key recovers short acceptance at its digest, perfect completeness transports and composed perfect completeness forces pointwise short acceptance 1 on reachable digests. Both boundaries are sharp: a fair-coin short scheme is Complete 1/2, composed Complete 1/2, and Complete for no delta<1/2 on either side; and the pointwise converse at delta>0 is false, since a uniform Bool hash key with digest-equal acceptance is composed Complete 1/2 with composed acceptance exactly 1/2 while a reachable digest has short acceptance 0 and the short scheme is not Complete 1/2. Tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, N/A, N/A, N/A, N/A); no FORS predicate applies.",
+  "novelty": "Merged #5799 proves the perfect-completeness iff on reachable digests and its limitations state no delta-complete error transport is claimed. Upstream HashAndSign proves EUF/SUF advantage bounds and no completeness transport. This result is the quantitative transport: exact averaging identity, factor-1 Complete delta preservation with sharpness witness, exact average iff, error identity, and a witness refuting the pointwise converse that holds at delta=0. Live search 2026-12-30 incl closed: HashAndSign completeness error, delta complete hash sign, hash-and-sign completeness transport, reachable digest completeness error, composed scheme completeness probability all zero hits.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5799",
+      "relationship": "Perfect-completeness iff by support argument; limitations state delta-complete error transport is not claimed, which is proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5752",
+      "relationship": "Epoch-lift completeness for a different construction; no HashAndSign averaging identity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5746",
+      "relationship": "Concrete abort completeness bound; no composition transport for HashAndSign."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5875",
+      "relationship": "Epoch-lift security reduction; no delta-completeness transport."
+    }
+  ],
+  "research_direction": "Completeness error transport for hash-then-sign composition of post-quantum signature schemes.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5799",
+        "title": "Exact HashAndSign perfect-completeness frontier: composed scheme perfect iff short scheme perfect on every reachable digest (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Perfect-completeness iff by support argument; limitations state delta-complete error transport is not claimed, which is proved here.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5752",
+        "title": "One epoch collision in a delta-complete base admits a 1-query replay of advantage >= 1-delta: epoch lift to SyncSignatureAlg loses no completeness",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Epoch-lift completeness for a different construction; no HashAndSign averaging identity.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5746",
+        "title": "Fiat-Shamir with aborts: finite-cap completeness bound and exact uniform retry error floor in the cached random oracle",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Concrete abort completeness bound; no composition transport for HashAndSign.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5875",
+        "title": "Epoch-lift EUF preservation under injective encoding: sync advantage equals plain advantage, query bound preserved (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Epoch-lift security reduction; no delta-completeness transport.",
+        "priority_evidence": "The cited record precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Limitations-first: #5799 limitations name delta-complete error transport as not claimed; the averaging identity, sharp factor and pointwise-converse witness are new."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sig-hashandsign-delta-completeness-averaging.json",
+    "reproduce": "HSDelta.result in the artifact source, compiled with Lean 4.36.0 against pinned VCVio HashAndSign and SignatureAlg modules."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized this result for halihalibt. The perfect-completeness precedent is the cited record; the delta-completeness averaging identity, sharp transport and pointwise-converse witness are new formalization, and no theorem of another record is imported."
+  },
+  "limitations": "Classical ProbComp runtime and discrete hash-key measurable space; acceptance is the honest keygen-sign-verify probability, so signing failure counts as rejection exactly as in SignatureAlg.Complete. Sharpness and converse witnesses are at delta=1/2 with Bool/Unit types. No unforgeability consequence is drawn here; upstream HashAndSign advantage bounds are separate. No concrete scheme instantiation claimed."
+}
