@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Fiat-Shamir EUF-CMA: bound signing simulation loss by same-message pairs and peak signing multiplicity",
+  "claim": "Fix a VCVio SigmaProtocol over ProbComp, a generable relation hr and a transcript simulator sim. Messages and commitments have decidable equality. Challenges are sampleable and inhabited. For finite nonnegative zeta and beta, assume HVZK sim zeta (transcript total variation at most zeta for every related key pair) and simCommitPredictability sim beta (each commitment has simulator probability at most beta at every public key). Let A be any unforgeability adversary for FiatShamir.inROM with signHashQueryBound s h on its main computation at every public key, allowing at most s signings and h direct hash queries. In each cmaRealRun let L be the returned signing log, n_m the number of entries equal to m, P the sum of choose(n_m,2) over distinct messages in L, and r the maximum n_m, zero for an empty log. Then SignatureAlg.unforgeableAdvantage under FiatShamir.runtime is at most Fork.advantage of cmaToNmaAdv for sim and A at parameter h, plus the expectation of |L| * zeta + (P + h * r) * beta under cmaRealRun.",
+  "novelty": "The cache key is (m,c), so a commitment stored for another message cannot interfere with signing m. After a real history with signing log L and direct hash message list J, a simulated commitment c hits a cached (m,c) with probability at most (count_L(m) + count_J(m)) * beta. Use the potential |L| * zeta + (P + sum over m in J of count_L(m)) * beta, counting repeats in J. Its signing increment pays the row bound and transcript error. Direct reads cannot decrease it. Averaging over real steps before bounding the final sum by h * r avoids conditioning on a future adaptive log. For example, if all signed messages are distinct, P = 0 and r <= 1. At s = h = 2^20, zeta = 0 and beta = 2^-160 the simulation term is then at most 2^-140 instead of the baseline 2^-119. This is arithmetic illustrating the bound, not a separate theorem. Unlike global commitment-blocking bounds that require [Fintype C] and reserve a cross-message subset of commitments, the real signing histogram here prices only conflicts at (m,c) without [Fintype C]. Fork-denominator, k-way replay, and replay-log resampling refinements concern the later NMA-to-extraction step. This result changes only the CMA-to-NMA signing loss.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Security.lean#L63-L105",
+      "relationship": "The baseline euf_cma_to_nma adds s * zeta + s * (s + h) * beta. The new bound uses finite costs and the real signing log, with the same fork adversary and parameter h. It leaves euf_nma_bound unchanged."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f3a07885cf87de9fc840ab07df1d4d835dc6825c/research/submissions/vcvio-fs-clipped-overlap-cma-nma.json",
+      "relationship": "The merged clipped-overlap result optimizes a charge affine in global cache size using shared transcript mass. Its budget coefficient is choose(s,2) + s * h. Here HVZK and point probabilities suffice to charge P + h * r in expectation. Neither the clipped criterion nor its proof is a dependency."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Stateful/Games.lean#L183-L250",
+      "relationship": "The real signer appends the message even on a cache hit. Its lookup at (m,c) is why only earlier queries for m enter the row bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Stateful/Bridge.lean#L219-L239",
+      "relationship": "cmaRealRun returns the candidate, verification bit and log together. Factoring out key generation lets the proof average the charge over that very experiment."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Stateful/Chain/Simulation.lean#L217-L253",
+      "relationship": "The logged simulator and its fresh verification procedure form the comparison game. The proof tracks direct reads separately without adding a log to either implementation."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Stateful/Chain/Reduction.lean#L395-L462",
+      "relationship": "The logged-game equality and fork upper bound transfer simulated success to the existing managed-oracle endpoint, including the final verifier query."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f217b0765eff557e8169057bc3f1954b80c7057a/research/submissions/vcvio-gpv-euf-cma-cache-weighted-sampler-transport.json",
+      "relationship": "Uses a message-indexed cache-row invariant for GPV sampler transport with fixed salt-collision bounds. Here the same per-message row mechanism bounds non-aborting Fiat-Shamir CMA-to-NMA simulation loss via real-log potential amortization."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Fork.lean#L433-L438",
+      "relationship": "Defines Fork.advantage over the managed random oracle. The real signing-log statistic here bounds the simulation error before invoking that endpoint."
+    }
+  ],
+  "research_direction": "Classical random oracle unforgeability bounds for Sigma-based Fiat-Shamir signatures",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The real handler indexes challenges by message and commitment and already returns the signed messages. Comparing its cache with the logged simulator suggested amortizing direct reads against the final maximum count. The comparison covers the pinned VCVio files and related merged PQS submissions. It is not an exhaustive literature search or a claim of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fiat-shamir-signing-multiplicity-loss.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-fiat-shamir-signing-multiplicity-loss.json --lean under Policy v7 with Lean 4.36.0 and Verified-zkEVM/VCVio@de1c84d6a948a3f7f6b379d94dd4358904188b34. Inspect theorem result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and formalized the per-message cache invariant, real-log potential and Fiat-Shamir advantage bound with AI assistance."
+  },
+  "limitations": "Classical ROM only, for non-aborting Sigma-based Fiat-Shamir. The improvement concerns the signing simulation-loss term only. The real log distribution depends on the adversary. Distinct messages are not required. The example does not bound total forgery probability. No optimality or dominance over distribution-specific overlap bounds is claimed. There is no new extraction bound, quantum-query guarantee or concrete parameter certification. No FORS predicate applies. The tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) = (N/A, N/A, N/A, N/A, s) for arbitrary s, including 2^16 and 2^20."
+}
