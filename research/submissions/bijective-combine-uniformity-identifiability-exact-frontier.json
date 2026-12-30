@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Bijective combine uniformity identifiability exact frontier: combined uniform iff both draws uniform",
+  "claim": "One theorem, Contribution.bijectiveCombineUniformity_exact_frontier, over the pinned VCVio applicative combination of two independent draws in an arbitrary lawful EvalDistSemantics monad, with finite nonempty output types: (1) the independent pair law Prod.mk <$> mx <*> my is exactly uniform if and only if both factor laws are uniform; (2) for every measurable combination f whose uncurrying is bijective, the combined law f <$> mx <*> my is exactly uniform if and only if both factor laws are uniform, so no non-uniform or lossy factor can hide behind a bijective encoding of the pair, as when two signer coin draws are packed into one uniform-looking challenge or mask value; (3) bijectivity is sharp: projecting away the second draw in ProbComp Bool, with a uniform first draw and the constant true second draw, gives an exactly uniform output although the second factor law is not uniform, and that projection is not bijective. This is the exact uniformity-identifiability frontier for bijective combination of independent signature randomness.",
+  "novelty": "Upstream VCVio EvalDist/Monad/Seq/Uniform proves evalDist_seq_map_eq_uniformOn, only the sufficiency direction assuming both factor laws uniform. It nowhere states that a uniform pair law or a uniform bijectively-combined law forces both factors uniform, nor that bijectivity is necessary, witnessed by the projection example. GitHub search on the track returned 0 hits for evalDist_seq_map_eq_uniformOn, evalDist_seq_map and map_uniformOn_univ_of_bijective.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/EvalDist/Monad/Seq/Uniform.lean",
+      "relationship": "Proves the sufficiency direction that a measurable bijective combination of two independent uniform draws is uniform; no converse, pair classification or sharpness witness, which are the gaps closed here."
+    }
+  ],
+  "research_direction": "Exact uniformity identifiability frontier for pinned VCVio bijective combination of independent signature coin draws.",
+  "provenance": {
+    "discovery_basis": "Read pinned VCVio EvalDist/Monad/Seq/Uniform at Policy v7 pin de1c84d6 (VCVio prefix in post-quantum-signatures-config/.open-math/open-policy.json libraries; module is in the VCVio umbrella import list VCVio.lean line 412, and VCVio.OracleComp.Constructions.SampleableType.Basic at line 458): sufficiency only, no necessity, identifiability or sharpness. GitHub PR search on MuncleUscles/post-quantum-signatures (2026-12-30, connector API): evalDist_seq_map_eq_uniformOn 0 hits, evalDist_seq_map 0, map_uniformOn_univ_of_bijective 0, uniformOn+bijective+combine 0, bijectiveCombineUniformity 0. Neighbouring families checked and avoided as occupied/saturated: discreteTVDist applicative pairs (#4682), independent-product mPi frontier (#4953), common-draw square loss (#5477), conditional-branch mixture, applicative-discard, bitvec-xor uniformity, uniform-table resampling, entropy-smoothing, gamma-spread, hash-and-mac, salted-merkle, XMSS checks/leaf counter/L-tree. Local proofs/spec slugs: no bijective-combine entry. Limits: search-API title/body matching, not every PR body read in full. Before signing, re-measure estStmt with the current pnp tools and confirm both imported modules are in the pinned verifier bundle.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 is the Policy v7 VCVio revision; upstream proves bijective-combination uniformity sufficiency but not necessity, identifiability or sharpness.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/EvalDist/Monad/Seq/Uniform.lean",
+        "relationship": "Bijective combination uniformity law used in the statement; exact uniformity-identifiability frontier proved here.",
+        "title": "VCVio.EvalDist.Monad.Seq.Uniform at the pinned Policy v7 commit"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/bijective-combine-uniformity-identifiability-exact-frontier.json",
+    "reproduce": "Verified locally on 2026-12-30 with Lean 4.36.0 and VCVio at de1c84d6a948a3f7f6b379d94dd4358904188b34: in ethlib-root, lake env lean --trust=0 on proofs/bijective-combine-uniformity-identifiability-exact-frontier.lean and on the assembled form (the two listed imports + namespace Contribution source, no import lines inside the namespace source) both exited 0, and #print axioms Contribution.bijectiveCombineUniformity_exact_frontier reports exactly [propext, Classical.choice, Quot.sound]. pnp check (PNP_TOOLS=pnp-tools-da044c0f-git, scratch init+format+check) syntax-pass, estStmt 5,685, no warnings; re-measure before signing and confirm both modules are in the pinned verifier bundle."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I read the pinned VCVio EvalDist/Monad/Seq/Uniform module, which proves only the sufficiency direction (two uniform draws combine bijectively to a uniform draw) and states no converse, no pair-law classification and no sharpness example. I checked the track for competing work (see provenance) and proved the pair classification from the product law by reading both marginals as the other factor's total mass times the factor law and forcing both masses to one, pulled the combined law back along the bijection to reduce to the pair case, and gave the projection sharpness witness in ProbComp Bool."
+  },
+  "limitations": "The two draws are independent (applicative sequencing, no dependence of the second draw on the first output), the output types are finite with the first two nonempty, and the combination's uncurrying must be measurable and bijective for the iff statements; the sharpness witness shows a non-bijective projection can output a uniform law from a non-uniform factor. Uniformity is exact equality with uniformOn univ, not a statistical-distance bound."
+}
