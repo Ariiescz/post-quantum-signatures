@@ -1,0 +1,87 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Any 23 frozen leanSPHINCS FORS wave reservations, of any shape, extend to a full 24-wave schedule, and 24 can fail (Evans' theorem on #4948's model)",
+  "claim": "FORSEvans.result, in the leanSPHINCS FORS wave model of credited #4948 (dependency: its ForsReservations.Grid, rectangle and replay, over pinned Statement.LeanSphincs with forsTreeCount = 24). A full schedule k names the tree bank k t j that context j reads in wave t. rectangle univ univ k says that in each wave distinct contexts read distinct banks and that each context visits each bank once. A reservation is a triple (bank i, context j, wave t). A set of reservations is conflict-free when any two coordinates determine the triple.\n(0) For every full schedule k and every context, replaying k reads the context's 24 FORS roots in tree order and reproduces forsRecover in Id. This is #4948's replay theorem, applied with an empty rectangle.\n(1) Every conflict-free set of fewer than forsTreeCount = 24 reservations, of any shape, extends to a full schedule: some k with rectangle univ univ k has k t j = i for every reserved (i, j, t).\n(2) The bound is sharp. Take bank 0 with context j in wave j for each j < 23, and bank 1 with context 23 in wave 23. These 24 reservations are conflict-free, and no full schedule extends them. Bank 0 must serve context 23 in some wave, but waves 0..22 already give bank 0 to context t, and wave 23 gives context 23 bank 1.\nTogether, (1) and (0) say that every admitted set of at most 23 reservations has a full schedule whose replay reproduces forsRecover for every context.\nSo 23 is the exact number of arbitrary frozen reservations that a 24-bank FORS batch scheduler can always admit without a feasibility test. The proof establishes Evans' theorem for every order n (a partial Latin square of order n with at most n - 1 entries completes) and applies it at n = 24. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "#4948 decides completion only when the frozen assignments fill a whole rectangle A x B (Ryser's criterion). It names the gap: \"Only a rectangular set of frozen assignments is supported.\" This record admits arbitrary shapes below the threshold and shows that the threshold is exact. The completion theorem is classical. Evans conjectured it (1960), and Smetaniuk (1981) and, independently, Andersen and Hilton (1983) proved it; we claim no priority for it. New here: a Lean proof for every order (Mathlib at the pin has no Latin-square completion), its statement in #4948's model with the replay bridge, and the sharpness witness at the pinned tree count. Proof, by induction on n. Case 1: some row, column or symbol has exactly one entry. A conjugation makes it a symbol, and a peeling argument permutes rows and columns so that this entry lies on the diagonal and every other entry lies strictly below it. The order n - 1 rest completes by induction, and Smetaniuk's construction lifts the completion: for each column k, swap columns k and n inside the rows reached by an injective clash map. Taking any set closed under the map avoids a termination argument. Case 2: every used row, column and symbol has at least two entries. Then the entries fit in an |A| x |B| block with |A| + |B| < n. The block is filled greedily and completed by Ryser's theorem with a vacuous condition, using #4948's König-colouring proof generalized from 24 to every n (CC0 code, credited).",
+  "limitations": "The combinatorial theorem is classical (Smetaniuk; Andersen and Hilton). The contribution is its formalization and its bridge to #4948's model. The model is #4948's synchronous one: one whole-tree job per bank and per context in each wave. Costs, traffic, word arrivals and public-key compression are outside it. Conjunct (0) restates #4948's replay theorem for every full schedule and is not a new correctness result. At exactly 24 reservations only one failing set is exhibited. Andersen and Hilton's classification of all non-completable 24-sets is not formalized. Above 24, only #4948's rectangle test applies. The completion is an existence proof using classical choice, not an efficient scheduling algorithm. The Ryser step is #4948's proof generalized to Fin n, not a new argument.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4948",
+      "relationship": "Credited dependency (0x51106dc5, 475). It gives the wave model (Grid, rectangle, replay), the Ryser test for rectangular reservations and the replay of every full schedule against forsRecover. This record closes its named rectangular-only limitation. Its replay theorem is applied in conjunct (0), and its Ryser proof is reused, generalized to every order, in the small-block case."
+    },
+    {
+      "reference": "https://zbmath.org/?q=an:0471.05013",
+      "relationship": "Smetaniuk, A new construction on latin squares I: a proof of the Evans conjecture, Ars Combin. 11 (1981) 155-172. Source of the main construction, which lifts an order n - 1 completion to order n with the new symbol on the diagonal, and of the overall induction. Formalized here for every n."
+    },
+    {
+      "reference": "https://doi.org/10.1112/plms/s3-47.3.507",
+      "relationship": "Andersen and Hilton, Thank Evans!, Proc. London Math. Soc. 47 (1983) 507-522: an independent proof of Evans' conjecture and the classification of the non-completable n-entry squares. The classification is not formalized here."
+    },
+    {
+      "reference": "https://doi.org/10.1080/00029890.1960.11992032",
+      "relationship": "Evans, Embedding incomplete latin squares, Amer. Math. Monthly 67 (1960) 958-961: the conjecture, and the standard non-completable example with n entries (n - 1 distinct symbols in one row and the remaining symbol in the free column of another row). Conjunct (2) is a conjugate of this example."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean#L73",
+      "relationship": "forsTreeCount = 24 (L73) and ForsTreeIndex = Fin forsTreeCount (L119) fix the order of the square. forsTreeRecover, forsPublicKey and forsRecover (L567-L586) appear in conjunct (0)."
+    },
+    {
+      "reference": "https://doi.org/10.1090/S0002-9939-1951-0042361-0",
+      "relationship": "Ryser (1951): completion of a full r x s Latin rectangle. Its condition is vacuous when r + s <= n, which is the case used here, through #4948's proof."
+    }
+  ],
+  "research_direction": "Arbitrary-shape reservation admission for the saturated leanSPHINCS FORS wave schedule of #4948",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "Pinned leanSPHINCS FORS recovery",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Uses forsTreeCount, ForsTreeIndex, forsTreeRecover, forsPublicKey and forsRecover through #4948's model.",
+        "priority_evidence": "Public revision b813e6792f81be77b6b6bef8baae539a0426fe48, pinned in the track policy."
+      },
+      {
+        "reference": "https://zbmath.org/?q=an:0471.05013",
+        "title": "A new construction on latin squares I: a proof of the Evans conjecture",
+        "authors": [
+          "B. Smetaniuk"
+        ],
+        "relationship": "The completion theorem and Smetaniuk's construction, formalized here for every order.",
+        "priority_evidence": "Ars Combinatoria 11 (1981) 155-172. No priority is claimed for the theorem."
+      },
+      {
+        "reference": "https://doi.org/10.1112/plms/s3-47.3.507",
+        "title": "Thank Evans!",
+        "authors": [
+          "L. D. Andersen",
+          "A. J. W. Hilton"
+        ],
+        "relationship": "An independent proof of the same theorem.",
+        "priority_evidence": "Proc. London Math. Soc. 47 (1983) 507-522. No priority is claimed for the theorem."
+      }
+    ],
+    "discovery_basis": "#4948 names the rectangular-only limitation. A full schedule is a Latin square and a conflict-free reservation set is a partial Latin square, so Evans' theorem gives the exact arbitrary-shape admission threshold n - 1 = 23."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fors-wave-evans-threshold.json",
+    "reproduce": "Run pnp check research/submissions/fors-wave-evans-threshold.json --lean (Policy v7, leanVM@b813e679) with dependency pr-4948-04829a104668-15bd091211b2. Theorem FORSEvans.result; its axioms are propext, Classical.choice and Quot.sound. The general-order theorem is FORSEvans.evans."
+  },
+  "dependencies": [
+    {
+      "id": "pr-4948-04829a104668-15bd091211b2",
+      "use": "ForsReservations.completion is applied with an empty rectangle for conjunct (0), the replay of every full schedule. The statement is written in #4948's ForsReservations.Grid, rectangle and replay. The small-block case reuses #4948's König-colouring and Ryser-fill proof, copied and generalized from ForsTreeIndex to Fin n because the induction needs every order.",
+      "importance": "The record lives in #4948's model and closes its named limitation (rectangular frozen sets only). Conjunct (0) is #4948's theorem, and one of the two cases of the Evans induction is #4948's Ryser argument."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "Written with Claude (Anthropic): the statement, the Lean proof of Evans' theorem for every order (the conjugation and peeling normal form, Smetaniuk's column-swap construction with the clash-map closure, and the greedy small-block case), the sharpness witness and the submission. The theorem is Smetaniuk's and Andersen and Hilton's. The wave model, the replay theorem and the König-colouring/Ryser proof generalized here are #4948's (0x51106dc5).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
