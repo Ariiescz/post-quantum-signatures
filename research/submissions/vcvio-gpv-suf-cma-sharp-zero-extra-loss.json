@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Sharp SUF-CMA bound for pinned VCVio GPVHashAndSign: single guessing term, tighter salt sum, and exact SUF-vs-EUF boundary (formal)",
+  "claim": "GpvSufSharp.result proves four results over pinned VCVio GPVHashAndSign (de1c84d6) with zero self-defs in the statement. Fix PK, SK, Domain, Range, M, Salt with DecidableEq on Domain, Range, M, Salt and SampleableType on Range, Salt, PreimageSampleableFunction psf, GenerableRelation hr, and psf.CorrectAt on support hr.gen.\n\n1. Sharp SUF-CMA bound. Assuming Fintype Salt, domainSample with exact joint regularity (eval pk x, x) =_d (c, trapdoorSample pk sk c) on support hr.gen, and StrongUnforgeableAdversary prog obeying signHashQueryBound at (s, q) on all keys, let B be the pinned collision reduction on appendForgeQuery prog.toUnforgeableAdversary and domainSample, and U_suf = sum_{j < s} (q + j) / |Salt|. Then strongUnforgeableAdvantage (runtime M Salt) prog <= collisionFindingAdvantage B + trapdoorGuessingProbability psf hr + U_suf.\n\n2. Singleton-salt SUF-vs-EUF iff. Under Nonempty M and Subsingleton Salt (no query bound or regularity), strongUnforgeableAdvantage = unforgeableAdvantage for all prog iff psf.eval pk is injective on short elements on support hr.gen.\n\n3. Nontrivial-salt separation. Under Nonempty M, Fintype Range, and Nontrivial Salt, some (1, 0)-query prog has unforgeableAdvantage = 0 and strongUnforgeableAdvantage = 1 / |Range|. Under short-injectivity, every CollisionAdversary has collisionFindingAdvantage = 0.\n\n4. Salt-sum comparison. For all Fintype Salt and s, q (natural subtraction in s + 2 * q - 1), U_suf = s * (s + 2 * q - 1) / (2 * |Salt|), U_suf + s / |Salt| = s * (s + 2 * q + 1) / (2 * |Salt|), and s * (s + 2 * q + 1) / (2 * |Salt|) <= collisionBound Salt s (q + 1).",
+  "novelty": "Pinned VCVio (AppendQuery.lean) proves only EUF-CMA with (s+q+1) guessing loss and quadratic collisionBound. Prior PQS EUF-CMA work pays 1 guessing term with U_suf + s/|Salt| (168ac434), or transfers samplers (f217b076, cc1c3d94, where cc1c3d94 already drops s/|Salt| to U_suf). Parallel-QROM SUF-CMA (7aa6168a) uses a quantum model, and collision-frontier (d3910ac0) treats collisions only. 168ac434 also pairs one guess with U_suf under ForgesQueriedPoint. None proves this classical-ROM SUF-CMA bound or boundary.\n\nA single-pass potential induction (score, bound) links the pair-logged run, reductionImpl, and gpvRealImplFlag directly without TrapCount, EmbedIndex, or Reservoir. Same-message, same-salt strong forgeries with cached digests yield collisions for B with zero extra loss, while uncached digests (including fresh-salt forgeries) pay the single guessing term. Applying prEvent_flag_bind_no_sign_le before gpv_orig_flag_le_collisionBound_aux drops s/|Salt| on the signing-free read.",
+  "research_direction": "Classical-ROM strong unforgeability and sharp loss bounds for salted GPV signatures",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/AppendQuery.lean#L311-L393",
+      "relationship": "Pinned EUF-CMA endpoints with (s+q+1) guessing and collisionBound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/FlagHandlers.lean#L59-L814",
+      "relationship": "gpvRealImplFlag (L59), gpv_orig_flag_le_collisionBound_aux (L569), prEvent_flag_bind_no_sign_le (L790)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg.lean#L270-L435",
+      "relationship": "Defines strongUnforgeableAdvantage and the generic SUF-to-EUF partition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/168ac434ee00b5d374a656b8588f598d71a46fbe/research/submissions/vcvio-gpv-euf-cma-endpoints-single-guessing-term-union-salt-sum.json",
+      "relationship": "EUF-CMA (1 guess, U_suf under ForgesQueriedPoint, +s/|Salt| unrestricted), no SUF-CMA."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/cc1c3d94d294d75b3bc787c26119d924476557a9/research/submissions/vcvio-gpv-smooth-joint-sampler-euf-cma.json",
+      "relationship": "Same-wallet EUF-CMA smooth-sampler transfer already using U_suf."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f217b0765eff557e8169057bc3f1954b80c7057a/research/submissions/vcvio-gpv-euf-cma-cache-weighted-sampler-transport.json",
+      "relationship": "Same-wallet EUF-CMA cache-weighted sampler transfer between samplers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/d3910ac0125842d42d464a94395395d88aa87121/research/submissions/vcvio-gpv-collision-finding-optimal-frontier.json",
+      "relationship": "Optimal collision frontier implying 0 collision advantage under short-injectivity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7aa6168aa4678c07848503c9bab2d31b765828e7/research/submissions/parallel-qrom-gpv-falcon-tight.json",
+      "relationship": "Parallel-QROM GPV SUF-CMA in a separate quantum model."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Developed from pinned VCVio GPVHashAndSign via single-pass potential induction (score, bound) for sharp SUF-CMA and exact SUF-vs-EUF boundaries."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-gpv-suf-cma-sharp-zero-extra-loss.json",
+    "reproduce": "pnp check research/submissions/vcvio-gpv-suf-cma-sharp-zero-extra-loss.json --lean (Policy v7, Lean 4.36.0, VCVio@de1c84d6). Target: GpvSufSharp.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the SUF-CMA potential-function reduction, proved GpvSufSharp.result in Lean 4.36.0, and prepared the submission with AI assistance."
+  },
+  "limitations": "Parts 1-3 assume exact CorrectAt on generated keys in the classical ROM, and Part 1 also assumes exact joint regularity (excluding QROM, floating-point Falcon samplers, and SIS). Part 2 needs Subsingleton Salt and Nonempty M, and Part 3 gives a 1-query 1/|Range| lower bound. No FORS predicate or byte/gas model applies, and (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, N/A, N/A, N/A, s) for all s including 2^16 and 2^20."
+}
