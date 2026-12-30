@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "EGM online/offline upgrade from a non-adaptively secure base scheme loses log2 Q + 1 bits, not #1184's log2 Q + 2: one reduction per committed key (formal)",
+  "claim": "Proves EGMTight.result in Lean 4.36.0 over leanVM's SUF-CMA game in the random-permutation model (Statement.SufCma, leanEthereum/leanVM commit b813e679 as pinned by the track), with credited #1184 as the one dependency (#975 under it). For #975's Even-Goldreich-Micali online/offline scheme ooScheme B O toB toO mkFB mkFO (offline, B signs a fresh one-time key of O; online, that key signs the message) and #975's hypotheses (key generation and signing within KB, SB, KO, SO permutation calls, injective toB and toO, winning conditions true on every forgery the signer did not return): if B is only non-adaptively strongly unforgeable (#1184's NAStronglyUnforgeable: the pinned game restricted to adversaries that commit all requests before seeing the public key) up to Q <= 2^c signatures and O is strongly unforgeable up to one signature, both with securityBits >= c + 1 bits, then ooScheme is adaptively strongly unforgeable up to Q signatures with securityBits - (c + 1) bits and slack slackB + slackO + KB + Q(KO+SB+SO). #1184 proves the same with securityBits - (c + 2); the loss is now log2 Q + 1 bits, the same as #975's with an adaptively secure B. The bundle lemma bounds_M gives (q + Q(KO+SO) + slackB) 2^-bitsB + Q (KB + q + Q(KO+SB+SO) + slackO) 2^-bitsO (#1184: 2Q). This closes the gap named in #1184's limitations (\"Loses log2 Q + 2 bits, one more than #975: the unused committed keys add a second family of Q one-time terms\") and left open by #5728 (\"#1184's extra bit is not addressed separately\"). #5728's weak-key one-time scheme meets the hypothesis on O and its attack needs only that B be correct under every fixed permutation, so with this bound the loss for a non-adaptively secure B is necessary up to one bit, as #5728 shows for #975.",
+  "novelty": "New: (1) partM: #975's one-time reduction p (challenge key at request p) bounds both a forgery against request p's one-time key and, when fewer than p + 1 requests are made, a forgery carrying the unused committed key in position p - #requests; #1184 bounds the second case by a separate reduction whose challenge is never reached, which adds a second family of Q terms. (2) deferM: deferred sampling of a one-time key used at request p if that request is made and otherwise drawn after the run, for an event that may depend on the key in the second case (#975's defer allows no such dependence). (3) le_splitM: the split of a win by committed position, with the run-dependent index p - #requests for unused keys. (4) The bound with Q one-time terms and the c + 1 statement. Reused by name: from #1184 the non-adaptive notion and reduction, the game equalities derived_eq and na_eq, le_U, items_get and the cost lemma; from #975 the scheme, the one-time reduction, gameO_eq, le_O, H_eq_L, supp_H and the averaging eager. The assembly (fix_all_M, reduce_M, bounds_M, result) follows #1184's and #975's with Q in place of 2Q.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1184",
+      "relationship": "Credited base record and the one dependency: the same theorem with securityBits - (c + 2). This record keeps its notion, reduction and game equalities and replaces its two families of Q one-time terms by one."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/975",
+      "relationship": "Credited online/offline construction with an adaptively secure B and loss log2 Q + 1; its scheme and one-time reduction are used unchanged, through #1184."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5728",
+      "relationship": "Credited lower bound: a weak-key one-time scheme makes #975's factor Q necessary up to one bit. Its limitations leave #1184's extra bit open; this record removes it."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/SufCma.lean",
+      "relationship": "Pinned strong-unforgeability game in the random-permutation model (forgeryGame, StronglyUnforgeable, QueryCostAtMost), used unchanged."
+    }
+  ],
+  "research_direction": "Security reductions for the pinned SUF-CMA game: tight losses for online/offline signing from a non-adaptively secure offline scheme",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1184",
+        "title": "Online/offline signatures from a base scheme secure only against non-adaptive attack keep SUF-CMA in leanVM's random-permutation game (EGM upgrade, formal)",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "Its stated limitation (log2 Q + 2 bits lost, one more than #975, from a second family of Q one-time terms) is the gap closed.",
+        "priority_evidence": "Credited on the post-quantum-signatures ledger as pr-1184-b20419dee675-415859bfe3f0."
+      }
+    ],
+    "discovery_basis": "Credited records and PR titles and bodies of every state up to #5849 were searched on 2026-12-30 for 1184, Even-Goldreich-Micali, NAStronglyUnforgeable, online/offline, non-adaptive and EGM: no record or PR improves #1184's bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/egm-nonadaptive-upgrade-loses-log2q-plus-one-bits.json",
+    "reproduce": "Run pnp check research/submissions/egm-nonadaptive-upgrade-loses-log2q-plus-one-bits.json --lean on the pinned Policy v7 verifier. Imports Statement.SufCma; the selected theorem is EGMTight.result; its new parts are deferM, partM and le_splitM, over #1184's and #975's lemmas."
+  },
+  "dependencies": [
+    {
+      "id": "pr-1184-b20419dee675-415859bfe3f0",
+      "use": "NAStronglyUnforgeable states the theorem; chooseNA, forgeNA, derived_eq, na_eq, items, item, len_items, items_get, postBL, postU, le_U and qca_reductionNA carry the proof, with #975's ooScheme, reductionO, gameO_eq, le_O, H_eq_L, supp_H and eager reached through it.",
+      "importance": "Essential: the theorem sharpens this record's own bound for its own notion; only the treatment of the one-time forgeries changes."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "A Claude Opus agent working for the submitter found the per-position merge of the one-time forgeries and proved it in Lean over #1184's and #975's lemmas."
+  },
+  "limitations": "The gain is one bit: log2 Q + 1 bits are still lost, and #5728's lower bound shows that at most about one of them can be removed in general. The reductions are #975's and the non-adaptive reduction of B is #1184's, unchanged; only their analysis is new. As in #1184, the non-adaptive adversary may use coins and the permutation before committing its requests (generic chosen-message attack), the random-message attack is not covered, O needs strong one-time security, costs are hypotheses, and no concrete pair of schemes is instantiated. Classical adversaries only; Keccak-f[1600] is a random permutation."
+}
