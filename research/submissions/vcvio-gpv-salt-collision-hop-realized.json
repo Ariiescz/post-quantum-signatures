@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio GPV real-vs-programmed hop is realized by a game adversary: TV ≥ (1-1/|Range|)(1-∏(1-(h+j)/|Salt|)), ≤ collisionBound (formal)",
+  "claim": "Proves GpvHop.result (Lean 4.36.0, VCVio@de1c84d6, no dependencies). For the identity PSF on a finite range R there is an adversary of pinned GPVHashAndSign with (1 - 1/|R|)(1 - prod_{j<q}(1 - (|Ls|+j)/|Salt|)) <= measureTVDist(realGameRun, progGameRun) <= collisionBound Salt q |Ls|, for duplicate-free Ls with |Ls| + q <= |Salt|. Witness: adv Ls q hashes the salts Ls, makes q signing queries and checks each returned salt against its cache; its budget (q signing, |Ls| hashing queries) is proved in the source as adv_queryBound and used for the upper side.",
+  "novelty": "A concrete adversary of the full pinned GPV game run realizes the salt-collision hop up to the factor 1 - 1/|R|. #4750 gave the telescope value only for fixed caches and left open (its limitation 1) whether an adversary realizes the saturating caches h + j; this answers it. To first order the lower side is (1 - 1/|R|)(qh + q(q-1)/2)/|Salt|, so both the signing-collision and the hash-signing cross terms of collisionBound are realized.",
+  "research_direction": "Exact frontiers of pinned VCVio hash-and-sign proofs: which bound terms are realized by game adversaries",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, GPVHashAndSign/GameIdentification.lean",
+      "relationship": "Defines realGameRun, progGameRun and proves gpv_measureTVDist_real_programmed_le_collisionBound (used for the upper side)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4750",
+      "relationship": "Our earlier credited fixed-cache telescope value; its limitation (1) is answered here. Not imported."
+    },
+    {
+      "reference": "Gentry, Peikert, Vaikuntanathan, STOC 2008 (ePrint 2007/432)",
+      "relationship": "Source of the salt-collision argument."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4750",
+        "title": "Pinned VCVio GPV salt-collision exact frontier",
+        "authors": [
+          "Mojtabaa09"
+        ],
+        "relationship": "Limitation (1) of this PR is answered here.",
+        "priority_evidence": "Merged into research (commit 133c3a4b)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/GameIdentification.lean",
+        "title": "GPV Hash-and-Sign: game identification",
+        "authors": [
+          "Quang Dao",
+          "Oleksandr Vovkotrub"
+        ],
+        "relationship": "Pinned upper bound and game runs used by name.",
+        "priority_evidence": "Pinned VCVio revision de1c84d6."
+      }
+    ],
+    "discovery_basis": "Re-read the limitations of our credited #4750, whose limitation (1) asks whether a GPV game adversary can realize the saturating caches, then read pinned GameIdentification.lean for the game runs and the hop bound gpv_measureTVDist_real_programmed_le_collisionBound, which has no attainment statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-gpv-salt-collision-hop-realized.json",
+    "reproduce": "Run `pnp check research/submissions/vcvio-gpv-salt-collision-hop-realized.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`). Locally the source compiles against the pinned VCVio with 0 errors, and `#print axioms GpvHop.result` reports `[propext, Classical.choice, Quot.sound]`."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Adversary and proof by Claude Code; arithmetic lemmas and the query-budget proof by teammate AI agents, checked and compiled here."
+  },
+  "limitations": "(1) Identity PSF instance only. (2) Lower bound carries the factor 1 - 1/|R|. (3) The hash-hash h^2/(2|Salt|) term is not realized; the exact game value is open. (4) One message, duplicate-free salts, h + q <= |Salt|."
+}
