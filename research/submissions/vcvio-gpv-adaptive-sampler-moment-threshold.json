@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact GPV adaptive signing loss from a single hidden-key sampler moment, with EUF-CMA transfer",
+  "claim": "GpvMomentThreshold.result establishes an exact if-and-only-if threshold for every finite multiplicative factor L >= 1 when replacing the trapdoor sampler T of a GPV preimage-sampleable function I whose trapdoor distribution at every honestly generated key pair (k, a) and target c depends only on k and c (not on the hidden secret a), for a nonempty message space M. Let W(F, k, c, x) denote the sum over hidden secret a of Pr[hr.gen = (k, a)] times Pr[F.trapdoorSample k a c = x]^q. First, the single-target moment condition W(R, k, c, x) <= L * W(I, k, c, x) for all k, c, x holds if and only if for every adaptive oracle program making at most q signing queries (with unrestricted uniform and random-oracle queries) under gpvRealImplFlagFresh and every public event E(pk, out), the real output probability under R = { I with trapdoorSample := T } is at most L times that under I. Second, the same moment condition implies SignatureAlg.unforgeableAdvantage(runtime, A) <= L * SignatureAlg.unforgeableAdvantage(runtime, <A.main>) for every EUF-CMA adversary A making at most q signing queries against GPVHashAndSign.",
+  "novelty": "Pinned SamplerTransport.lean pays an additive loss q * epsilon from worst-target total variation between two samplers, and the cache-weighted sampler-transport submission at https://github.com/MuncleUscles/post-quantum-signatures/blob/91757a2dbad654a2f12a9bbe380d5c4059d3d7b7/research/submissions/vcvio-gpv-euf-cma-cache-weighted-sampler-transport.json still pays an additive mean-plus-excess error floor without a converse. By contrast, taking the q-th power of each secret-conditioned point mass before weighting by the key-generation distribution gives the exact least finite multiplicative factor L >= 1 (when a finite factor exists) across all public events of the adaptive GPV signing service, retaining repeated messages, cache hits, and unrestricted hash queries, and transfers ideal EUF-CMA bounds with zero additive floor. For intuition (an arithmetic illustration of the formula, not a measured Falcon parameter), if two equiprobable secrets have relative biases +/- b on two halves of each target law, the exact factor is ((1 + b)^q + (1 - b)^q) / 2, which at q = 2^64 and b = 2^-80 is at most 1 / (1 - 2^-32), versus an additive 2^-17 from the TV baseline. The proof converts the diagonal moment bound to arbitrary q-slot products via ENNReal.geom_mean_le_arith_mean_weighted, runs a two-weight adaptive induction over OracleComp on gpvRealImplFlagFresh, and obtains the converse from a joint output event: one random-oracle read at (r, m) followed by OracleComp.replicate q signing queries on m (where signing salts remain uniformly sampled), testing that pk = k, the read output equals c, and all q signature outputs equal (r, x).",
+  "research_direction": "Classical random-oracle unforgeability and adaptive query bounds for salted GPV hash-and-sign signatures",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/SamplerTransport.lean#L11-L328",
+      "relationship": "Pinned GPV sampler transport bounds EUF-CMA difference additively by qSign times worst-target TV distance, with no converse or multiplicative moment rule."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/FlagHandlers.lean#L923-L990",
+      "relationship": "Defines gpvRealImplFlagFresh and its step equations used here for the adaptive two-weight induction and the repeated-message converse."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/AppendQuery.lean#L266-L300",
+      "relationship": "Supplies advantage_eq_keygen_average_realGameVerifyFresh, bridging the adaptive run lemma to SignatureAlg.unforgeableAdvantage."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/91757a2dbad654a2f12a9bbe380d5c4059d3d7b7/research/submissions/vcvio-gpv-euf-cma-cache-weighted-sampler-transport.json",
+      "relationship": "Bounds EUF-CMA sampler swap additively via cached excess and mean target TV without assuming reference key-independence, whereas this theorem gives a sharp multiplicative iff rule via single-target q-th moments."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/c78cd8b0b1172c67d0234aa8d160bf1b611d411b/research/submissions/vcvio-gpv-smooth-joint-sampler-euf-cma.json",
+      "relationship": "Compares clean unflagged executions against a smooth joint target law with additive salt-collision terms, rather than a multiplicative moment threshold across adaptive runs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/22a6a06ad758ef015c58e17fb82d48d2562ee353/research/submissions/vcvio-gpv-programmed-preimage-optimal-adversary-exact-frontier.json",
+      "relationship": "Optimizes single-target posterior guessing advantage in the programmed game, rather than adaptive multi-query trapdoor sampler transport."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the diagonal-to-mixed product criterion via weighted AM-GM and the repeated-message converse directly from the pinned VCVio gpvRealImplFlagFresh handler and EUF-CMA game identification."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-gpv-adaptive-sampler-moment-threshold.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-gpv-adaptive-sampler-moment-threshold.json --lean under post-quantum-signatures Policy v7 with Lean 4.36.0, VCVio@de1c84d6, and pinned image digest sha256:ba418ed153df7860f7e42dd2d1bac0f94513c6b27a8518174c01b3e24521de2b. Check GpvMomentThreshold.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the moment-threshold equivalence and EUF-CMA transfer, formalized GpvMomentThreshold.result in Lean 4.36.0, and prepared the submission with AI assistance."
+  },
+  "limitations": "This theorem characterizes multiplicative sampler transport for classical random-oracle GPV programs under the assumption that the reference trapdoor sampler distribution at each honestly generated key depends only on the public key and target. It bounds the multiplicative ratio relative to the reference experiment, not the absolute unforgeability of a concrete scheme or Falcon implementation parameters. It does not cover quantum random-oracle queries, and the converse holds for general public output events rather than claiming sharpness on the restricted EUF-CMA winning event alone. No FORS predicate or concrete byte/gas cost model applies. The reporting tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, N/A, N/A, N/A, q) for arbitrary signing query budget q, covering both 2^16 and 2^20."
+}
