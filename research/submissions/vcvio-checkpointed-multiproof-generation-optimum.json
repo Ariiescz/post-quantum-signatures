@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact adaptive signer work for generating XMSS and FORS multiproofs from checkpointed Merkle trees",
+  "claim": "At the addressed Merkle layer used by XMSS and FORS, fix any binary tree shape, any set C of saved node positions and a finite family of requests. Each request selects at least one leaf. Requests can overlap, repeat or be disjoint. A deterministic OracleComp plan receives the saved labels and can query a leaf by position or an internal position with any ordered pair of labels. The label type has at least two values. Correctness means returning exactly the tuple of VCVio generateBatchProof outputs for every oracle when given the labels from its buildMerkleTreeAddressedWithHash tree.\n\nThe theorem gives a list D without repetitions. A position belongs to D exactly when some request selects no leaf in its subtree and, for that same request, every saved position on the path from the root through this position has a selected leaf in its subtree. One correct plan has exactly D as its query trace by position for all saved inputs and oracles, even when the inputs are inconsistent. Only the trace guarantee applies to inconsistent inputs.\n\nFor every assignment of saved labels there is one oracle consistent with it such that D is a subpermutation of the trace of every correct plan. That is, after reordering, the trace includes every position in D. This gives the exact worst-case count |D| for each assignment, even with adaptive queries. The same comparison gives the optimum for any nonnegative costs per position, by summing them over D.",
+  "novelty": "The verifier hashes along selected paths. A path compressor starts with those paths in hand. The signer here needs no supplied paths or full tree. It must obtain the roots of the branches that the proof omits. A saved root stops work inside such a branch but cannot supply a descendant needed by another request. For example, on a balanced tree with leaves A, B, C, D, consider separate requests for A and B. Saving the parent of C and D leaves just two leaf calls, A and B. Saving the parent of A and B instead still requires all four leaves and the parent of C and D in the worst case.\n\nThe upper bound filters one traversal of the addressed builder and proves equality of the dependent proof objects without requiring equality of unused labels. The lower bound does not prescribe a traversal. Fix the saved labels and a common label elsewhere. At an uncached parent, only the corresponding ordered child pair returns that common label. Changing the response at one required position preserves all saved labels but changes a requested proof. A plan that skips that position replays unchanged. The same initial oracle works for every position and plan, without injectivity or a large label space.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/MerkleTree/Inductive/Batch/Defs.lean",
+      "relationship": "Defines BatchProof and generates one proof from a fully populated tree. Here the signer starts with only the specified labels and must produce a family of those same objects."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/MerkleTree/Addressed/Monadic.lean",
+      "relationship": "Supplies the addressed builder and its simulation law. The new trace calculation charges only the callbacks needed for the joint output."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7e128c9f9255c4c6256f9e7f35efd87365ef7bc8/research/submissions/merkle-batch-verifier-work-exact.json",
+      "relationship": "Counts the union of selected paths for verification and the size of the pruned proof space. Neither count prices the work to obtain missing labels."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7e128c9f9255c4c6256f9e7f35efd87365ef7bc8/research/submissions/sparse-tree.json",
+      "relationship": "Proves optimal leaf and parent budgets for loading a single HashSig node among recursive plans that use a hit or expand a node. Here even speculative queries on arbitrary pairs are allowed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7e128c9f9255c4c6256f9e7f35efd87365ef7bc8/research/submissions/leanxmss-optimal-static-signer-cache.json",
+      "relationship": "Optimizes which nodes to save for a sum of reconstruction costs. Here the placement is fixed and several requests can share the same evaluation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7e128c9f9255c4c6256f9e7f35efd87365ef7bc8/research/submissions/vcvio-xmss-batch-verdict-instance-optimality.json",
+      "relationship": "Optimizes adaptive checks of supplied paths against expected roots. Our outputs are the missing authentication data, and our worst case fixes the checkpoint assignment rather than the full oracle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7e128c9f9255c4c6256f9e7f35efd87365ef7bc8/research/submissions/ethlib-merkle-root-leaf-query-complexity-exact.json",
+      "relationship": "Forces every leaf on a single input for root computation with a chosen hash. Here internal queries also count and the common hard input must respect arbitrary saved labels."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/4cb3a06ca349076822ac7c7987254f9cc6978d92/research/submissions/t1-addressed-merkle-lossless-batch-compression-exact.json",
+      "relationship": "Characterizes when supplied same-root paths compress losslessly to one batch by comparing distinct path queries to verifier work. This theorem starts with saved labels, generates several batch proofs and optimizes the signer calls needed to do so."
+    }
+  ],
+  "research_direction": "Signer work for overlapping XMSS and FORS authentication requests with partial Merkle storage",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the position test from the pruning constructors and the common-oracle argument from the ordered inputs of addressed queries. Searched PQS research submissions through 7e128c9f9255c4c6256f9e7f35efd87365ef7bc8, archived reports through c192713c0259ab5e37a30d1b83b519e6e2730fca and open PQS research titles for batch generation, adaptive multiproofs, sibling work and cache reconstruction. Checked the VCVio Merkle modules at de1c84d6a948a3f7f6b379d94dd4358904188b34 and subsequent history through f245a817ec6f5b1ad38ac024786bdaedcb8cdfac. Compared the PQ Theory path compression result at 4cb3a06ca349076822ac7c7987254f9cc6978d92. Open PQS comparisons included FORS profile moments at 407bb94f633926f0efed19f61235eba5e5b8cc06 and backup bytes for overlapping XMSS memory regions at 6c54753c6329012155d2eedaf12494ec5d647056. Neither counts calls to produce authentication data. Found related verifier, full-table and single-node results but no matching adaptive optimum for joint generation at fixed checkpoints. This was not an exhaustive search of the external literature and does not establish priority outside that scope."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-checkpointed-multiproof-generation-optimum.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-checkpointed-multiproof-generation-optimum.json --lean with the pinned Policy v7 tools. The selected theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the joint position criterion, formalized the matching traversal and adaptive lower bound in Lean, and checked related work with AI assistance."
+  },
+  "limitations": "This is an addressed-tree query model, not a complete signature or a security reduction. The requests are fixed, with no probability law over signing histories. The output excludes selected values and the root. The bound ranges over arbitrary deterministic oracles, not a particular deployed hash or every individual oracle. It excludes checkpoint preparation and placement, traversal overhead, workspace and runtime. For (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) the scope is (not modelled, not modelled, not modelled, authentication component only, both 2^16 and 2^20 compatible). A leaf call abstracts leaf production rather than counting its underlying hashes. The theorem imposes no signing limit and uses neither the plain FORS nor the compressed FORS+C admissibility predicate."
+}
