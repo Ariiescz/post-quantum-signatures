@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Lamport one-time signature from any one-way function: one-signing-query EUF advantage at most 2n times the OWF advantage",
+  "claim": "n>=1, any f:X->Y (X sampleable nonempty, Y decidable-eq): exists a perfectly complete scheme on n-bit messages under ProbCompRuntime.rom unifSpec empty-cache, RomQueryBound 0 1 unforgeableAdvantage <= 2n*OneWay.owfAdvantage f (explicit reduction; Lamport sign reveals sk i (m i); verify f(sigma i)=pk i (m i)).",
+  "novelty": "VCVio OneWay: no theorems/Lamport; SignatureAlg: no OWF scheme. #4025 decomposes owfAdvantage alone; #4521 is deterministic transcript classification. First scheme + 2n one-query EUF-to-OWF bound (gh-checked 2026-12-29).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4025",
+      "relationship": "Merged: owfAdvantage decomposition only; no scheme/bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4521",
+      "relationship": "Merged: deterministic transcript classification; no adversary/runtime/EUF bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2282",
+      "relationship": "Open: OTS size counting; no construction/bound."
+    }
+  ],
+  "research_direction": "Lamport EUF/OWF.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6/VCVio/CryptoFoundations/HardnessAssumptions/OneWay.lean",
+        "title": "VCVio OneWay",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Imported owfAdvantage/OWFAdversary; no theorems stated.",
+        "priority_evidence": "Pinned de1c84d6 (EthLib lake-manifest); 0 theorems, checked 2026-12-30."
+      }
+    ],
+    "discovery_basis": "OneWay 0 theorems at de1c84d6; pinned runtime."
+  },
+  "limitations": "RomQueryBound 0 1 only (q>1 false); pinned rom runtime; not EUF-CMA.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/lamport-owf.json",
+    "reproduce": "pnp check; pinned VCVio; axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Lamport completeness, 2n EUF-to-OWF bound."
+  }
+}
