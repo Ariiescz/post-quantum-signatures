@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact rejection read cost for whole-word OptimalOTS without a cached index: min(D, U), so rejection saves at most one block",
+  "research_direction": "How many hash blocks must an OptimalOTS verifier read to reject a signature when the index answer is not cached?",
+  "claim": "result, over pinned OptimalOTS (Scheme.verify in Dag.lean) and in the setting of credited #5342: any WholeWords scheme S, public key pk, message m, signature (η, bits), table H and cache K of total queryCost at most 2^125. A completion is a table J agreeing with H on K. A correct program is deterministic and matches Scheme.verify on every completion. Its cost on J is the total queryCost of its query log on J, repeats counted. D(J) is #5342's distinct uncached read cost of Scheme.verify on J. The fitting cuts are the i < numCuts with bits.length = revealBits (sets i). U(J) is the total queryCost of the union, over fitting cuts, of the inputs read on J by reconstruct (sets i) (decode (sets i) bits), outside K. J rejects every fitting cut when each of these reconstructions gives publicKey ≠ pk.\n(1) #5342's memoized program P costs D(J) on every completion. This cites #5342's root theorem result.\n(2) A second correct program P' runs the fitting reconstructions in order, memoized. It reads the index input m ++ η only after one of them accepts. On every completion that rejects every fitting cut, P' costs exactly U(J).\n(3) D(J) ≤ U(J) + 1 on every completion.\n(4) Suppose Scheme.verify rejects on J and no fitting reconstruction reads m ++ η on J. Then every correct program R costs at least D(J) on J, or J rejects every fitting cut and R costs at least U(J).\nSo on such a J the minimum cost over correct deterministic programs is exactly D(J) if some fitting reconstruction accepts on J (at a cut the index did not select). Otherwise it is min(D(J), U(J)). Without a cached index, rejection saves at most the one index block. It saves that block exactly when m ++ η is not in K, every fitting reconstruction rejects, and together they read nothing outside K and the selected cut's reads (a consequence of (1)-(4), not a separate conjunct). Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "#5342 proves minimality only on acceptance or with the index input cached. It names the gap verbatim: \"Without a cached index, rejection can be cheaper. If no cut fits the payload, constant false costs nothing.\" This record finds the minimum on rejecting tables without a cached index, and shows that rejection is cheaper by at most one block.\nNew arguments:\n(a) A rival that skips the index must keep the verdict false, for every fitting cut i, on the table J_i. J_i equals J except that the index answer selects i. #5342's forced-read lemma at J_i then forces every input of cut i's reconstruction. A trace form of replay moves these inputs back to J, because the reconstruction does not read the index input. So one cheap rival must cover the union of all fitting reconstructions, not only the selected one, and must see each of them reject.\n(b) A rival that reads the index pays D, by #5342's argument with \"read\" in place of \"cached\".\n(c) A try-every-cut program attains the union cost. #5342's memoization gives the distinct count. The program is correct on every completion because Scheme.verify accepts only through its selected cut.\n(d) D ≤ U + 1, because the selected cut's reads lie in the union.\nConsumer: OptimalOTS verifier cost budgeting. Index-first verification (#5342's P) is within one block of the per-table optimum on every rejecting table, so a verifier gains at most one block by trying cuts before the index. Together with #5342, this settles the instance-optimal block cost of Scheme.verify on every completion where no fitting reconstruction reads the index input.",
+  "limitations": "The hypothesis that no fitting reconstruction reads m ++ η on J is needed. If a reconstruction hashes the index input itself, the trace on J no longer describes the cut selected by other index answers. Example (not formalized): take sources 0, 1, 2, node 3 their concatenation, root H(node 3), every cut {3}, and a payload decoding to m ++ η. For pk.toNat ≥ 2^115, Scheme.verify rejects on every table. Constant false then costs 0, while D = U = 1. The minimum is per table. The two fixed programs P and P' are optimal pointwise; no single program is claimed to attain min(D, U) on every completion. Only hash blocks (queryCost) are counted, as in #5342. This does not change verifyCost and does not bound time, space or probabilities. About 30 KB of #5342's private lemmas (forced, forceBranch, memo, replay, budget and others) are copied verbatim with attribution, because a dependency's private declarations cannot be referenced. The new Lean material is the J_i re-indexing, the trace form of replay, the try-every-cut program and the bound D ≤ U + 1. (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) = (variable, min(D, U) distinct uncached blocks on rejection, unmodeled, unmodeled, not applicable). Neither signing budget (2^16 or 2^20) nor a FORS predicate applies.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5342",
+      "relationship": "Credited dependency (0xd5994d, 475). Conjunct (1) is its root theorem result. Its forced-read lemma, memoization, replay and budget lemmas are copied verbatim with attribution. This record closes its verbatim limitation on rejection without a cached index."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/Dag.lean#L243-L255",
+      "relationship": "Scheme.verify: the index (L205-L206) selects the cut, and an invalid index or payload length gives false. reconstruct (L158-L170) and decode (L180-L181) define the reconstructions whose union U counts. numCuts = 2^115 (L43) and idxBits = 128 (L31) let J_i select any cut."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/Model.lean#L70-L75",
+      "relationship": "blockCost and queryCost. The 384-bit index input costs one block, which gives D ≤ U + 1, and each hash input costs at least one block."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/WholeWords.lean#L24-L36",
+      "relationship": "Graph.WholeWords, the scheme class of #5342 and of this record. #5342's fresh-word step uses four words per block."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5342",
+        "title": "Minimum hash-block cost for whole-word OptimalOTS on acceptance or with a cached index",
+        "authors": [
+          "0xd5994d"
+        ],
+        "relationship": "Setting, cost measure, root theorem and private lemmas. This record extends its minimality to rejection without a cached index.",
+        "priority_evidence": "Credited record pr-5342-f7fe9fdf5de1-abad6707a359 on this track."
+      }
+    ],
+    "discovery_basis": "#5342 names the rejection gap. A rival that never reads the index cannot tell which cut is selected, so it must justify false for every fitting cut. Re-indexing the table and replaying the trace turns #5342's single-cut lower bound into a union lower bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-rejection-read-cost-exact.json",
+    "reproduce": "Run pnp check research/submissions/optimalots-rejection-read-cost-exact.json --lean with the pinned Policy v7 verifier and dependency pr-5342-f7fe9fdf5de1-abad6707a359. The selected theorem is result. Its axioms are propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-5342-f7fe9fdf5de1-abad6707a359",
+      "use": "The proof's first step applies #5342's root theorem result for conjunct (1), the memoized program with distinct uncached cost D. The statement reuses #5342's setting and cost measure. Its private lemmas (forced, forceBranch, memo, replay, budget, dedup_le, union_le, recon_spec, run_verify, tr_verify, det_verify) are copied verbatim, and its lower lemma is also adapted as lowerRead (index read instead of cached).",
+      "importance": "The record closes #5342's verbatim limitation. Conjunct (1) is #5342's theorem, and both new lower-bound cases run #5342's forced-read argument at re-indexed tables."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "Written with Claude (Anthropic): the statement, the re-indexing and trace-replay argument for rivals that skip the index, the try-every-cut program, the bound D ≤ U + 1, the Lean proof and the submission. The setting, the forced-read and memoization lemmas and the root theorem cited in conjunct (1) are #5342's (0xd5994d).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
