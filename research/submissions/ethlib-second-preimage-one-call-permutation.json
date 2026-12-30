@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Second-preimage resistance of one-call permutation hash: directional max(F-1,K-1) charge, F=1/K=1 dichotomy, Keccak-256 one-block (q+1)/2^256",
+  "claim": "SecondPreimage.result defines the second-preimage game for EthLib's one-call permutation hash (OneCallPermutation, pin 7e6e4b91) and bounds it. The adversary is given m and d = output (pi (encode m)) for a uniform permutation pi, makes at most q forward/inverse permutation queries, and wins by returning m' != m with the same hash. With encode injective into Z, |Z| <= K, and every output fiber of size at most F, the advantage is at most (q+1) * max(F-1, K-1) / (N - (q+1)), N = |A|. The charge is directional: a forward query can only create the bad cache state by landing in the target output fiber minus the distinguished answer (F-1 points), an inverse query only by landing in Z minus encode m (K-1 points), so the bound carries max, not F+K. Dichotomy: if F = 1 (output injective) or K = 1 (Z a singleton), the advantage is exactly 0 for every q, so both factors F-1 and K-1 are necessary. The bundle source also proves keccak256_secondPreimageAdvantage_le: for one-block Keccak-256 (ShortMessage, squeeze256, F = 2^1344, K = 2^1088, N = 2^1600) the advantage is at most (q+1)(2^1344-1)/(2^1600-(q+1)), about (q+1)/2^256 - the 256-bit second-preimage claim of FIPS 202 Appendix A.1 Table 4, beside the collision and preimage bounds upstream already proves.",
+  "novelty": "Census 2026-12-30: slug absent (404 submissions+artifacts); searches secondPreimageAdvantage, one-call second, second-preimage Keccak, SPR oneCall all 0 hits. Upstream OneCallPermutation bounds collisions and preimages only; its header says 'Collisions and preimages are then rare, and this file bounds them' - the second-preimage game is absent. OneBlock quotes FIPS 202 Table 4 (128-bit collision, 256-bit preimage) and meets those two claims; the table's 256-bit second-preimage claim is not proved upstream. The preimage bound does not cover this game: it holds for every fixed output d, but here the target d = output (pi (encode m)) is correlated with pi itself, so averaging the per-d bound over d loses a factor |D|. Reducing to the collision bound gives a quadratic (q+3 choose 2) F term, not the linear bound here. Nearest track work: #4493/#4704 (closed) sharpen the existing one-call collision/preimage bounds, neither defines the SPR game; #2951/#3596 (merged) are ROM Merkle-tree wrong-leaf SPR, a different model (no permutation inverse oracle, no correlated target); #5815 (open) is Merkle extractability. None states a one-call permutation SPR bound, the directional max charge, or the F=1/K=1 dichotomy.",
+  "prior_art": [
+    {
+      "reference": "EthLib OneCallPermutation: oneCallHash, collisionAdvantage_le, preimageAdvantage_le, badOnGrowthBy_lazyPermImpl (pin 7e6e4b91)",
+      "relationship": "Upstream games and lazy-permutation machinery reused; SPR game, oldest-pair bad predicate and directional charge are new. BadOnGrowthBy charges F+K for both directions; here forward/inverse are charged separately."
+    },
+    {
+      "reference": "EthLib Hash/Keccak/OneBlock: keccak256_collisionAdvantage_le, keccak256_preimageAdvantage_le, card_squeeze256_fiber_le, card_zeroCapacity_le (pin 7e6e4b91)",
+      "relationship": "One-block model and counting lemmas reused for the Keccak instantiation; the SPR instantiation is new."
+    },
+    {
+      "reference": "FIPS 202 Appendix A.1 Table 4",
+      "relationship": "Source of the 256-bit second-preimage claim for SHA3-256/Keccak-256; no priority claimed."
+    },
+    {
+      "reference": "Track #4493 one-call collision saturation, #4704 one-call preimage max(F,K) (both closed)",
+      "relationship": "Sharpen existing games; do not define or bound second-preimage advantage."
+    },
+    {
+      "reference": "Track #2951 batch wrong-leaf SPR in ROM, #3596 single-leaf substitution localization (merged)",
+      "relationship": "Merkle-tree ROM second-preimage; different oracle model and target structure."
+    },
+    {
+      "reference": "Classical second-preimage bounds for random permutations / sponge capacity",
+      "relationship": "Textbook origin; novelty is the formal game, directional max charge and dichotomy in the pinned EthLib model."
+    }
+  ],
+  "research_direction": "Second-preimage resistance of tweakable hashes in SPHINCS+/XMSS reductions; one-block Keccak-256 instance",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/OneCallPermutation.lean",
+        "title": "Proofs: collisions and preimages of one call to a random permutation",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Collision/preimage games extended with the missing second-preimage game; directional charge and dichotomy added.",
+        "priority_evidence": "Pinned upstream commit in Policy v7."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Hash/Keccak/OneBlock.lean",
+        "title": "Proofs: one-block Keccak-256 over a random permutation",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "FIPS 202 collision/preimage instantiations completed with the second-preimage instantiation.",
+        "priority_evidence": "Pinned upstream commit in Policy v7."
+      }
+    ],
+    "discovery_basis": "Gap in pinned upstream: OneCallPermutation bounds collisions and preimages only, and OneBlock meets two of the three FIPS 202 Table 4 claims; the second-preimage game is absent and is not a corollary of the per-output preimage bound because the target is correlated with the permutation. Census 2026-12-30 found no track claim of this game; nearest #4493/#4704/#2951/#3596/#5815 read and distinguished."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-second-preimage-one-call-permutation.json",
+    "reproduce": "pnp check research/submissions/ethlib-second-preimage-one-call-permutation.json; hosted six-checker after submit. Locally Lean 4.36.0, import EthLib.Cryptography.Proofs.Hash.Keccak.OneBlock at Policy v7 pin, lake env lean -j1; axioms exactly [propext, Classical.choice, Quot.sound] for both SecondPreimage.result and the Keccak instantiation; exact enumeration over all permutations for N=8,9 (constant, forward-grinding and inverse-grinding adversaries) confirms the bound, the q=0 exact value (F-1)/(N-1), and grinding order q(F-1)/N."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x09a4F43008320AfC2846B92e9D7A8f31c19e860B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement selection, Lean proof via oldest-pair bad predicate with directional forward/inverse charge and F=1/K=1 necessity dichotomy, Keccak one-block instantiation, exact-enumeration numeric validation, by submitter's agent."
+  },
+  "limitations": "Union-bound form: sharp in the F-1 and K-1 factors (both vanish exactly at F=1/K=1, and grinding adversaries achieve order q(F-1)/N and q(K-1)/N in exact small-N enumeration) but not an exact product formula; denominator N-(q+1) is the kept-denominator form. One permutation call only: multi-block sponge SPR and tweakable-hash eTCR with tweak-dependent encoding are not covered. Classical SPR argument; novelty is the formal game plus directional charge and dichotomy in the pinned EthLib model, not second-preimage resistance itself."
+}
