@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "algorithm",
+  "title": "Exact streaming admission for leanSPHINCS FORS under arbitrary word orders",
+  "claim": "For the pinned 24-path leanSPHINCS FORS recovery and a fixed burst profile, reserve the latest 24 releases for the secrets, pairing later releases with earlier compressor deadlines. This single order admits a calendar exactly when every labelled word order does. From its calendar the theorem constructs a causal policy that preserves every round and stage issue count, meets the same input buffer and deadline constraints, and supplies the native FORS root bytes and public key.",
+  "novelty": "At a reservation round the outstanding word count bounds the unresolved tree count. The min and max of two equal-length issue rows exchange the releases of a tight and a loose deadline without changing any issue counts. Repeated exchanges use only observations through each reservation round and preserve earlier assignments. The known-arrival lane calendars do not prove this extremal order or causal transfer.",
+  "limitations": "Logical synchronous hash rounds with one stage per tree per round, permitted stalls and lane migration. The input buffer excludes the separately reserved tree registers. Delivery labels and the burst profile are supplied. Hash replay specializes the native computation to pure permutation calls. The result makes no wall-clock or deployed transport claim.",
+  "research_direction": "Proof-friendly verification scheduling for leanSPHINCS FORS under arbitrary labelled delivery.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4700",
+      "relationship": "Known individual word releases, contiguous execution, and a common deadline."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5401",
+      "relationship": "The known-order fixed-lane phase calendar and the native compressor byte layout. The native byte and sequencing arguments here follow this credited work."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2870",
+      "relationship": "The minimum lane and migration result with opening words already ready."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5104",
+      "relationship": "One worst delivery for serial-service Merkle multiproofs under variable bursts."
+    }
+  ],
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "Pinned leanSPHINCS specification",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "The root theorem uses its native tree recovery, ordered serialization and FORS recovery.",
+        "priority_evidence": "Policy v7's pinned leanVM signature target."
+      }
+    ],
+    "discovery_basis": "The last-release reservation and profile-preserving path exchange establish the discrete robust scheduling result."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fors-robust-arrival-calendars.json",
+    "reproduce": "Check ForsRobustArrivals.result with the pinned Policy v7 Signatures verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin with Codex assistance. Developed the adverse-order characterization, causal exchange and Lean proof. Pinned native byte layout and sequencing arguments follow credited PR 5401."
+  }
+}
