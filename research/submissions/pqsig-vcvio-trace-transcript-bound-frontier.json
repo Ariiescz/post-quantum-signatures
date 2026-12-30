@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio trace transcript exact frontier: length iff query budget, sharp (formal)",
+  "claim": "Contribution.result over pinned VCVio QueryImpl.withTraceAppendBefore and IsTotalQueryBound: instrumenting the identity oracle handler to record each queried input, an oracle computation oa fits total query budget b iff every traced run transcript has length at most b (for inhabited answer types); and every budget b is sharp, attained by a computation whose transcript has length exactly b, all entries equal to a fixed query, fitting no smaller budget. Hence a signing/hash oracle audit transcript certifies the exact worst-case query budget.",
+  "novelty": "Live dedup 2026-12-29 via dedup_poll search post-quantum-signatures (merged+open+closed): 'tracingOracle transcript' total0, 'QueryTracking.Tracing' total0, 'transcript length query bound' 8 closed generic (lazy-permutation/Fischlin/ring-buffer, no trace-transformer bound iff), 'trace log IsTotalQueryBound' 2 closed generic, slug total0 (0 hits earn no novelty credit). Nearest: closed-unmerged #5377 trace transformers erase audit trail on handler failure (failure erasure, no transcript-length/budget iff, no sharpness), merged #4374 predicate/budget frontier on QueryBound.Basic (no tracing). Upstream Tracing/Core.lean proves only projection/support-fst lemmas for withTraceAppendBefore; no transcript length characterization.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5377",
+      "relationship": "Closed unmerged: trace transformers erase audit trail on handler failure; no transcript-length budget iff or sharpness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4374",
+      "relationship": "Merged: predicate/budget implication frontier on same import QueryBound.Basic (hosted closure evidence); no tracing/transcript."
+    }
+  ],
+  "research_direction": "Exact transcript-length frontier of pinned VCVio append-trace oracle instrumentation",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/Tracing/Core.lean",
+        "title": "Pinned VCVio trace instrumentation",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "withTraceAppendBefore definition and projection lemmas at pinned commit de1c84d6; no transcript length or budget characterization upstream.",
+        "priority_evidence": "Candidate record: Lean 4.36.0 --trust=0 -DwarningAsError=true PASS (flock state/lean.lock serial, onecall VCVio oleans at pin de1c84d6); axioms propext/Classical.choice/Quot.sound; live dedup 2026-12-29 slug total0."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/QueryBound/Basic.lean",
+        "title": "Pinned VCVio total query bound",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "IsTotalQueryBound definition and query-bind characterization at pinned commit de1c84d6.",
+        "priority_evidence": "Candidate record: Lean 4.36.0 --trust=0 -DwarningAsError=true PASS (flock state/lean.lock serial, onecall VCVio oleans at pin de1c84d6); axioms propext/Classical.choice/Quot.sound; live dedup 2026-12-29 slug total0."
+      }
+    ],
+    "discovery_basis": "root over pinned VCVio QueryImpl.withTraceAppendBefore/simulateQ/support and IsTotalQueryBound (imports Tracing.Core + QueryBound.Basic at VCVio@de1c84d6); zero self-defs in statement (traced handler inlined); deletion test pass (pinned trace transformer is classification subject); QueryBound.Basic same import merged same-track #4374, Tracing.Core root-reachable pinned VCVio.lean:629"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pqsig-vcvio-trace-transcript-bound-frontier.json",
+    "reproduce": "Bundle v2, theorem Contribution.result, imports VCVio.OracleComp.QueryTracking.Tracing.Core + VCVio.OracleComp.QueryTracking.QueryBound.Basic. Lean 4.36.0 proof_gate --compile flock serial; axioms subset of propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD026558CEE0e60137D5873868df8f0bdA1D3F2b4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "PR author: ridhitaakhtee-collab. Own work: Lean formalization: VCVio trace transcript length/budget iff and sharpness frontier."
+  },
+  "limitations": "Transcript frontier only: no probability mass, expected query count, or signature security claim. Budget iff needs inhabited answer types (empty ranges make traced support vacuous); sharpness needs an inhabited answer for the repeated query. No A/B/C/D consequence anchor; blind score capped at 59. Tracing.Core hosted tier weak (root-reachable only)."
+}
