@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Injective-address Merkle extractability ROM bound eliminating tree-size target loss (formal)",
+  "claim": "AddressedMerkleInjectiveROM.result proves four results directly over pinned VCVio AddressedMerkleTree.Extractability (de1c84d6) with zero custom definitions in the statement. Fix Address and Y with DecidableEq Address, DecidableEq Y, Fintype Y, and OracleSpec.UniformAnswerMeasure (AddressedMerkleTree.nodeSpec Address Y), a binary skeleton s : BinaryTree.Skeleton, an injective map addressKey : BinaryTree.SkeletonInternalIndex s -> Address, a two-phase adversary A : MerkleTreeExtractability.Adversary (AddressedMerkleTree.NodeQuery Address Y) Y s, and a query budget qb : Nat satisfying A.IsTwoPhaseTotalQueryBound qb.\n\n1. Leaf-count-free improved ROM bound. Pr{let z <- AddressedMerkleTree.Extractability.experiment addressKey A}[MerkleTreeExtractability.OpeningExtractionFailure z] <= ((max qb (qb.choose 2) + s.depth : Nat) : ENNReal) * (Fintype.card Y : ENNReal)^(-1), eliminating the (2 * s.leafCount - 1) factor from both terms of upstream rom_bound_coarse.\n\n2. Leaf-count-free quadratic corollary. Whenever 3 <= qb and 2 * s.depth <= qb, Pr{let z <- AddressedMerkleTree.Extractability.experiment addressKey A}[MerkleTreeExtractability.OpeningExtractionFailure z] <= (qb : ENNReal)^2 / (2 * Fintype.card Y), removing s.leafCount from both dominance thresholds of upstream rom_bound_quadratic.\n\n3. Per-address-capped collision refinement. For every B : Nat, if every state z in support ((simulateQ (AddressedMerkleTree.nodeSpec Address Y).cachingOracle A.commit).run empty) satisfies S.card <= B for every address a and every Finset S of cached queries at address a, then Pr{let z <- AddressedMerkleTree.Extractability.experiment addressKey A}[MerkleTreeExtractability.OpeningExtractionFailure z] <= ((max qb (qb * (B - 1) / 2) + s.depth : Nat) : ENNReal) * (Fintype.card Y : ENNReal)^(-1), which improves or matches Part 1 whenever B <= qb. At B = 1, commit-phase same-address collisions cannot occur and the birthday term vanishes completely, leaving (qb + s.depth) * |Y|^(-1).\n\n4. Exact comparison with upstream unrelaxed numerator. For every s : BinaryTree.Skeleton and qb : Nat, max qb (qb.choose 2) + s.depth <= MerkleTreeExtractability.extractabilityROMErrorNumerator s qb, with strict inequality if and only if 1 <= s.depth and 1 <= qb.",
+  "novelty": "Pinned VCVio AddressedMerkleTree.Extractability.rom_bound_coarse and rom_bound_quadratic ignore address injectivity and inherit the full target-count factor T = 2 * s.leafCount - 1 in both the linear and verification terms and in the quadratic thresholds (2 * T + 1 <= qb and 2 * T * s.depth <= qb), while the unrelaxed rom_bound still charges min(T, 2 * c + 1) per post-commit step at split c. In domain-separated hash-based signature Merkle trees (FORS, XMSS, leanXMSS, leanSPHINCS, SLH-DSA), addressKey is injective. Prior submissions in prior_art evaluate the unrelaxed numerator without lowering the bound, evaluate the constant-target adaptive-prefix potential at t = 1 without establishing an addressed-game probability bound, price a single-step flip 1/|Y| in MerkleTree.Instability, or prove deterministic fiber log-invariance and address-local shadowing without probabilistic ROM bounds. Closest in spirit, the credited EthLib forest extraction bound charges one post-commit target per position per tree under fixed separate phase budgets (q1, q2) and a global q1^2 / N collision term. None removes tree-size dependence from VCVio's shared-ROM adaptive-budget addressed extractability experiment or proves a per-address-capped collision refinement.\n\nThe proof pairs a private address-indexed consistency invariant Safe with Function.extend addressKey so each fresh post-commit query hits at most one target at its queried address (hazard), replaces global collision freedom with a same-address first-match invariant Resolved (extendLog) across fresh random-oracle steps, and tracks ordered same-address pair weight weight K = sum_{q in K} (fiber K q.address).card = 2 * p + K.card in one unified adaptive stopping-time induction (stop) via ceilingBound. Part 1 follows at B = qb without a separate cache-card induction.",
+  "research_direction": "Classical-ROM extractability bounds for domain-separated Merkle trees in hash-based signatures",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/MerkleTree/Addressed/Extractability.lean#L51-L109",
+      "relationship": "Pinned upstream addressed Merkle extractability experiment and ROM bounds: unrelaxed rom_bound uses min(2 * s.leafCount - 1, 2 * c + 1) while coarse/quadratic bounds use the full 2 * s.leafCount - 1 factor."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/MerkleTree/Extractability.lean#L533-L752",
+      "relationship": "Pinned generic unaddressed extractabilityROMErrorNumerator, adaptive-prefix stopping proof, coarse bound, and quadratic corollary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/0fdfeba6a0bc3911b4ea9d2d118fd425cf9064df/research/submissions/merkle-forest-extraction-escape-tight-rom-law.json#L6-L8",
+      "relationship": "EthLib position-tweaked forest ROM escape bound charging one post-commit target per position per tree under fixed separate phase budgets (q1, q2) and global q1^2 / N collisions, rather than VCVio's single adaptive total-budget experiment, same-address collision pairing, and per-address cap B."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/4f3d32b34d6875cc4fc548dcac4b14e4084f02d7/research/submissions/merkle-extractability-numerator-exact-frontier.json#L6",
+      "relationship": "Evaluates the upstream unrelaxed extractabilityROMErrorNumerator finite maximum via three candidates without eliminating the tree-size factor or changing the ROM bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/91de5f2519b1fb80ffe70680b8f2004c65cd440d/research/submissions/vcvio-adaptive-prefix-potential-recursion-exact-frontier.json#L6",
+      "relationship": "Evaluates OracleComp.adaptivePrefixPotential for constant target count t (specializing to max qb (qb.choose 2) + s.depth at t = 1), without establishing the Safe/Resolved invariants or any probability bound on AddressedMerkleTree.Extractability.experiment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/a3f66302bf40bd7356364532b13bd11f5a572208/research/submissions/merkle-instability-flip-exact.json",
+      "relationship": "Proves the one-step flip 1/|Y| for one fixed opening in MerkleTree.Instability, explicitly leaving multi-query adversaries and the extractability game unaddressed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/a66759fee5f74ec79531a9b11650e5ae9aef0979/research/submissions/merkle-extraction-log-invariance-fiber-exact-frontier.json#L7",
+      "relationship": "Deterministic exact fiber-constancy iff for log-invariance of Merkle extraction across logs representing a fixed cache, without ROM probabilities or adaptive stopping bounds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/30be0ce42eb77407143d1ff8fdf19c6bd14ac239/research/submissions/t1-addressed-extraction-address-local-determinism.json#L6",
+      "relationship": "Deterministic address-local shadowing characterization for fixed VCVio addressed transcripts, without probabilistic shared-ROM query bounds or same-address pair accounting."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Developed from pinned VCVio AddressedMerkleTree.Extractability by combining an injective-address per-node target invariant with a telescoping same-address collision potential."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-addressed-merkle-injective-extractability-rom-bound.json",
+    "reproduce": "pnp check research/submissions/vcvio-addressed-merkle-injective-extractability-rom-bound.json --lean using ghcr.io/muncleuscles/open-math-full-lean-v7@sha256:ba418ed153df7860f7e42dd2d1bac0f94513c6b27a8518174c01b3e24521de2b (Policy v7, Lean 4.36.0, VCVio@de1c84d6). Target: AddressedMerkleInjectiveROM.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the injective-address consistency invariant and per-address-capped collision potential, proved AddressedMerkleInjectiveROM.result in Lean 4.36.0, and prepared the submission with AI assistance."
+  },
+  "limitations": "Applies to single-opening extractability for deterministic OracleComp adversaries in the classical random oracle model over the pinned homogeneous addressed-node oracle, excluding QROM, randomized adversaries, batch openings, and heterogeneous super-oracles. Parts 1-3 require injective node addresses and a finite uniform output type Y, so address-aliasing maps must fall back to upstream rom_bound. Part 3 caps distinct commit-phase queries per address while leaving opening-phase queries constrained only by the total two-phase budget qb. No FORS or PORS parameter predicate or EVM byte/gas cost model applies, and (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, N/A, N/A, N/A, N/A) across all signature budgets including 2^16 and 2^20."
+}
