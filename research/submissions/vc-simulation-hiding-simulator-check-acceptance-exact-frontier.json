@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio VC simulation hiding exact: simulator check-acceptance price 1-epsilon (formal)",
+  "claim": "Exact simulator-acceptance price for pinned vector-commitment simulation hiding (VectorCommitment.SimulationHidingWith with VectorCommitment.PerfectlyCompleteForAll, Chiesa-Yogev Ch. 18). For a perfectly complete scheme, the check distinguisher that fixes a message m and opening set Q and outputs vc.check on the received commitment and proof has simulation-hiding advantage exactly 1 - Pr[Check(simulator Q (m restricted to Q)) accepts] in the lazy random-oracle model, because the real world is the completeness experiment and accepts with probability 1. Hence simulation hiding with error epsilon at any query budget t covering Check forces the simulator's opening to pass Check with probability at least 1 - epsilon, and the exhibited distinguisher shows no smaller error can hold for that simulator. Only the check distinguisher's budget gates the bound; the simulator's own query budget is irrelevant.",
+  "novelty": "Upstream VectorCommitment.Hiding proves simulation hiding implies two-message hiding at twice the error, and VectorCommitment.Completeness characterizes perfect completeness; neither extracts what simulation hiding forces on the simulator itself. The open #5704/#5781 converses construct simulators from two-message hiding. This is the complementary consumer direction across the two pinned modules: perfect completeness plus simulation hiding at error epsilon prices the simulator's own Check acceptance at exactly 1-epsilon, with the check distinguisher attaining the advantage, in the ROM and gated only by Check's query budget.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio CryptoFoundations/VectorCommitment/Hiding.lean (SimulationHidingWith, simulationHidingAdvantage, SimulationHidingWith.twoMessageHiding).",
+      "relationship": "Hiding notions and simulation-to-two-message direction only; no simulator acceptance consequence."
+    },
+    {
+      "reference": "Pinned VCVio CryptoFoundations/VectorCommitment/Completeness.lean (PerfectlyCompleteForAll, completenessExp).",
+      "relationship": "Completeness against every fixed function; no ROM hiding interaction."
+    },
+    {
+      "reference": "Merged vc-rom-completeness-cache-exact-frontier (#5196) and vcvio-vector-commitment-hiding-threshold-exact-frontier (#4785).",
+      "relationship": "ROM completeness equivalence and hiding threshold; neither prices simulator Check acceptance."
+    },
+    {
+      "reference": "Merged iden-hvzk-simulator-accepting-mass (IdenSchemeWithAbort HVZK).",
+      "relationship": "Analogous accepting-mass extraction for ML-DSA identification HVZK in TV distance; this is the vector-commitment ROM simulation-hiding form with a query-budget gate and exact advantage equality."
+    }
+  ],
+  "research_direction": "Vector-commitment hiding for hash-based SNARGs: what simulation hiding forces on the simulator, with exact error accounting.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search 2026-12-30: research tree at 8afe421a4165 (3696 paths) has no simulator-check/simulation-hiding slug; hiding slugs are threshold/adaptive-split only. PR search SimulationHidingWith check 0 hits, vc-simulator-check 0, hiding-simulator-accept 0. New merged since 1f9fb77c29b9 is only #5691 leanSPHINCS cache frontier (imports EthLib LeanSphincs.Permutations, no local olean), opening no usable new module here."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vc-simulation-hiding-simulator-check-acceptance-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports VCVio.CryptoFoundations.VectorCommitment.Hiding, VCVio.CryptoFoundations.VectorCommitment.Completeness, VCVio.OracleComp.QueryTracking.RandomOracle.Simulation; lean --trust=0 exit 0; axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the exact simulator check-acceptance price, and verified locally with lean --trust=0."
+  },
+  "limitations": "Requires PerfectlyCompleteForAll (completeness against every fixed oracle function, as for Merkle-style commitments) and a query budget t covering vc.check at the opened view; without the budget gate the check distinguisher is outside SimulationHidingWith's quantifier and no bound is claimed. The result prices acceptance of the simulator's opening, not position binding or hiding itself."
+}
