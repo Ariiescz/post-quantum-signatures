@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Quantum union bound for sequential projective measurements on pinned QuantumFoundations: loss <= 4 sum eps, sequential gentle measurement, constant 4 optimal",
+  "claim": "QUnion.result, over pinned QuantumFoundations@5ecbeec2 (QuantumFoundations/GentleMeasurement.lean and TraceNorm.lean: Projector, DensityMatrix, traceNormH). For a list of pinned projectors P1, ..., Pn, S = P1 P2 ... Pn (seqOp, the product of the list) and eps_i = Re tr((1 - Pi) rho), with E = eps_1 + ... + eps_n (lossSum) and R = Re tr rho - Re tr(S rho S^H) (failProb); seqOp, lossSum and failProb are three transparent one-line definitions in the entry's namespace, rendered in full in the canonical statement: (1) for every positive semidefinite rho of any finite dimension (trace one not needed): R <= 4E (Gao's quantum union bound: the probability that the sequence of tests does not accept every time is at most 4 times the sum of the single rejection probabilities), and Re tr((1 - S) rho (1 - S)^H) <= 2E; (2) for every pinned DensityMatrix rho: traceNormH(rho - S rho S^H) <= 2 sqrt(2E) (sequential gentle measurement; the Hermiticity proof is an argument, as in the pinned gentle_measurement); (3) the constant 4 in (1) is optimal: for every real c < 4 there are a qubit DensityMatrix and a list of projectors with c E < R. Proof of (1): let A = Re(tr rho - tr(S rho)). Putting one more projector P in front of S adds ||(1 - P) S||^2_rho to R and Re tr((1 - P) S rho) to A. Since tr((1 - P) S rho) = tr((1 - P) S rho (1 - P)^H), the pinned Cauchy-Schwarz trace_product_cs_bound gives Re tr((1 - P) S rho) <= ||(1 - P) S||^2_rho / 4 + eps_P, so by induction on the list A <= R/4 + E. Then ||1 - S||^2_rho = 2A - R >= 0 gives R <= 4E and ||1 - S||^2_rho <= 2E (the argument of O'Donnell and Venkateswaran). (2): rho - S rho S^H = (1 - S) rho + S rho (1 - S)^H, the pinned self-adjoint involution that attains traceNormH, and two more Cauchy-Schwarz steps. (3): 2k projectors alternating between the lines through (1, -t) and (1, t) in C^2, on the state |0><0|: E = 2k t^2/(1 + t^2) and R = 1 - g^(4k-2)/(1 + t^2) with g = (1 - t^2)/(1 + t^2); a second-order Bonferroni bound on g^(4k-2) gives c E < R once (4 - c) k > 3 and t = 1/(6k). Checked by the official verifier: pass, production_verified, no sorry, axioms propext, Classical.choice, Quot.sound, no dependencies; rendered statement 19,536 bytes.",
+  "novelty": "Known mathematics, formalized. (1) is Gao's quantum union bound (Phys. Rev. A 92, 052331, 2015), proved by the short argument of O'Donnell and Venkateswaran (SOSA 2022); (2) is the matching sequential gentle-measurement bound. What is new on the pinned library: GentleMeasurement.lean treats ONE projector only (gentle_measurement, ||rho - P rho P||_1 <= 2 sqrt(eps)) and states nothing about a sequence of measurements; neither does upstream QuantumFoundations main be1a5f39 (committed 24 Dec 2026) or VCVio main b06d0731 (committed 30 Dec 2026), read on 30 Dec 2026. Iterating the one-projector bound gives only a sum of square-root terms; (1) is linear in E, which is what a union bound over many tests needs. The credited gentle-measurement records #4724, #4758 and #5573 (other authors) treat the one-projector and one-effect case; this entry is the n-projector bound and reuses no code of theirs. Clause (3), optimality of the constant 4, is proved by an explicit qubit family. Search on 30 Dec 2026 (1,864 merged records, 4,628 index entries of every status, GitHub pull-request search for quantum union bound, sequential measurement, sequential projective, sequential gentle, Gao): no record or pull request on the subject.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/GentleMeasurement.lean",
+      "relationship": "Pinned upstream: Projector, trace_product_cs_bound and the one-projector gentle_measurement. This entry builds the n-projector bounds on Projector and trace_product_cs_bound; no pinned proof is changed and no pinned code is copied."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/TraceNorm.lean",
+      "relationship": "Pinned upstream: traceNormH and exists_selfAdjoint_involution_trace_eq_traceNormH, used for (2)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4758",
+      "relationship": "Credited #4758 (another author): the exact one-projector disturbance sqrt(e(4 - 3e)). Different object: one projector; this entry treats a sequence of n projectors."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5573",
+      "relationship": "Credited #5573 (another author): gentle measurement for every effect on the pinned jeffreyUpdate. One effect; no sequence of measurements."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4724",
+      "relationship": "Credited #4724 (another author): the exact normalized gentle-measurement law for one projector on the pinned Projector (the conditioned state and its two-sided trace distance). One projector; no sequence of measurements."
+    },
+    {
+      "reference": "J. Gao, Quantum union bounds for sequential projective measurements, Phys. Rev. A 92, 052331 (2015)",
+      "relationship": "Source of the bound 4E in (1). Cited from memory and the abstract."
+    },
+    {
+      "reference": "R. O'Donnell and R. Venkateswaran, The Quantum Union Bound made easy, SOSA 2022, arXiv:2103.07827",
+      "relationship": "The short proof that (1) follows (the invariant A <= R/4 + E); also reports a refinement not formalized here. Cited from the abstract."
+    }
+  ],
+  "research_direction": "Extend the bound to effects and to the post-selected state, and use it in a QROM hybrid argument over the pinned compressed-oracle layer.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/GentleMeasurement.lean",
+        "title": "QuantumFoundations gentle measurement lemma at the Policy v7 pin 5ecbeec2",
+        "authors": [
+          "Bas Spitters"
+        ],
+        "relationship": "Defines the Projector and the weighted Cauchy-Schwarz bound on which the n-projector union bound, its gentle-measurement corollary and the optimality example are built.",
+        "priority_evidence": "Present in lean-crypto-foundations/QuantumFoundations at the pinned commit 5ecbeec205ce3e9e4a5b7cb900c181884856ba19."
+      }
+    ],
+    "discovery_basis": "Read the pinned gentle-measurement file and the credited one-projector records #4724, #4758 and #5573, and noted that nothing on the track or upstream treats several measurements in a row, the step QROM hybrid arguments take. Worked the O'Donnell-Venkateswaran invariant out on the pinned Cauchy-Schwarz bound, found the qubit family for optimality on paper, proved all three parts in Lean over the pinned declarations, and ran the official verifier locally. Checked upstream QuantumFoundations and VCVio main and the whole track as the novelty field says."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantum-union-bound-sequential-projectors.json",
+    "reproduce": "pnp check research/submissions/quantum-union-bound-sequential-projectors.json --lean, or pnp preflight PR_NUMBER --wait, on the track's pinned Policy v7 verifier (image ba418ed1). Selected theorem QUnion.result; import QuantumFoundations.GentleMeasurement; no dependencies. A local run of scripts/verify_full_lean.py (pnp da044c0f, policy 1a1c83a6) on the exact artifact bytes (sha256 c4a8b9a3e4e32a0e494977e5ae729be63894bb2b4383bbecc2805b5ff058e28b, 18,218 bytes) passed on 29 Dec 2026 at 11:56 UTC: no sorry, axioms propext, Classical.choice, Quot.sound; rendered statement 19,536 bytes; intake probe at the default budget: 0 of 3 parts closed."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Written and checked by an AI coding agent (Claude Code, model claude-opus-5-5) working for the owner of the GitHub account brilliantnodes, the contributor of record. Ours: the Lean statements and proofs, the induction invariant on the pinned Cauchy-Schwarz bound, the sequential gentle-measurement step and the qubit optimality family. Not ours: the theorems (Gao; O'Donnell and Venkateswaran) and the definitions and lemmas of the pinned QuantumFoundations and Mathlib that the proof uses."
+  },
+  "limitations": "(1) Known results formalized; no new bound is claimed. (2) No consumer: no theorem in the pinned QuantumFoundations, VCVio, EthLib, leanVM or OptimalOTS libraries uses gentle_measurement or a sequence of projective tests, so no signature or QROM query bound improves by itself; the relevance is that QROM hybrid and sequential-decoding arguments test one quantum state with several projective checks in a row, and this is the bound such a step needs. (3) Projective measurements only: general effects 0 <= M <= 1 (which reduce to projectors through a Naimark dilation) are not treated. (4) The slightly improved versions that O'Donnell and Venkateswaran derive are not formalized, and the constant 2 sqrt(2) in (2) is not claimed optimal; for one projector (2) is weaker than the pinned 2 sqrt(eps). (5) Only the unnormalized accepting branch S rho S^H is treated, not the post-selected state. (6) Clause (3) is about the leading constant (the witnesses have small E and are pure qubit states); whether 4E is attained at a fixed E > 0 is not treated. (7) Gao 2015 and O'Donnell-Venkateswaran 2022 are cited from memory and their abstracts, not re-read in full for this entry."
+}
