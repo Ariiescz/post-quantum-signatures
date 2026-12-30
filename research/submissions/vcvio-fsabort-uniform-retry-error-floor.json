@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Fiat-Shamir with aborts: finite-cap completeness bound and exact uniform retry error floor in the cached random oracle",
+  "claim": "Formalized as theorem result over pinned VCVio at commit de1c84d6a948a3f7f6b379d94dd4358904188b34 (FiatShamirWithAbort.inROM and FiatShamirWithAbort.runtime). Fix natural K with 2 <= K and real p with 0 < p < 1. Call a retry cap n and target completeness error delta in ENNReal safe if every complete IdenSchemeWithAbort ids over arbitrary types Stmt, Wit, Commit, PrvState, Chal, Resp (with DecidableEq Commit and SampleableType Chal), every GenerableRelation hr, and every message type M with DecidableEq M satisfying, for every valid pair with rel pk sk = true, Pr[ids.honestExecution pk sk = none] <= ENNReal.ofReal p and, for every w in Commit, Pr[Prod.fst <$> ids.commit pk sk = w] <= (K : ENNReal)^(-1), satisfies SignatureAlg.Complete (inROM ids hr M n) (runtime M) delta. Then two statements hold. (1) Finite-cap upper bound: for every natural n and every real t > 0, setting a = -(n : Real) / K and b = a + (n : Real) / (K * t), safe n holds for delta = ENNReal.ofReal (t^n * ((1 - p) * exp a + p * exp b)^K). (2) Exact uniform retry error floor: for every delta in ENNReal, there exists a natural n with safe n delta if and only if ENNReal.ofReal (p^K) < delta. In particular, at p = 1/2, K = 256, and n = 1024, taking t = 1 gives completeness error at most 9.00e-76 (below 2^-249), whereas p^n + (1/K) * p / (1 - p) is about 2^-8 and p^n + (1/K) / (1 - p)^2 is about 2^-6. The proof binds the real cached lazy-oracle loop run_simulateQ_fsAbortSignLoop_succ and concludes correctness through FiatShamirWithAbort.correct.",
+  "novelty": "Prior formalizations on the pinned Fiat-Shamir-with-aborts signer quantify cached retry through additive collision terms or exact moment formulas averaged over random function tables. Specifically, earlier results establish p^n + C(n,2) * kappa and p^n + min(C(n,2) * kappa, kappa / (1 - p)^2) for completeness error, plus an exact random-function-table moment formula and cap-two rational-grid optimality q^2 + kappa * q * (1 - q). None of those results settle which target errors delta are uniformly achievable by some finite cap n across all eligible schemes with fresh-challenge abort ceiling p and maximum commitment mass at most 1/K, nor do they give a finite-cap upper bound whose excess above p^K decays exponentially in n (attained here at t = 1) for fixed p < 1 and K >= 2. This theorem supplies both parts in one self-contained proof without assuming finite commitment or message types. The upper bound uses presampling on each missing cache cell and a three-weight convexity inequality to propagate a factorized per-entry affine envelope from full caches back to the empty cache. The necessity witness uses uniform Fin K commitments and a finite uniform Fin d challenge space with rational refusal fraction j/d <= p approaching p from below, handling irrational p as well. No optimality is claimed for the finite-n upper envelope, and standard tools (convexity of exp, presampling, uniform commitment witnesses) are not claimed as new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort.lean",
+      "relationship": "Defines fsAbortSignLoop, inROM, runtime, and correct with its stateful cached abort premise. Used directly without modification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/b177e07ccb0f0183550543018975d71fe3726a7d/research/submissions/vcvio-fsabort-cached-oracle-exact-abort-law.json",
+      "relationship": "Proves the exact cached-oracle moment formula averaged over random function tables for finite Commit and Chal, a variance sandwich, and sharp cap-two rational-grid completeness error q^2 + kappa * q * (1 - q). Does not establish the uniform retry error floor p^K or a finite-n bound whose excess above p^K decays exponentially in n at t = 1 over arbitrary commitment types."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7a1ad00a1262981f94322f81c300689c63c6b8be/research/submissions/fs-abort-cached-ro-retry.json",
+      "relationship": "Proves p^n <= A_n <= p^n + C(n,2) * S and completeness error q^n + C(n,2) * kappa. That additive collision term grows quadratically in n rather than decaying toward p^K."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/2835fced70290e7d862aea52f967f89771b1c57c/research/submissions/fs-abort-cap-independent-collision-frontier.json",
+      "relationship": "Improves the additive term to min(C(n,2) * kappa, kappa / (1 - q)^2) with exact crossover. For fixed p and K, that floor stays linear in 1/K instead of decaying to p^K."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/a70fc289303c2a320671f59272cda75b01d992cc/research/submissions/vcvio-ids-abort-mass-spectrum-frontier.json",
+      "relationship": "Shows complete identification schemes with aborts attain every rational abort mass k/m. The necessity witness here builds uniform Fin K commitments with rational refusal fraction j/d to bound the cached signing loop abort probability strictly above p^K."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/c391f180e2f7a35e496343a3d3888f1757c02699/research/submissions/vcvio-fs-abort-expected-work-failure-conservation-exact.json",
+      "relationship": "Proves expected signing queries times (1 - p) plus failure probability equals 1 for the stateless single-attempt abort parameter. This submission analyzes the stateful cached-oracle abort probability."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/3950d0558aacb69d0a4953996aa484609e06a2ea/research/submissions/fs-aborts-abort-probability-no-key-averaging.json",
+      "relationship": "Concerns abort probability in the CMA-to-NMA security reduction rather than completeness error of the cached signing loop."
+    }
+  ],
+  "research_direction": "Correctness of Fiat-Shamir-with-aborts signatures in the cached classical random oracle model",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The contribution is the factorized per-cache-entry affine exponential upper bound and the matching strict uniform retry error floor p^K across eligible schemes with parameters K >= 2 and 0 < p < 1. Standard convexity of exp, presampling of a lazy random oracle, and uniform commitment witnesses are not claimed as new, and no credited proof is imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fsabort-uniform-retry-error-floor.json",
+    "reproduce": "Check research/submissions/vcvio-fsabort-uniform-retry-error-floor.json against the pinned post-quantum-signatures Policy v7 Lean verifier (image ghcr.io/muncleuscles/open-math-full-lean-v7@sha256:ba418ed153df7860f7e42dd2d1bac0f94513c6b27a8518174c01b3e24521de2b). Public theorem result, 6 pinned imports, 257 source lines without imports, artifact size 29825 bytes, sha256 d9e532fb9121ff8f38e43247b543bcebf20160d9eb8deb57b6f683aac3e96163, zero dependencies, axioms propext, Classical.choice, and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Stated, formalized in Lean 4, and verified locally with AI assistance under human direction on top of the pinned VCVio FiatShamirWithAbort library."
+  },
+  "limitations": "This theorem covers completeness error for a single message and a single signing run starting from an empty classical random oracle cache, as in FiatShamirWithAbort.correct. It does not cover caches shared across multiple messages or signing queries, and it makes no unforgeability, quantum random oracle, or concrete ML-DSA parameter claim. The floor p^K applies across the class of eligible schemes with parameters p and K rather than to every individual signer. No optimality is claimed for the finite-cap upper bound t^n * ((1 - p) * exp a + p * exp b)^K. The sharpness witness uses a single fixed related key pair and a synthetic verification rule, and the numerical comparison at p = 1/2, K = 256, n = 1024 illustrates the formulas rather than a deployed signature scheme."
+}
