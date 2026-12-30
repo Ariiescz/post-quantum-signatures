@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned leanSPHINCS FORS leaf-selection packing/covering exact frontier: 1024 selections, defect identities, equality iff perfect transversal",
+  "claim": "For families of pinned leanSPHINCS FORS leaf selections (one leaf in each of the Sphincs.forsTreeCount trees, 2^Sphincs.forsTreeHeight = 1024 leaves per tree): a pairwise leaf-disjoint family (distinct selections differ at every tree) has at most 1024 selections, misses exactly 1024 - |F| leaves at every tree, and has size 1024 iff it covers every leaf at every tree. Dually, a covering family has at least 1024 selections, its excess |F| - 1024 equals the total collision count sum over leaves of (fiber size - 1) at every tree, and has size 1024 iff it is pairwise leaf-disjoint. The diagonal family of constant selections attains 1024 with both properties, so the packing number, covering number and perfect-transversal threshold coincide exactly.",
+  "novelty": "Closest prior: closed PR #3454 FORS agreement spectrum (pairwise agreement caps), open PR #5841 t-intersecting FORS leaf-tuple capacity 1024^(24-t), open PR #5693 FORS leaf-selection L1 spectrum, closed PR #3336 pairwise shared-leaf frontier and PR #1727 disjoint cap. None states the covering side: the exact covering number 1024, the per-tree missed-leaf defect identity for packings, the per-tree collision-excess identity for coverings, or the equality rigidity that size-1024 packings and coverings are exactly the perfect transversals. Dedup 2026-12-30: PR search (open and closed, metadata only) for FORS covering number, transversal FORS leaf, perfect transversal leanSPHINCS, ForsLeafIndex covering, ForsTreeIndex packing and k-fold cover FORS returned no covering-number/perfect-transversal result; slug 404 on research submissions and artifacts. Root theorem references pinned Sphincs.ForsTreeIndex, Sphincs.ForsLeafIndex and Sphincs.forsTreeHeight directly.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed PR #3454 and open PR #5841",
+      "relationship": "Agreement/t-intersecting caps for FORS leaf tuples. Packing-side bounds only; no covering number, defect identities, or equality rigidity."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures open PR #5693",
+      "relationship": "L1 distance spectrum of two FORS leaf selections. Different quantity (pairwise distance, not family packing/covering)."
+    },
+    {
+      "reference": "EthLib@7e6e4b91 Statement.LeanSphincs: ForsTreeIndex, ForsLeafIndex, forsTreeCount, forsTreeHeight",
+      "relationship": "Pinned FORS geometry (24 trees, height 10) that the selection families range over."
+    }
+  ],
+  "research_direction": "Exact packing/covering frontier of pinned leanSPHINCS FORS leaf selections with defect identities and perfect-transversal equality rigidity.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib (Statement.LeanSphincs FORS parameters, pinned in post-quantum-signatures Policy v7)",
+        "title": "leanSPHINCS FORS tree/leaf index types",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Pinned definitions read at the Policy v7 pin.",
+        "priority_evidence": "post-quantum-signatures .open-math/open-policy.json (Policy v7, EthLib@7e6e4b91)."
+      }
+    ],
+    "discovery_basis": "Evaluation at any single tree is injective on a packing and surjective for a covering, so both thresholds are the leaf count 1024; fiber counting at an arbitrary tree gives the missed-leaf and collision-excess defect identities, which force equality rigidity; constant selections form a perfect transversal."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-sphincs-fors-leaf-selection-packing-covering-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/pq-sphincs-fors-leaf-selection-packing-covering-exact-frontier.json; locally the B_test-wrapped assembly (import Init + EthLib.Cryptography.Proofs.HashSignatures + Mathlib.Data.Fintype.Card + namespace B_test + source) compiles under Lean 4.36.0 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact FORS leaf-selection packing/covering frontier: both thresholds 1024, per-tree defect identities, perfect-transversal equality rigidity, and the diagonal construction."
+  },
+  "limitations": "Families are sets of selections (no repeats); the statement is about the pinned FORS geometry (24 trees, 1024 leaves each) and does not model hash collisions or digest distribution."
+}
