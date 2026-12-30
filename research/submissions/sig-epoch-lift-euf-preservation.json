@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Epoch-lift EUF preservation under injective encoding: sync advantage equals plain advantage, query bound preserved (formal)",
+  "claim": "EL.result: EUF preservation for the epoch-tagging lift from a deterministic-verify SignatureAlg base scheme to SyncSignatureAlg under a jointly injective epoch encoding enc : E -> M -> M'. There exists a synchronized scheme (epoch-tagged sign/verify, keygen characterized with SK' = PK x SK) such that for every runtime and every sync unforgeability adversary there is a plain unforgeability adversary whose unforgeableAdvantage is exactly equal to the sync advantage: no loss in either direction, zero advantage transfers both ways, and every epsilon bound transfers. The plain adversary simulates the sync adversary, forwarding only the first signing request at each epoch to the plain signing oracle and answering repeat epochs with none, so a signing-query bound qs for the sync adversary is preserved exactly for the plain adversary. Freshness transport is the mechanism: under joint injectivity a plain non-fresh encoded forgery forces the same epoch and message, contradicting sync freshness.",
+  "novelty": "Merged #5752 proves completeness transport for the epoch lift and replay necessity of injectivity, and its limitations state EUF preservation under injective enc (sync advantage at most plain advantage) is out of scope, a separate reduction. This bundle is that reduction, with exact advantage equality rather than only an upper bound, plus signing-query-bound preservation. #5684 prices epoch burning under a query budget, #5442 classifies sync kernel history invariants, #5281 prices burned-epoch guessing, #4148 splits sync strong advantage inside one sync scheme; none compares sync advantage with a plain base scheme. Live search 2026-12-30: epoch EUF preservation, epoch collision replay, injective encoding advantage, sync advantage plain, epoch-tagged unforgeable and EUF preservation epoch all zero hits; epoch lift only #5752.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5752",
+      "relationship": "Completeness transport and collision replay; limitations name EUF preservation as a separate reduction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5684",
+      "relationship": "Epoch burning under a query budget; no plain-scheme lift."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5442",
+      "relationship": "Sync kernel history invariants; no base-scheme comparison."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5281",
+      "relationship": "Burned-epoch guessing game; no epoch-tagged base reduction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4148",
+      "relationship": "Sync strong advantage split inside one sync scheme; no plain comparison."
+    }
+  ],
+  "research_direction": "Security reductions for epoch-synchronized signature schemes built from plain schemes by injective epoch tagging.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5752",
+        "title": "One epoch collision in a delta-complete base admits a 1-query replay of advantage >= 1-delta: epoch lift to SyncSignatureAlg loses no completeness",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Completeness transport and collision replay; limitations name EUF preservation as a separate reduction.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5684",
+        "title": "Exact signing-query budget frontier: qs queries burn at most qs epochs, tight at every qs, forgery epoch fresh",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Epoch burning under a query budget; no plain-scheme lift.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5442",
+        "title": "Pinned VCVio synchronized signing kernel exact frontier: history invariant preserved for all programs iff every successful kernel answer satisfies it",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Sync kernel history invariants; no base-scheme comparison.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5281",
+        "title": "Add VCVio SyncSignatureAlg burned-epoch guessing spectrum slim (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Burned-epoch guessing game; no epoch-tagged base reduction.",
+        "priority_evidence": "The cited record precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Limitations-first: #5752 limitations name EUF preservation under injective enc as out of scope, a separate reduction; the simulation, freshness transport and query-bound preservation are new."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sig-epoch-lift-euf-preservation.json",
+    "reproduce": "EL.result in the artifact source, compiled against pinned VCVio SignatureAlg and SyncSignatureAlg.Unforgeability modules."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized this result for halihalibt. The completeness and collision-replay precedent is the cited record; the advantage-equality reduction, freshness transport and query-bound preservation are new formalization, and no theorem of another record is imported."
+  },
+  "limitations": "Base verify must be deterministic (a pure Bool function v), as in #5752: SyncSignatureAlg verify is deterministic by type, so genuinely randomized verify has no sync counterpart. Joint injectivity of enc is essential and sharp by the #5752 collision replay. EUF only; strong unforgeability of the lift is not claimed. No concrete scheme instantiation claimed."
+}
