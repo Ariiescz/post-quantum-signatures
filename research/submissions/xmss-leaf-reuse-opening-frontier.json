@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact leanXMSS leaf-reuse opening frontier: two honest signings at one leaf recover one leaf, encodings equal or strictly cross (formal)",
+  "claim": "XmssLeafReuse.xmss_leaf_reuse_opening_frontier. For the pinned leanXMSS one-time signer (Statement.LeanXmss otsSignFrom: grind a randomizer until the message digest decodes via Codeword.decode to a target-sum encoding, then open each of the 64 chains to its encoding digit), two successful signings at the same parameter, leaf index and seed, for any two messages, randomizer bases, attempt budgets and starting trials, expose exactly the following. Each success carries an encoding that Codeword.decode returns for its message digest at its randomizer, of digit sum targetSum, and its chain values are the openings of the same otsSecrets chains to that encoding. Both openings recover through the pinned verifier entry otsLeaf to the same honest leaf, leafHash of oneTimePublicKey, and chain by chain recoverChain of the two openings agree. The exposure is exactly dichotomous: either the two encodings are equal, or each encoding strictly exceeds the other on some chain, and on such a chain walking the lower opening forward by the digit difference with the pinned chainWalk reaches the higher opening exactly. Hence a reused leaf never exposes two comparable distinct encodings: reuse always leaks a strictly higher opening in each direction, while both signatures still recover the one honest leaf.",
+  "novelty": "Nearest neighbours prevent or describe single events: the persisted-record signer classifications say which leaf sequences and end states are reachable without reuse, the otsLeaf dichotomy describes one claimed opening, the first-hit frontier one signing least trial, and the generic walkChain split one chain. None states what two honest signings at one leaf jointly expose. The new step is the joint extraction from two grinding successes, honest recovery of both openings to the same one-time public leaf through otsLeaf, and the target-sum incomparability forcing strict chain crossings in both directions with the lower opening walking exactly to the higher one.",
+  "prior_art": [
+    {
+      "reference": "Exact leanXMSS signer gap frontier: releasable leaf sequences iff increasing, first-leaf and record-gap conditions (closed PR 4784)",
+      "relationship": "Classifies releasable sequences of the persisted-record signer that prevents reuse. Here the damage when one leaf signs twice at the pinned one-time signer entry."
+    },
+    {
+      "reference": "Exact reachable-state frontier of pinned leanXMSS signer: end record/memory pairs iff release conditions (closed PR 5665)",
+      "relationship": "Reachable end states of the signer state machine. Here two otsSignFrom successes at one leaf: exposed openings, joint recovery and the encoding dichotomy."
+    },
+    {
+      "reference": "Exact leanXMSS otsLeaf codeword-gate dichotomy: failure iff non-codeword digest, success leaf exact (closed PR 3248)",
+      "relationship": "One claimed opening through otsLeaf. Here two honest openings from otsSignFrom, both recovering the same honest leaf, with strict crossings between them."
+    },
+    {
+      "reference": "Pinned leanXMSS otsSignFrom exact first-hit frontier: failure iff whole trial window fails, least hit wins (closed PR 2842)",
+      "relationship": "One signing least admissible trial. Here the pair of encodings and chain openings two successes expose, with no trial quantity."
+    },
+    {
+      "reference": "Pinned HashSig walkChain splits exactly at every point: signer opening plus verifier remainder is the full chain walk (closed PR 2034)",
+      "relationship": "Generic chain split. Here it is applied inside the pinned signer/verifier entries to two signings at one leaf and combined with target-sum incomparability."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-leaf-reuse-opening-frontier.json",
+    "reproduce": "Run pnp check research/submissions/xmss-leaf-reuse-opening-frontier.json --lean under Policy v7. Select XmssLeafReuse.xmss_leaf_reuse_opening_frontier; it is the two-signing leaf-reuse dichotomy for the pinned otsSignFrom/otsLeaf entries. Verified locally with Lean 4.36.0 in assembled verifier form (import Init plus the imports field plus source extracted from the artifact): exit 0, axioms exactly propext, Classical.choice, Quot.sound, no sorry/native_decide/bv_decide, pp.all root rendering 7596 bytes."
+  },
+  "limitations": "The classification is for two successful runs of the pinned otsSignFrom in the identity monad at the same parameter, leaf index and seed, with arbitrary messages, randomizer bases, budgets and starting trials. It does not treat signing failure, different leaves or seeds, the persisted-record signer state machine, or a forgery/security reduction from the exposed openings; the equal-encoding case is not excluded.",
+  "research_direction": "Stateful XMSS leaf-reuse damage: exact opening exposure of two honest leanXMSS signings at one leaf",
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization of the exact leaf-reuse opening frontier: extraction of the encoding and chain openings from two pinned otsSignFrom successes, chain-walk splitting giving honest recovery of both openings through otsLeaf to the same one-time public leaf, and the target-sum dichotomy that distinct encodings strictly cross in both directions with the lower opening walking exactly to the higher."
+  },
+  "provenance": {
+    "mode": "integration",
+    "discovery_basis": "Searched post-quantum-signatures open/closed PRs via GitHub issue search (2026-12-29) for two signatures same leaf chain openings exposure (0), leaf reuse WOTS opening incomparable (0), honest otsLeaf oneTimePublicKey (0), otsSignFrom values recover leafHash (0), xmss_leaf_reuse_opening_frontier (0). Credited slugs in local state and frontier.json contain no leaf-reuse opening entry. Search is not exhaustive.",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum"
+        ],
+        "title": "Statement.LeanXmss: the leanXMSS scheme definition",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "priority_evidence": "Pinned leanVM statement package at the Policy v7 commit; otsSignFrom, otsLeaf, chainWalk and Codeword.decode are defined there.",
+        "relationship": "Defines the pinned one-time signer and verifier entries whose two-signing leaf-reuse exposure is classified here."
+      },
+      {
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "priority_evidence": "Classical background; no priority claimed for XMSS.",
+        "relationship": "Background on hash-based signatures and one-time leaf reuse, the hazard quantified here."
+      }
+    ]
+  }
+}
