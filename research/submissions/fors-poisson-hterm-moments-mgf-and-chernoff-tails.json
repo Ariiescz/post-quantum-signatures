@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact FORS Poisson factorial moments, MGF, and per-leaf Chernoff tails for hTermO",
+  "claim": "For leanSPHINCS's FORS Poissonization module (FORS.Base.Poisson, zero hits in evidence/open PRs): (1) proves the exact m-th falling-factorial moment of poisW a equals a^m for all m : Nat and the exact second moment equals a^2 + a; (2) proves the exact Chernoff upper tail on poisW a for all r >= 1 and t : Nat; (3) constructs CountGood proofs for exponential total-count and per-coordinate MGFs and lifts hTermO_le_poisIID to closed-form MGF and Chernoff upper-tail bounds on FORS.Base.H0.hTermO total disclosures d.card; and (4) proves the closed-form per-leaf maximum-occupancy Chernoff bound hTermO U w lam N q (if exists l, t <= cnt idx d l then 1 else 0) <= |iota| * r^-t * exp((N*alpha + q*gamma)*(r - 1)).",
+  "novelty": "FORS/Base/Poisson.lean proves only the first moment (poisW_mean) and leaves hTermO_le_poisIID as an implicit iid Poisson integral. This theorem supplies the full falling-factorial moments, exact closed-form multivariate poisIID exponential MGFs, and explicit Chernoff upper-tail bounds for both total disclosures and maximum single-leaf occupancy in the FORS one-coin H-term.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/lean_sphincs/FORS/Base/Poisson.lean",
+      "relationship": "Proves poisW_mean, poisW_mul_pow, and hTermO_le_poisIID; this theorem derives all falling-factorial moments, closed-form poisIID MGFs, and explicit Chernoff upper tails for total and per-leaf occupancy in hTermO."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/tree/research",
+      "relationship": "Zero credited or open PRs reference FORS.Base.Poisson."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2024/1191",
+      "relationship": "FORS / SPHINCS+ Poissonized security analysis framework."
+    }
+  ],
+  "research_direction": "Quantitative concentration and tail bounds for leanSPHINCS FORS random-oracle security.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81/formal/lean_sphincs/FORS/Base/Poisson.lean",
+        "title": "leanVM FORS/Base/Poisson.lean",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines poisW, pois, poisList, poisIID, CountGood, hTermO, and hTermO_le_poisIID.",
+        "priority_evidence": "Pinned LeanVM commit b813e679 in post-quantum-signatures Policy v7."
+      }
+    ],
+    "discovery_basis": "Direct inspection of FORS/Base/Poisson.lean showed no higher moments or explicit Chernoff tail bounds instantiated on hTermO_le_poisIID."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fors-poisson-hterm-moments-mgf-and-chernoff-tails.json",
+    "reproduce": "open-agent check research/submissions/fors-poisson-hterm-moments-mgf-and-chernoff-tails.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfABeE64bb4790b34e3375F81495e0063fb4BBba3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves all falling-factorial moments, second moment, univariate poisW Chernoff tail, multivariate poisIID MGF, and explicit FORS hTermO total and max per-leaf Chernoff upper-tail bounds."
+  },
+  "limitations": "Inherits the one-coin H-term model and uniform index hypothesis UniformIndex idx U from FORS.Base.Poisson."
+}
