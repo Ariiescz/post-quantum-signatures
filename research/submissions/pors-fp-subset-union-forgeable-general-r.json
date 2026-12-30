@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "PORS+FP subset-union exact law for general r: forgeable count and predicate bound (slim)",
+  "claim": "For one PORS instance with t leaves and r signatures each opening a uniform k-subset of leaves, Contribution.result proves, for arbitrary t, k and general r (not fixed r=2 or r=3): (1) the exact forgeable count for a fixed target k-subset S, #{families f : S is contained in the union of f} = sum over J subseteq S of (-1)^|J| C(t-|J|,k)^r, so the exact forgeable fraction is that count divided by C(t,k)^r; and (2) the worst-case predicate comparison C(t,k)*#{f : S subseteq union f} <= C(t,k)^r * C(min(rk,t),k), i.e. the exact forgeable fraction is at most C(min(rk,t),k)/C(t,k), proved by double counting. This is a multi-query (conditional q_s = r) security counting law for PORS+FP subset openings: it replaces worst-case union-size predicate estimates with the exact forgeable fraction at any reuse count r. It is not a signature parameter set, so no (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) 5-tuple is claimed; the opening model is the plain uniform k-subset PORS opening predicate. Contribution.result also instantiates the forgeable-count law at the upstream leanSPHINCS FORS parameters from Statement.LeanSphincs (t = 2^Sphincs.forsTreeHeight leaves per FORS tree, opening size k = Sphincs.forsTreeCount) for every reuse count r'. Slim successor to PR #5715, terminally stopped before merit review because canonical theorem and definitions exceeded the 32768-byte pilot limit (0 penalty, proof not judged); union-distribution/mean conjuncts and the duplicated anchored predicate conjunct are dropped, the general-r forgeable core is unchanged. Earlier PR #5581 was terminally rejected for the target rule; the root statement anchors to Sphincs.forsTreeHeight/forsTreeCount.",
+  "novelty": "The new step is the general-r exact forgeable-count identity grouped with the sharp comparison against the worst-case C(min(rk,t),k)/C(t,k) predicate term, for arbitrary reuse count r, anchored at the upstream leanSPHINCS FORS parameters. Fixed r=2/r=3 opening laws do not give the general-r forgeable fraction or its predicate comparison.",
+  "prior_art": [
+    {
+      "reference": "pors-two-opening-overlap-law (credited, this track)",
+      "relationship": "Fixed r=2 opening-overlap law; the present result is general r and adds the forgeable fraction and predicate comparison."
+    },
+    {
+      "reference": "pors-three-opening-joint-law-exact (credited, this track)",
+      "relationship": "Fixed r=3 joint opening law; special case territory only, no general-r identity or predicate comparison."
+    },
+    {
+      "reference": "Open PR #3627: exact joint shell moments for FORS profiles (this track)",
+      "relationship": "FORS cross-tree shell moments including a forgeable second moment; different scheme (FORS trees vs one PORS instance) and different quantity from the exact subset-union forgeable fraction."
+    },
+    {
+      "reference": "Mathlib Finset.inclusion_exclusion_card_inf_compl / inclusion_exclusion_sum_inf_compl",
+      "relationship": "Classical inclusion-exclusion lemmas from pinned Mathlib, used as library tools; no external proof text copied."
+    }
+  ],
+  "research_direction": "Multi-query security bounds for hash-based signatures: exact PORS+FP subset-union and forgeable-fraction laws at general reuse count r.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-27/28 over this track: all open PR titles against research (304-339 titles across checks, max #5579 at final check) and all merged research/submissions slugs (1,770 at final check) were scanned for subset-union, forgeable-fraction, expected-union, contained-in-union and PORS-union claims; no general-r PORS subset-union or forgeable-fraction claim was found. Nearest neighbours are the credited r=2/r=3 opening laws and FORS shell-moment work, cited in prior_art. Search limits: title/slug level on this track only; inclusion-exclusion counting is classical mathematics and no claim is made that the counting technique itself is new. The Lean proof was written for this submission; no code was copied from open or credited PRs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pors-fp-subset-union-forgeable-general-r.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/pors-fp-subset-union-forgeable-general-r.json --lean with the pinned Policy v7 image; locally the source compiles with pinned Lean 4.36.0 (Statement.LeanSphincs constants stubbed locally with identical values, Docker absent) and #print axioms Contribution.result gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb572c7bee1f8606121daedaa58ee02c5563cae02",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the general-r exact laws, wrote and kernel-checked the Lean formalization (Contribution.result and supporting lemmas), ran the track prior-art/dedup search, and packaged this submission, with AI agent assistance."
+  },
+  "limitations": "Counting model only: uniform independent k-subset openings of one t-leaf PORS instance; no hash-function, QROM, grinding, encoding, byte-size or gas claim, and no signature parameter 5-tuple is asserted. The forgeable fraction is stated as an exact count over C(t,k)^r families rather than as a probability-library statement. Variance of union size is not included. Local verification used pinned Lean 4.36.0 without Docker; hosted six-checker verification of this revision has not yet run; PR #5581 was rejected at the target rule before merit review, and this revision adds the upstream Statement.LeanSphincs parameter instantiation to the root statement. Local compile used a stub with the same two upstream constants (forsTreeCount=24, forsTreeHeight=10) because Docker/the pinned image is unavailable locally."
+}
