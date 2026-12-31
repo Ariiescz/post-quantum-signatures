@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio EUF-CMA bounded-window cache eviction-requery bound (formal)",
+  "claim": "Contribution.result proves the EUF-CMA bounded-window cache bound (imports [VCVio.CryptoFoundations.SignatureAlg.Transcript, VCVio.OracleComp.SimSemantics.StateT.UntilBad]). For a signature scheme and EUF adversary over a hash oracle Input -> Output, any fresh-answer handler draw, any cache capacity and any initial history, the probability that the whole unforgeableTranscriptExperiment wins under the bounded-window cache handler, which answers only from the capacity most recent history entries and draws a fresh answer when a query falls outside that window, is at most the win probability under the full-history cache handler plus the probability that the bad flag fires in the full-history run, where the flag records a requery of an evicted point whose bounded-window lookup differs from its full-history lookup; moreover the bad-flag probability is exactly the same in the bounded-window and full-history runs. Honest key generation, the adversary with its logged signing oracle and the honest signing executions it triggers, and verification are all included, because the whole transcript experiment is the program being run under both handlers.",
+  "novelty": "Upstream proves generic identical-until-bad bounds for arbitrary stateful handlers and defines the EUF-CMA transcript experiment, but states no bounded-cache handler and no signature-game interface for a memory-bounded hash cache. This result defines the bounded-window cache handler and its full-history partner on a shared history state, shows they agree until the evicted-requery bad flag by a window-versus-full-history lookup step analysis (equal lookups give identical steps; differing lookups raise the flag in both runs), and fixes the EUF-CMA eviction-loss interface at the whole transcript experiment, including honest signing traffic, with the bad mass available in either run. Distinct from the programming-policy reprogramming bound (PR #5955, programmed points), the transcript cache-replay result (PR #5939), the caching-logging coherence result (PR #5845), the two-experiment ROM commutation result (PR #5863) and the generic identical-until-bad hop (PR #4099): none bounds the EUF-CMA win probability of a capacity-bounded answer cache by the full-history win probability plus an evicted-requery mass.",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 OracleComp.SimSemantics.StateT.UntilBad (QueryImpl.AgreeUntilBad, QueryImpl.AgreeUntilBad.of_run_eq_or_bad, prEvent_simulateQ_run_le_add_bad_right, prEvent_simulateQ_run_bad_eq)",
+      "relationship": "Pinned upstream identical-until-bad bounds for arbitrary stateful handlers and programs. The bounded-window and full-history cache handlers, their agreement until the evicted-requery flag, and the EUF-CMA win event are not upstream; they are defined and proved here."
+    },
+    {
+      "reference": "VCVio@de1c84d6 CryptoFoundations.SignatureAlg.Transcript (unforgeableTranscriptExperiment, UnforgeableTranscript.wins)",
+      "relationship": "Pinned upstream EUF-CMA transcript experiment with logged signing oracle. Upstream states no bounded-cache bound for it; honest signing executions are included here because the whole experiment is the program run under both cache handlers."
+    },
+    {
+      "reference": "vcvio-euf-programming-policy-reprogramming-bound (PR #5955) and generic identical-until-bad hop (PR #4099)",
+      "relationship": "Reprogramming bound for a programming policy and a generic identical-until-bad hop charged by table growth. Distinct: no cache capacity, no eviction, no window-versus-full-history lookup, and no memory-bounded cache handler."
+    },
+    {
+      "reference": "vcvio-euf-transcript-cache-replay-extension (PR #5939), vcvio-euf-caching-logging-log-coherence (PR #5845), vcvio-two-euf-experiments-rom-commute (PR #5863)",
+      "relationship": "Transcript replay from a final cache, log/cache coherence in one run, and two-game scheduling commutation. Distinct: none has a bounded answer window, an evicted point, or a win-probability bound charged to an evicted-requery event."
+    },
+    {
+      "reference": "Ring-buffer signing log capacity result (PR #2377) and caching-oracle query-cost frontier (PR #5496)",
+      "relationship": "Signing-log capacity and cache query-cost accounting. Distinct object: this bounds the EUF-CMA win probability under a bounded hash-answer cache, not signing-log storage or query cost, and charges exactly the evicted-requery event."
+    }
+  ],
+  "research_direction": "Memory-bounded ROM cache hops for EUF-CMA signature reductions.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-31: research submissions tree 1900 slugs, no evict/window-cache/bounded-cache/requery slug (window hits are XMSS/SLH-DSA geometry and digit windows, distinguished by object); PR search historyCacheHandler 0, evicted requery 0, bounded-window cache only closed XMSS allocation and ring-buffer signing-log items, AgreeUntilBad cache only closed generic hop PR #4099; live bricks.json (generated 2026-12-30T17:53:55Z) has historyCacheHandler/bounded-window/evicted/requery/AgreeUntilBad 0. Anchors read at VCVio@de1c84d6 in EthLib packages; both imports have built oleans in the pinned package; proof verified against real pinned imports."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-euf-bounded-window-cache-requery-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-euf-bounded-window-cache-requery-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the EUF-CMA bounded-window cache bound: defined the bounded-window and full-history cache handlers on a shared history state, showed they agree until the evicted-requery bad flag by window-versus-full-history lookup step analysis, then applied the upstream identical-until-bad bounds at the whole SignatureAlg.unforgeableTranscriptExperiment to bound the bounded-cache win probability by the full-history win probability plus the evicted-requery mass, with equal bad mass in both runs."
+  },
+  "limitations": "The bound charges eviction to the bad event that a query's bounded-window lookup differs from its full-history lookup, which includes requeries of evicted points and shadowed duplicate bindings in an arbitrary initial history; a reduction should start from a duplicate-free history or account for its contents. The shared history beyond the window is tracking bookkeeping for the flag: the bounded handler's answers depend only on the capacity most recent entries. The full-history win probability is the uncharged EUF-CMA quantity a reduction must still bound, and the evicted-requery mass must be estimated from the query behaviour of the whole game, including honest signing traffic."
+}
