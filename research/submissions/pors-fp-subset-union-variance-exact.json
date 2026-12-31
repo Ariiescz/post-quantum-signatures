@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "PORS+FP subset-union variance exact: second moment for general r and zero-variance boundary at leanSPHINCS FORS parameters",
+  "claim": "PorsUnionVariance.result proves, for one PORS instance with t leaves and r signatures each opening a uniform k-subset of leaves (families f : Fin r -> {A : Finset (Fin t) // A.card = k}, U(f) the card of the union of the openings), the exact second moment sum over all C(t,k)^r families of U(f)^2 = t*(C(t,k)^r - C(t-1,k)^r) + t*(t-1)*(C(t,k)^r - 2*C(t-1,k)^r + C(t-2,k)^r), for arbitrary t, k and general r. With the first moment t*(C(t,k)^r - C(t-1,k)^r) this is the exact variance of the union size under signature reuse: the second-order fluctuation of how many leaves r openings expose, which bounds how far the forgeable fraction can deviate from its mean at a given reuse count. This closes the gap named verbatim in the credited #5715 limitations: 'Variance of union size is not included.' The second conjunct instantiates the zero-variance boundary at the upstream leanSPHINCS FORS parameters from Statement.LeanSphincs (t = 2^Sphincs.forsTreeHeight leaves, k = Sphincs.forsTreeCount): the union size is constant across all r'-signature families iff r' <= 1 or the parameters are degenerate (forsTreeCount = 0 or forsTreeCount = 2^forsTreeHeight), so at the deployed parameters reuse with r' >= 2 has strictly positive union-size variance. No signature parameter 5-tuple is claimed; the model is the plain uniform k-subset PORS opening predicate of #5715.",
+  "novelty": "New step: the exact general-r second moment of the PORS subset-union size plus the exact zero-variance boundary at the deployed leanSPHINCS FORS parameters, closing the variance gap named in credited #5715's limitations. The anchor is the same Statement.LeanSphincs parameter instantiation (Sphincs.forsTreeHeight/forsTreeCount) that #5715 added after #5581 was rejected at the target rule and then credited with exactly this anchor form on this track; the boundary conjunct is stated at those deployed parameters, where it decides that reuse r' >= 2 has strictly positive variance. #5715 itself proves the forgeable count and predicate bound, not any moment of the union size. Fresh dedupe 2026-12-30: subset-union / union-variance / variance+PORS/FORS title searches and the research slug table show no open or credited PORS union-variance result; nearest neighbours are distinguished in prior_art.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5715",
+      "relationship": "Credited (merged 2026-12-30) general-r subset-union forgeable count and predicate bound, anchored to the same Statement.LeanSphincs FORS parameters; its limitations state verbatim 'Variance of union size is not included.' The present result proves exactly that excluded variance (second moment) and its zero-variance boundary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/488",
+      "relationship": "Closed unmerged (submission expired before merge, never merit-judged) r-signature PORS exposure moments: first moment and a variance-suppression inequality for the unexposed count. It does not state the exact second moment of the union size or any zero-variance classification, and it is not credited or open."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3627",
+      "relationship": "Open FORS cross-tree shell moments including a forgeable second moment across the 24 FORS trees; different scheme geometry (per-tree leaf images) and different quantity from the single-instance PORS subset-union variance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1525",
+      "relationship": "Credited XMSS multiproof union-size second moment for q leaves in a height-h tree; authentication-node union in a tree, not k-subset openings of one PORS instance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/993",
+      "relationship": "Credited PORS+FP distinct-ancestor occupancy moments at tree levels; ancestor counts, not the leaf-union size variance."
+    }
+  ],
+  "research_direction": "Multi-query security bounds for hash-based signatures: exact PORS+FP subset-union moments and variance under general reuse count r.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5715",
+        "title": "PORS+FP subset-union exact law for general r, anchored to upstream leanSPHINCS FORS parameters (formal, revision of #5581)",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Credited general-r forgeable-count law on the same model and anchor; its limitations name the union-size variance as not included, which this submission proves.",
+        "priority_evidence": "Merged 2026-12-30 before this formalization; it covers the forgeable count and predicate bound, not the union-size second moment or zero-variance boundary."
+      }
+    ],
+    "discovery_basis": "Mined the limitations of credited #5715 (merged 2026-12-30), which name the missing variance of union size verbatim. Fresh dedupe 2026-12-30 via GitHub API: title searches subset-union, union+variance, variance+PORS, variance+FORS, subset+union+variance, union-size over open/closed/merged PRs of post-quantum-signatures, plus research-branch slug existence check for pors-fp-subset-union-variance-exact (404, absent); no open or credited PORS union-variance result found. The Lean proof was written for this submission; no code was copied from open or credited PRs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pors-fp-subset-union-variance-exact.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and Mathlib v4.36.0 against the pinned Statement.LeanSphincs (imports as in credited #5715) and audit PorsUnionVariance.result (axioms: propext, Classical.choice, Quot.sound). Local check used a stub with the same two upstream constants (forsTreeCount=24, forsTreeHeight=10); pp.all statement size 10,992 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8e12FC3c54456B2a17aa7c015960173eEF1FE3FD",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact general-r second moment (hence variance) of the PORS+FP subset-union size by indicator double counting over leaves and leaf pairs, and the exact zero-variance boundary classification instantiated at the upstream leanSPHINCS FORS parameters."
+  },
+  "limitations": "Counting model only: uniform independent k-subset openings of one t-leaf PORS instance, as in #5715; no hash-function, QROM, grinding, encoding, byte-size or gas claim, and no signature parameter 5-tuple is asserted. The variance is given through the exact second moment together with the known first moment, as integer counting sums over C(t,k)^r families rather than a probability-library statement. The general zero-variance classification (constant union size iff r <= 1 or k = 0 or k = t, for k <= t) is proved internally as const_iff; the root statement carries its deployed-parameter instance to keep the canonical statement small. Local verification used pinned Lean 4.36.0 with a stub for Statement.LeanSphincs carrying the same two constants; hosted verification has not yet run."
+}
