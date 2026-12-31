@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Fiat-Shamir with aborts: the exact worst-case completeness error at every retry cap is the binomial moment E[(Bin(K,p)/K)^n]",
+  "research_direction": "Signer retry laws: exact optimal finite-cap completeness error of the pinned Fiat-Shamir-with-aborts signer (closes #5746's optimality gap)",
+  "claim": "result, over pinned VCVio FiatShamirWithAbort (inROM, runtime, correct). Fix an integer K >= 1, a real p in [0,1] and a retry cap n, and let Mn = sum_{i<=K} C(K,i) p^i (1-p)^(K-i) (i/K)^n = E[(Bin(K,p)/K)^n].\n(U) For every identification scheme with aborts with finite commitment and challenge types, every key pair, message and relation generator: if Pr[honestExecution = none] <= p and every commitment has probability at most 1/K, then the probability that the signer with cap n returns no signature (the h_abort quantity of upstream correct) is at most Mn.\n(C)+(L) Let Ok(delta) say: every complete scheme of that kind whose valid keys all satisfy the two hypotheses is delta-complete at cap n (SignatureAlg.Complete of inROM). Then Ok(delta) holds if and only if Mn <= delta.\nSo Mn is the least completeness error the two hypotheses certify, at every cap. Remarks (checked on paper, not part of the Lean statement): n = 2 gives p^2 + p(1-p)/K (#5356's cap-two optimum); K = 4, p = 1/2, n = 3 gives 7/32; Mn decreases to p^K as n grows (#5746's floor). Mn is below #5746's bound t^n((1-p)e^a + p e^b)^K for every t > 0, since that bound is the Chernoff relaxation of the same moment. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "The new step is an extremal argument for caps n >= 3 over the whole class, including schemes with more than K commitments of mass below 1/K. #5356's cap-two optimum comes from a variance identity, which does not extend past n = 2 (its limitation: \"No optimality is claimed at caps above two\"). The argument: (1) #5356's exact law, expanded over tuples, bounds A_n by E[(sum_w P(w) B_w)^n] with independent Bernoulli B_w, using b^k <= P(w)^(k-1) b. (2) This moment is convex in the masses at fixed probabilities. Moving three fractional masses along a direction that fixes both total mass and mean abort (pipage) leaves at most two. (3) An integrality step shows two fractional masses sum to exactly 1/K, and a chord bound merges them. (4) With K masses 1/K, the binomial maximises the moment (Hoeffding 1956, formalized here by pair replacement). (5) #5356's grid scheme attains Mn exactly at every cap, which gives optimality for every real p by approximation. Steps (1)-(3) are the new reduction from arbitrary commitment laws to Hoeffding's equal-mass setting.\nConsumer: upstream correct takes h_abort as a hypothesis, and Mn is the sharp value to discharge it with under #5746's hypotheses. This closes #5746's limitation \"No optimality is claimed for the finite-cap upper bound\" and #5356's \"No optimality is claimed at caps above two\".",
+  "limitations": "Commitment and challenge types are finite, because #5356's law sums over all functions Commit -> Chal; #5746's bound holds for arbitrary types. One message and one signing run from the empty cache, as in upstream correct; caches shared across messages or signing queries are not covered. Correctness only, in the classical random-oracle model as pinned; no other property is claimed. The attaining schemes are #5356's grid toy schemes (one key pair, verification accepts every response). Numerically the gain over #5746's optimised envelope is small at large K (about 1-12% in the checked cases K = 256, p in {1/2, 4/5}, n in {256, 1024}); the point is exactness and optimality, not the size of the improvement. Nothing is computed for ML-DSA-size parameters. (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) = (not modeled, not modeled, not modeled, at most n signer random-oracle queries per message, one message); neither signing budget nor a FORS predicate applies.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5356",
+      "relationship": "Credited dependency (475). Its root CachedLaw.result is cited first in the proof; its exact law (1), A_1 = Pr[honestExecution = none] (2), excess_eq_le, bw_le_Pg, hAbort_eq, the grid scheme and complete_converse are used by name. Its cap-two optimum is the n = 2 case here; this record closes its limitation at caps above two."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5746",
+      "relationship": "Credited (1200). Same class (abort at most p, commitment mass at most 1/K). It proves the finite-cap envelope t^n((1-p)e^a+p e^b)^K and the floor p^K, and states that no optimality is claimed for the finite-cap bound. Mn is the exact optimum below that envelope. Its rational-approximation step is followed. Not a declared dependency (its root is not used)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/WithAbort.lean#L281-L289",
+      "relationship": "FiatShamirWithAbort.correct: completeness from the per-key abort bound h_abort, which (U) discharges with Mn; (C) is this theorem applied to Mn."
+    },
+    {
+      "reference": "W. Hoeffding, On the distribution of the number of successes in independent trials, Ann. Math. Statist. 27 (1956) 713-721",
+      "relationship": "Step (4), the binomial maximises E[f(S)] for convex f among sums of independent Bernoulli variables with the same mean, is Hoeffding's comparison; it is proved here by pair replacement because Mathlib lacks it. Steps (1)-(3) reduce arbitrary schemes, including more than K commitments of mass below 1/K, to that setting."
+    },
+    {
+      "reference": "Devevey, Fallahpour, Passelègue, Stehlé, A Detailed Analysis of Fiat-Shamir with Aborts, CRYPTO 2023, IACR ePrint 2023/245",
+      "relationship": "Analyses correctness and run time of Fiat-Shamir with aborts in the random-oracle model, with upper bounds; this record gives the exact worst case over the commitment-mass class for the pinned bounded loop."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5356",
+        "title": "Pinned VCVio Fiat-Shamir with aborts, cached oracle: exact abort law at every cap, two-attempt formula, least cap-2 error",
+        "authors": [
+          "0x61A20910667331e7507e2c3B7442816D82446601"
+        ],
+        "relationship": "Exact law, grid scheme and converse used through the dependency; this record closes its named gap at caps above two with a new extremal argument.",
+        "priority_evidence": "Credited record pr-5356-b177e07ccb0f-198b24b6c03d on this track."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5746",
+        "title": "Fiat-Shamir with aborts: finite-cap completeness bound and exact uniform retry error floor in the cached random oracle",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Class and named gap; this record gives the exact optimum of its finite-cap bound.",
+        "priority_evidence": "Credited record on this track (merged PR #5746)."
+      }
+    ],
+    "discovery_basis": "#5746's envelope is a Chernoff relaxation of a binomial moment; numerical hill-climbing found no scheme above that moment, and a paper proof by convexity, pipage and merging closed the case of many small commitments before the Lean build."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fs-abort-worst-case-every-cap.json",
+    "reproduce": "Run pnp check research/submissions/fs-abort-worst-case-every-cap.json --lean with the pinned Policy v7 verifier and dependency pr-5356-b177e07ccb0f-198b24b6c03d. The selected theorem is result. Its axioms are propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-5356-b177e07ccb0f-198b24b6c03d",
+      "use": "The proof first cites #5356's root theorem CachedLaw.result. Its exact law (law_closed, conjunct (1)), A_1 = Pr[honestExecution = none] (cachedOne_eq_honest), excess_eq_le, bw_le_Pg, hAbort_eq, cached_ne_top, the grid scheme gridIds with grid_bw, grid_honest, grid_commit_eq, grid_complete, and complete_converse are used by name.",
+      "importance": "The exact law is the starting point of the moment comparison (U), and the grid scheme with the converse gives attainment and optimality (L). Without #5356 the signer's all-abort probability has no closed form to compare with the binomial moment."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Written with Claude (Anthropic): the statement, the tuple expansion and Bernoulli domination, the convexity/pipage, integrality and merge steps, a pair-replacement proof of Hoeffding's binomial comparison, the grid evaluation at every cap, the Lean proof and the submission. The exact law, grid scheme and converse are #5356's; the class and the approximation step are #5746's.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
