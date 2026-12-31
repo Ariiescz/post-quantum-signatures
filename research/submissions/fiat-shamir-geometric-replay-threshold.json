@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Fiat-Shamir signatures: a geometric threshold for two-run extraction in the classical random oracle model",
+  "claim": "Fix a VCVio SigmaProtocol over ProbComp and a generable relation hr. Messages, commitments and challenges have decidable equality. Challenges and witnesses are sampleable. Assume SpeciallySoundAt for the statement of every pair in the support of hr.gen. For any managed random oracle no-message adversary adv against FiatShamir.inROM and any natural qH, put Q = qH + 1, h = Nat.card Chal and r = 1 - 1/h. Let p be FiatShamir.Fork.advantage at adv and qH, the probability that the candidate verifies under the live cache and its target occurs in the first Q live log positions. The probability that hardRelationExperiment hr accepts the output of FiatShamir.nmaReduction at the same adv and qH is at least (2/h) * r^(Q-1) * max(0, p - (1 - r^Q)). Both probabilities include key generation.",
+  "novelty": "One run can select at most one slot. After reply i, let a_i and b_i be the probabilities of selecting the current slot and a later slot. Thus a_i + b_i <= 1 even when the run reaches every slot. With n later slots and d = r^n, this caps the extra selection mass to account for at x_i = min(a_i,d). The sum of x_i * x_j over ordered distinct replies dominates 2d * (sum_i x_i - d). The proof derives the two-suffix probabilities directly from the typed replay tree and uses these cross terms to carry one fixed slope through all depths. The affine inequality survives averaging over keys before truncation. This changes the threshold for the existing two-run reduction, not its query count or fallback. For h = Q = 2 and p = 1, substitution gives 1/8 rather than zero from p * max(0,p/Q - 1/h). The difference persists even if every slot is live, when replacing Q by the expected number of live slots would not help. These are arithmetic comparisons, not separate claims about attaining those parameters.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Reductions.lean#L318-L347",
+      "relationship": "The pinned NMA theorem gives p * max(0,p/Q - 1/h) for the same witness finder under global special soundness. Here the threshold is 1 - r^Q and special soundness is needed only on generated statements."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/ReplayFork.lean#L818-L846",
+      "relationship": "The generic replay bound sums separate slot estimates and uses Cauchy-Schwarz. The new induction relates selection now to selection later before summing across the current replies."
+    },
+    {
+      "reference": "https://github.com/playfaculty/post-quantum-signatures/blob/419da0f32bea90c22b500053355b4be33ea60548/research/submissions/vcvio-fiat-shamir-cma-expected-live-fork-denominator.json",
+      "relationship": "The CMA reduction uses the expected live miss count D in the quadratic bound after signing simulation loss. At D = Q this leaves the quadratic threshold unchanged. Here no estimate of D or signing simulation is required."
+    },
+    {
+      "reference": "https://github.com/playfaculty/post-quantum-signatures/blob/821bea6d88777a46fab85f9fb3c044f3ea4778fb/research/submissions/vcvio-k-way-replay-forking-lemma-generalized.json",
+      "relationship": "The k-way product specializes at k = 2 to the quadratic expression. Its single-slot equality examples do not address exclusion between different slots of one run."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/6a789a6f60a01f3a9e548c521d8b4cd4d537e8d5/VCVio/CryptoFoundations/ReplayFork.lean#L782-L829",
+      "relationship": "The later upstream fold evaluates replay on the original program and retains equal-answer collision mass. The new estimate uses the sum of distinct-reply products together with the remaining selection budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/d5764b0fea19c084b9e3cfd07e7c7756bb63a1d5/research/submissions/replay-fork-exact-probability-partition.json",
+      "relationship": "The partition accounts exactly for collisions and successful forks. The geometric lower bound needs only the pinned one-sided component comparison and a new estimate for the sum of successful forks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/5c87be71f1a0d1e49beb8a4688113bf4877eaec5/research/submissions/vcvio-fs-forking-slot-marginal-exact-frontier.json",
+      "relationship": "This identifies when another slot strictly decreases the existing quadratic expression. It does not bound the reduction in the region where that expression is zero."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/5ebbe04c1463cf8e0c32c9f0b4de96df10987e9e/research/submissions/vcvio-rewinding-threshold-error-union-sum-strict-frontier.json",
+      "relationship": "The same geometric expression arises for multi-round tree finding with two required replies per round. Here Q counts eligible positions in one run, not protocol rounds. Only one position is replayed."
+    }
+  ],
+  "research_direction": "Classical random oracle security reductions for Sigma-based Fiat-Shamir signatures",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The first-run selector returns one optional position. Tracking the probability still available to later positions led to the clipped reply inequality. The formal proof uses the pinned VCVio games and PolyFun cursor equations directly. The comparisons cover the cited work, not a claim of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fiat-shamir-geometric-replay-threshold.json",
+    "reproduce": "Run pnp check research/submissions/fiat-shamir-geometric-replay-threshold.json --lean with the Policy v7 Lean 4.36.0 image and inspect theorem result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and formalized the distinct-reply estimate, replay induction and transfer to the Fiat-Shamir reduction with AI assistance."
+  },
+  "limitations": "Classical random oracle model only. The bound concerns forkable acceptance, not arbitrary verification success. Q cuts off eligible positions and need not bound the number of queries. The guarantee is zero at or below the threshold, including h = 1. This does not imply failure of the reduction or its uniform witness fallback. The quadratic bound can be larger at high acceptance for large h. No optimality, chosen-message, quantum-query or concrete parameter claim is made. No FORS predicate applies. The tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, N/A, N/A, N/A, 0) for the no-message experiment."
+}
