@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Cover-encoding divergence bound of pinned VCVio uniformSample: two covering injections differ by at most uncovered masses u1 + u2, u1 = u2",
+  "claim": "For pinned VCVio uniformSample over a sampleable type alpha, two injective encodings f1 f2 : alpha -> beta that both cover a set S (S contained in each range), and any continuation k : beta -> ProbComp gamma with event E, the event probabilities P1, P2 of the two encoded uniform draws differ by at most the sum of the uncovered masses u1 = Pr[f1 a notin S], u2 = Pr[f2 a notin S]: P1 <= P2 + u1 + u2 and P2 <= P1 + u1 + u2. The uncovered masses are equal (u1 = u2), a budget u1 + u2 <= K gives P1 <= P2 + K and P2 <= P1 + K, u1 = 0 forces P1 = P2, and any run whose bad probability is at most P1 inherits the bound P2 + u1 + u2.",
+  "novelty": "Upstream uniformSample_bind_evalDistEq_of_cover gives exact equality of the two encoded draws only when the continuation is constant outside S. This bound removes that constancy hypothesis for an arbitrary continuation: truncating the continuation outside S, the two truncated runs agree exactly by the upstream cover law, and each truncation moves the event probability by at most that encoding's uncovered mass. The uncovered masses of the two encodings are moreover equal, so a single covered-mass budget prices the divergence of any two encodings of a uniform challenge (e.g. two challenge encodings in a Fiat-Shamir signer) that agree on a covered set.",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/Constructions/SampleableType/Measure.lean at pinned VCVio@de1c84d6 (uniformSample_bind_evalDistEq_of_cover, uniformSample)",
+      "relationship": "Upstream states exact distribution equality of two covering injections only under a continuation constant outside S; it never states a quantitative divergence bound for arbitrary continuations, nor equality of the uncovered masses."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited #4848 exceptional-state discard hybrid bound (imports SampleableType.Measure)",
+      "relationship": "Nearest credited work on the same import: n-step discard chain charged by union mass of exceptional initial states; no encodings, cover set, or uncovered-mass divergence between two uniform draws."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited #4464 sampleIID exact frontier",
+      "relationship": "Credited distribution work on uniform sampling: IID tuple point mass, collision sum and birthday bound; no encoding cover or continuation divergence."
+    }
+  ],
+  "research_direction": "Fiat-Shamir signing reductions: divergence between two encodings of a uniform challenge charged to covered mass",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 2026-12-31 org:MuncleUscles all tracks open+merged+closed (issue search, bodies matched, no rate limiting): uniformSample_bind_evalDistEq_of_cover total=0; injection cover uniform encoding divergence total=0; uniformSample injection continuation bound total=0; uncovered mass encoding uniform total=0; cover set injection probability divergence total=0; slug vcvio-cover-encoding-divergence-bound total=0; two encodings uniform challenge probability total=9 (unrelated WOTS+/Keccak encoding titles, no cover-divergence bound); encoding cover mass bound oracle total=2 (unrelated QROM collision titles). Adjacent families screened out: identical until bad total=37 (occupied), OracleComp.replicate total=4 incl replicate amplification #3985/#5722, Schwartz-Zippel total=70, withBadUpdate total=0 but identical-until-bad family occupied. No org PR claims the cover-encoding divergence bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-cover-encoding-divergence-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-cover-encoding-divergence-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Cover-encoding divergence bound for pinned VCVio uniformSample: two injective encodings of a uniform challenge covering a common set S give continuation event probabilities within the sum of uncovered masses, with equal uncovered masses, budget form, zero-mass equality and arbitrary-run bridge. AI-assisted (Muse)."
+  },
+  "limitations": "Both encodings must be injective and cover the same set S; the bound charges the full uncovered mass of each encoding, so it is informative only when S covers most of the uniform mass under both encodings. The continuation k and event E are arbitrary; no bound on k is assumed or proved."
+}
