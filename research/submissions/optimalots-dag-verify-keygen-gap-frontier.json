@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Verify-keygen gap frontier for OptimalOTS DAG schemes: exact floor/ceiling equality and full spectra (formal)",
+  "claim": "For the pinned OptimalOTS.Dag.Graph/Scheme (OptimalOTS@8b140a99): (1) reconstructCost A <= keygenCost for every disclosure set A, with equality iff every hash node is evaluated under A. (2) Every scheme index satisfies idxCost + 1 <= verifyCost <= idxCost + keygenCost <= idxCost + keygenBudget, and verifyCost = idxCost + keygenCost iff every hash node is evaluated at that index. (3) verifyCost = idxCost + 1 iff the root costs exactly one and no non-root hash node is evaluated at that index. (4) Gap spectrum: for every m <= keygenBudget - 1 there is a scheme on m + 2 nodes with keygenCost = m + 1 and verifyCost = idxCost + 1 at every index (side hash nodes off the root's parent are never visited), so the whole keygen budget can be spent on hash work the verifier never repeats. (5) Ceiling spectrum: for every 1 <= k <= keygenBudget there is a scheme on k + 1 nodes with keygenCost = k and verifyCost = idxCost + k at every index (a hash chain feeding the root, evaluated in full). Verification cost therefore measures only evaluated hash work on the root ancestor frontier, never total graph hash work, and the gap is exactly characterised and fully attainable. No parameter tuple is claimed and no FORS predicate is used.",
+  "novelty": "Searched 2026-12-31, GitHub PRs (open+closed+merged) in MuncleUscles/post-quantum-signatures: 'verify-keygen gap OptimalOTS' 0, 'optimalots verifyCost keygenCost' 0, 'reconstructCost keygenCost OptimalOTS' 0, 'verify cost floor OptimalOTS dag' 0, 'keygen gap dag' 0, 'optimalots gap frontier' 0, slug search 0; slug absent from upstream research (contents API 404). Nearest neighbour PR #3263 (open) attains keygen 1 / verify 2 for a minimal 2-node scheme only; it does not characterise floor or ceiling equality, bound verifyCost by keygenCost, or attain the gap/ceiling spectra. Node-kind census counts hash nodes against keygenCost, trailing-node bounds visited indices by root position, disclosure-dominator/essential-cut value or prune single disclosures; none compares verifyCost with keygenCost or attains every intermediate gap. Repeat fresh duplicate search immediately before submit.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3263 OptimalOTS minimal scheme exact frontier (open)",
+      "relationship": "Attains keygen 1 and verify 2 simultaneously on 2 nodes; here the full verify-versus-keygen comparison for every graph/scheme, exact floor and ceiling equality conditions, and every gap and ceiling value up to the budget."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures optimalots-dag-node-kind-census-frontier",
+      "relationship": "Hash census at most keygenCost; here reconstruct/verify cost itself is bounded by keygenCost with equality iff all hash nodes are evaluated, plus attainable spectra."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged optimalots-dag-trailing-node-frontier",
+      "relationship": "Nodes after the root are never visited; here side hash nodes below the root are never visited either, quantified as an exact keygen-verify gap spectrum with floor characterisation."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged optimalots-dag-essential-cut-core-frontier",
+      "relationship": "Pruning a cut to its essential core at equal work; here no cut is pruned: the statement compares total keygen work with per-index verification work and attains both extremes."
+    }
+  ],
+  "research_direction": "OptimalOTS DAG verify-keygen gap frontier: verification cost between floor and keygen cost with exact equality cases and full spectra",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99/formal/OptimalOTS/Dag.lean",
+        "title": "The DAG signature contract (OptimalOTS.Dag)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned Graph/Visited/evaluated/revealBits/reconstructCost/nodeCost/keygenCost/Scheme/verifyCost quantified over; no proof taken from it.",
+        "priority_evidence": "OptimalOTS@8b140a99 is the pin named in merged track submissions at search time 2026-12-31 (Lean 4.36.0)."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99/formal/OptimalOTS/Model.lean",
+        "title": "OptimalOTS model constants and query cost",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned maxSignatureBits/keygenBudget used in the witness scheme bounds.",
+        "priority_evidence": "Same OptimalOTS@8b140a99 pin as the Dag contract."
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-31 GitHub PRs (no rival; see novelty) and audited the local bench against merged/rejected/submitted families. Proof: node cost positive iff hash, evaluated sum versus universe sum with complement characterisation, root always evaluated, side-hash gap witnesses and hash-chain ceiling witnesses discharging every Scheme field. Exact-import compile against a structural OptimalOTS.Dag shim and triviality probe (0/5 conjunctions closed by fixed tactics) run 2026-12-31."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-dag-verify-keygen-gap-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/optimalots-dag-verify-keygen-gap-frontier.json --lean, or the hosted preflight on the PR for the 6-checker verification."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65ba277cC12aE05035f28F285C969714f00c6474",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Statement selection, Lean proof, duplicate search and packaging by the contributor agent for this wallet; no other contributor work claimed."
+  },
+  "limitations": "Cost comparison only: no forgery/security bound, no claim about signature size or reveal bits beyond the witness schemes, and the gap/ceiling spectra are attained by the stated side-hash and hash-chain families, not by arbitrary graphs."
+}
