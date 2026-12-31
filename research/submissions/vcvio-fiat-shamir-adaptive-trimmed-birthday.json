@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Fiat-Shamir EUF-CMA: a trimmed birthday bound for adaptive signing and hash queries",
+  "claim": "Consider the VCVio Fiat-Shamir transform of a Sigma protocol in the classical random oracle model. Fix a generable relation and any transcript simulator. Commitments form a finite type, messages and commitments have decidable equality, and challenges are inhabited and sampleable. For each generated key pair k = (p,w), give commitment c weight u_k(c) by summing over (e,r) the smaller of the real and simulated probabilities of the full transcript (c,e,r) at k and p respectively. For a set T of at most h commitments, sum the products of these weights over all ordered s-tuples of distinct commitments outside T. Let G(k) be the infimum of this sum over T. Let A satisfy signHashQueryBound s h at every public key, allowing at most s signing queries and h hash queries. Then its SignatureAlg.unforgeableAdvantage is at most Fork.advantage of cmaToNmaAdv for A and this simulator at parameter h, plus 1 minus the expectation of G(k) under key generation.",
+  "novelty": "Earlier affine clipping charges a fixed slope for every possible prior cache entry. Here a reserve of heavy, unused commitments covers future adaptive hash queries. A hash outside the blocked set releases the lightest reserve label. Swapping these labels in whole tuples preserves distinctness and cannot decrease their mass. A signing step pairs identical full transcripts on fresh labels and blocks the chosen commitment. This bounds real failure plus simulated success without charging the final verification hash.\n\nComparison for finite commitments: if clipping at b leaves mass at least 1-z, each surviving prefix of length j leaves at least max(0,1-z-(h+j)*b) for the next draw. Multiplying those factors gives a survival lower bound, so the loss is at most s*z + (s*h + choose(s,2))*b.\n\nExact arithmetic illustration of strict improvement over optimized affine clipping, not a separate formal claim: take perfect simulation with the same law for all keys, s = K = 2^16, h = 256, K atoms of mass p = 2^-154 each and the remaining mass uniform on N = 2^320 other atoms. Put L = choose(s,2) and B = s*h + L. Below p the clipping deficit is at least K*(p-b). Since s*K > B, the best affine loss is B*p = (66047/512)*2^-130 at b = p. A union bound on hitting T or repeating a commitment gives new loss at most s*h*p + L*(K*p^2 + (1-K*p)^2/N) < (1+2^-130)*2^-130 < 2^-129. The affine loss exceeds 128 times this upper bound on the simulation term alone.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f3a07885cf87de9fc840ab07df1d4d835dc6825c/research/submissions/vcvio-fs-clipped-overlap-cma-nma.json",
+      "relationship": "Our earlier result gives the full signing distance and the sharp affine criterion z + sum_c min(b,u_k(c)) >= 1 at every related key pair. We retain the transcript weights and specialize the simulated handler calculation to a stored key. The new proof tracks joint survival through the session instead of summing affine step charges."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Security.lean#L63-L79",
+      "relationship": "The baseline euf_cma_to_nma pays s*z + s*(s+h)*b from a transcript distance and a peak simulator commitment bound. We keep its reduction and fork parameter but use a key average of the common transcript law."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Stateful/Bridge.lean#L388-L406",
+      "relationship": "Candidate generation already preserves the two query budgets. We use this fact before the final freshness and verification check."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Stateful/Chain/Reduction.lean#L446-L465",
+      "relationship": "The existing bound on simulated success supplies the final fork term unchanged. The new inequality compares real and simulated success before that step."
+    }
+  ],
+  "research_direction": "Classical random oracle unforgeability bounds for Fiat-Shamir signatures from Sigma protocols",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Stateful/Hops.lean#L792-L845",
+        "title": "VCVio stateful Fiat-Shamir signing simulation",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "The fixed-key simulation calculation follows the Apache-2.0 linked handler normalization here. We use an explicit output map and continue from the resulting cache.",
+        "priority_evidence": "These handler calculations appear in the cited Policy v7 library revision."
+      }
+    ],
+    "discovery_basis": "We derived the reserve exchange and the continuation bound from the common transcript weights in our earlier affine analysis. The comparison covers the pinned VCVio sources and related signature submissions, not a literature priority claim for birthday probabilities. No prior research bundle is imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fiat-shamir-adaptive-trimmed-birthday.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-fiat-shamir-adaptive-trimmed-birthday.json --lean under Policy v7 and inspect FSTrimmedBday.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "I derived and formalized the weighted tuple recurrence, reserve exchange and adaptive signing bound with AI assistance."
+  },
+  "limitations": "This is a classical random oracle reduction for the non-aborting transform with finite commitments. It stops at forkable no-message success and does not cover quantum queries. Blocking a commitment across all messages can overestimate the loss. The numerical comparison concerns only the simulation term, not a concrete signature scheme. No FORS predicate applies. The tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, N/A, N/A, N/A, s) for arbitrary s, including 2^16 and 2^20."
+}
