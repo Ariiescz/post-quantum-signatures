@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "GPV EUF-CMA from forward fiber mass without exact regularity or perfect sampler correctness",
+  "claim": "GpvForwardFiber.result establishes an adaptive classical random-oracle EUF-CMA security reduction from GPVHashAndSign to the pinned collision-finding reduction using any public forward sampler F : PK -> ProbComp D, without requiring trapdoor correctness (CorrectAt) or exact joint regularity.\n\nFix types PK, SK, D, Y, M, S with decidable equality on D, Y, M, S, SampleableType on Y and S, and Fintype S, together with a PreimageSampleableFunction P, generable key relation hr, public sampler F, weights a, b, kappa <= 1 in ENNReal, query budgets s, h : Nat, and an EUF-CMA adversary A for GPVHashAndSign over unifSpec + (S x M -> Y). Assume that for every (pk, sk) in support hr.gen, A.main pk satisfies signHashQueryBound M S s h (at most s signing queries and h direct hash queries).\n\nLet U y be the uniform target probability Pr[t = y] under t <- $t Y. Define the per-key joint signing defect delta(pk, sk) via truncated ENNReal subtraction as the tsum over z in Y x D of (a * U z.1 * Pr[P.trapdoorSample pk sk z.1 = z.2] - Pr[x <- F pk, (P.eval pk x, x) = z]). Define the per-key forward-fiber defect eta(pk) via truncated ENNReal subtraction as the tsum over y in Y of max(b * U y - Pr[x <- F pk, P.eval pk x = y], sup over short d with P.eval pk d = y of (b * U y * kappa - Pr[x <- F pk, P.eval pk x = y and P.isShort x = true and x != d])). Let C be collisionFindingAdvantage(reduction P hr M S (appendForgeQuery P hr M S A) F), let salt be the sum over j < s of (h + j) / |S|, and set w = a^s * b^(h + 1) * kappa. Then w * SignatureAlg.unforgeableAdvantage (runtime M S) A <= C + wp hr.gen (fun k => s * delta k.1 k.2 + (h + 1) * eta k.1) + w * salt.",
+  "novelty": "Pinned euf_cma_collision_bound_of_queryBound assumes exact CorrectAt and exact regularity, adding (s + h + 1) * trapdoorGuessingProbability and collisionBound. Open PQS submission vcvio-gpv-suf-cma-sharp-zero-extra-loss assumes CorrectAt and exact regularity for SUF-CMA. Credited PQS records either require CorrectAt and exact regularity with an additive guessing term (vcvio-gpv-euf-cma-endpoints-single-guessing-term-union-salt-sum), compare two real trapdoor samplers via target-averaged TV and cached excess (vcvio-gpv-euf-cma-cache-weighted-sampler-transport), or transfer against a correct, exact-regular reference sampler with (s + h + 1) * programmedPreimageAdvantage inside B^v (vcvio-gpv-smooth-joint-sampler-euf-cma, using the same salt sum sum_{j < s} (h + j) / |S|). This theorem bounds EUF-CMA directly against linear C using F alone, replacing CorrectAt and exact regularity with key-averaged signing and forward-fiber defects while keeping salt = sum_{j < s} (h + j) / |S|.\n\nThe proof assigns each output o = (m, r, d) a prefix weight score(c, L, T, o): 1 if m in L, the collision indicator if d is short and c(r, m) = some(eval d), and kappa otherwise. A single OracleComp.inductionOn compares gpvRealImplFlagFresh to reductionImpl over appendForgeQuery at budgets (s, h + 1). On a hash miss at target y, exchanging the uniform draw and F restricted to eval x = y shifts score only when o hits that cell with a matching short d, so the per-target max suffices instead of a sum. Flagged signing salts contribute zero by bad-monotonicity, and unflagged steps group F by (eval x, x).\n\nAs an arithmetic illustration (not an estimate of any implemented sampler), for a = b = 1 - 2^-80 and kappa = 1/2, defects vanish if F dominates a times the signing joint law and every short d of image y has other short forward mass >= b * U(y) / 2, giving at s = h = 2^64 and |S| = 2^320 a bound below 2.001 * C + 2^-191 even with nonuniform images.",
+  "research_direction": "Classical random-oracle unforgeability and query bounds for salted GPV hash-and-sign signatures",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/AppendQuery.lean#L371-L395",
+      "relationship": "Pinned EUF-CMA endpoint euf_cma_collision_bound_of_queryBound requires CorrectAt and exact joint regularity and adds (s + h + 1) * trapdoorGuessingProbability plus collisionBound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/FlagHandlers.lean#L569-L1257",
+      "relationship": "Supplies gpvRealImplFlagFresh, gpvRealImplFlagFresh_bad_mono, prEvent_flag_gpvRealImplFlagFresh_eq, and gpv_orig_flag_le_collisionBound_aux used for the salt-flag projection."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/CombinedHandler.lean#L97-L108",
+      "relationship": "Unfolds the pinned collision reduction into reductionImpl from empty state for the single-pass induction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/f217b0765eff557e8169057bc3f1954b80c7057a/research/submissions/vcvio-gpv-euf-cma-cache-weighted-sampler-transport.json",
+      "relationship": "Compares two real trapdoor samplers via target-averaged TV and cached excess, rather than bounding EUF-CMA directly against the public-sampler collision reduction C."
+    },
+    {
+      "reference": "https://github.com/playfaculty/post-quantum-signatures/blob/bdae8f009cb107bb9b3bca7a01fefdd1f0a879d6/research/submissions/vcvio-gpv-suf-cma-sharp-zero-extra-loss.json",
+      "relationship": "Open SUF-CMA submission establishing a sharp classical-ROM bound under exact CorrectAt and exact joint regularity, whereas our EUF-CMA bound removes both CorrectAt and exact regularity via forward-fiber defects."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/cc1c3d94d294d75b3bc787c26119d924476557a9/research/submissions/vcvio-gpv-smooth-joint-sampler-euf-cma.json",
+      "relationship": "Transfers EUF-CMA against a correct, regular reference sampler with an additive programmed-preimage term inside a fractional power B^v (sharing the sum_{j < s} (h + j) / |S| salt sum), rather than directly bounding against linear C using F alone."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/168ac434ee00b5d374a656b8588f598d71a46fbe/research/submissions/vcvio-gpv-euf-cma-endpoints-single-guessing-term-union-salt-sum.json",
+      "relationship": "Sharpens EUF-CMA guessing and salt terms under exact CorrectAt and exact regularity, rather than handling imperfect samplers or nonuniform image distributions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/4cef6aa6f12ee024653bb86e456ce79e3192f690/research/submissions/vcvio-gpv-regularity-pointwise-fiber-mass-exact-iff.json",
+      "relationship": "Characterizes exact joint regularity pointwise via preimage fiber masses, whereas our theorem drops exact regularity and prices fiber deficits quantitatively."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived directly from the pinned VCVio GPV handlers using a prefix-dependent prospective output score and fiberwise weakest-precondition transport, without importing external repositories."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-gpv-euf-cma-forward-fiber-defect.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-gpv-euf-cma-forward-fiber-defect.json --lean under post-quantum-signatures Policy v7 with Lean 4.36.0, VCVio@de1c84d6, and pinned image digest sha256:ba418ed153df7860f7e42dd2d1bac0f94513c6b27a8518174c01b3e24521de2b. Check GpvForwardFiber.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the prefix-score potential and forward-fiber defect reduction, proved GpvForwardFiber.result in Lean 4.36.0, and prepared the submission and documentation with AI assistance."
+  },
+  "limitations": "This result holds in the single-key classical random-oracle model for adaptive GPVHashAndSign adversaries and bounds unforgeability conditionally in terms of the public-sampler collision advantage C and the signing and forward-fiber defect terms delta and eta. It does not cover quantum random-oracle queries, does not prove concrete collision hardness or sampler accuracy for Falcon or any implemented lattice sampler, and becomes vacuous if the factor w vanishes or the defect expectations are large. No FORS predicate or EVM byte and gas cost model applies. The reporting tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, N/A, N/A, N/A, s) for every query budget s, including 2^16 and 2^20."
+}
