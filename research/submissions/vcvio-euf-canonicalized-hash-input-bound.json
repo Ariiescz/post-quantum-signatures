@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio EUF-CMA canonicalized hash-input transfer bound (formal)",
+  "claim": "Contribution.result proves the EUF-CMA canonicalized hash-input transfer bound (imports [VCVio.CryptoFoundations.SignatureAlg.Transcript, VCVio.OracleComp.SimSemantics.StateT.UntilBad]). For a signature scheme and EUF adversary over a hash oracle Input -> Output, any fresh-answer handler draw and any canonicalization canon : Input -> Input, the probability that the whole unforgeableTranscriptExperiment wins under the canonicalizing handler, which answers every query x by drawing at canon x, is at most the win probability under the raw handler, which draws at x itself, plus the probability that the bad flag fires in the raw run, where the flag records a non-canonical query canon x != x anywhere in the game; the symmetric bound holds with the two runs exchanged; and the bad-flag probability is exactly the same in the canonicalizing and raw runs. Honest key generation, the adversary with its logged signing oracle and the honest signing executions it triggers, and verification are all included, because the whole transcript experiment is the program being run under both handlers.",
+  "novelty": "Upstream proves generic identical-until-bad bounds for arbitrary stateful handlers and defines the EUF-CMA transcript experiment, but states no canonicalization handler and no signature-game interface for a hash-input normalization layer. This result defines the canonicalizing handler and its raw partner on a shared bad-flag state, shows they agree until the non-canonical-query flag by a one-step analysis (canonical queries draw at the same point with the flag unchanged; non-canonical queries raise the flag in both runs), and fixes the EUF-CMA transfer interface at the whole transcript experiment, including honest signing traffic, in both directions with the bad mass available in either run. Distinct from the programming-policy reprogramming bound (PR #5955, programmed points), the bounded-window cache bound (PR #6028, evicted requeries), the transcript cache-replay result (PR #5939), the caching-logging coherence result (PR #5845) and the generic identical-until-bad hop (PR #4099): none bounds the EUF-CMA win probability under a canonicalizing hash-input layer by the raw win probability plus a non-canonical-query mass.",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp.SimSemantics.StateT.UntilBad (QueryImpl.AgreeUntilBad, QueryImpl.AgreeUntilBad.of_run_eq_or_bad, prEvent_simulateQ_run_le_add_bad_right, prEvent_simulateQ_run_bad_eq)",
+      "relationship": "Pinned upstream identical-until-bad bounds for arbitrary stateful handlers and programs. The canonicalizing and raw hash handlers, their agreement until the non-canonical-query flag, and the EUF-CMA win event are not upstream; they are defined and proved here."
+    },
+    {
+      "reference": "VCVio CryptoFoundations.SignatureAlg.Transcript (unforgeableTranscriptExperiment, UnforgeableTranscript.wins)",
+      "relationship": "Pinned upstream EUF-CMA transcript experiment with logged signing oracle. Upstream states no canonicalization transfer bound for it; honest signing executions are included here because the whole experiment is the program run under both handlers."
+    },
+    {
+      "reference": "vcvio-euf-programming-policy-reprogramming-bound (PR #5955), vcvio-euf-bounded-window-cache-requery-bound (PR #6028) and generic identical-until-bad hop (PR #4099)",
+      "relationship": "Reprogramming bound for a programming policy, eviction-loss bound for a capacity-bounded answer cache, and a generic identical-until-bad hop charged by table growth. Distinct: no canonicalization map, no non-canonical query, and no input-normalization layer between scheme and hash oracle."
+    },
+    {
+      "reference": "vcvio-euf-transcript-cache-replay-extension (PR #5939), vcvio-euf-caching-logging-log-coherence (PR #5845), oracle-interpretation transport (PR #2781)",
+      "relationship": "Transcript replay from a final cache, log/cache coherence in one run, and zero-loss transport through an oracle interpretation. Distinct: none has a canonicalizing handler whose answers identify distinct inputs, a non-canonical-query bad event, or a two-direction win-probability transfer charged to that event."
+    },
+    {
+      "reference": "Truncated/compressed-oracle agreement frontier (PR #4683) and wire canonical SUF reduction budget (local spec vcvio-wire-canonical-suf-reduction-budget)",
+      "relationship": "Agreement of truncated/compressed oracles on bounded support and message-wire canonicality for SUF freshness. Distinct object: this bounds the EUF-CMA win probability of the whole transcript experiment under hash-input canonicalization, charged exactly to the non-canonical-query event, with equal bad mass in both runs."
+    }
+  ],
+  "research_direction": "Hash-input canonicalization hops for EUF-CMA signature reductions.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-31: PR search (open+closed) in post-quantum-signatures: canonicalization oracle EUF 1 (closed #2781 oracle-interpretation transport, distinguished), input normalization hash oracle 1 (unrelated), non-canonical query unforgeable 0, quantiz hash oracle 0, AgreeUntilBad 1 (closed #4099 generic hop); suggested surfaces first checked and found saturated (IncomparableEncoding 19 PRs incl. open #6020, GPVHashAndSign 15, FiatShamir 22, Fischlin 36, ReplayFork 1, SeededFork 2, all closed except noted). Live bricks.json (generated 2026-12-31T06:59:54Z): canonicaliz 0, non-canonical 0, AgreeUntilBad 0. Local specs carry no canonicalized-hash slug. Anchors read at pinned VCVio in EthLib packages; both imports have built oleans in the pinned package."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-euf-canonicalized-hash-input-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-euf-canonicalized-hash-input-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the EUF-CMA canonicalized hash-input transfer bound: defined the canonicalizing and raw hash handlers on a shared bad-flag state, showed they agree until the non-canonical-query flag by one-step analysis, then applied the upstream identical-until-bad bounds at the whole SignatureAlg.unforgeableTranscriptExperiment to bound each run's win probability by the other's plus the non-canonical-query mass, with equal bad mass in both runs."
+  },
+  "limitations": "The bound charges canonicalization to the bad event that some query in the whole game is non-canonical, which includes honest key-generation, signing and verification queries as well as adversary queries; a reduction should show its honest programs only query canonical points or account for their non-canonical mass. The flag state is tracking bookkeeping: the canonicalizing handler's answers depend only on canon and draw. The raw win probability is the uncharged EUF-CMA quantity a reduction must still bound, and the non-canonical-query mass must be estimated from the query behaviour of the whole game, including honest signing traffic."
+}
