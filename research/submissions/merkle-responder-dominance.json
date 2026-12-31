@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "algorithm",
+  "title": "One worst responder pool for every quorum size in a perfect Merkle committee",
+  "claim": "For every height h and m at most 2^h, split m recursively into floor and ceiling halves, taking the smaller share on the left. The resulting pool is an m-element sublist of the full leaf range. For every k and budget b, it admits a k-element subselection needing at most b pinned EthLib Merkle.helpers entries iff every m-element responder pool admits such a selection. All lists follow increasing leaf order. This includes zero and infeasible quorum sizes.",
+  "novelty": "A single realizable pool answers all the size and budget questions that a general roster algorithm carries as a family of profiles. To transport a selection using both halves, cross-pair the four destination grandchildren by opposite rounding. Their paired capacities recover the two original half sizes up to order. Recursive transfers preserve total selected count and reassembly costs at most the two already occupied roots. A one-sided selection fits the larger side.",
+  "limitations": "Perfect binary layout with leaf openings, arbitrary responder subsets and equal votes. Counts helper entries only. No bound for irregular rosters, time, gas or cryptographic security. Tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, N/A, N/A, N/A, N/A).",
+  "research_direction": "Section 3.2 exact shared Merkle committee witness costs when the collector selects a quorum from available responders.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/234",
+      "relationship": "Introduces worst responder profiles and threshold budgets for irregular rosters."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1194",
+      "relationship": "Formal Pareto front DP for general trees. Here one explicit profile suffices at every truncation on perfect trees."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3829",
+      "relationship": "Exponential representative width on irregular layouts explains why the perfect geometry matters."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1097",
+      "relationship": "Two-signer threshold on general trees following #272. Here every quorum size shares a witness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/561",
+      "relationship": "Optimizes within a given eligible pool. We solve the outer worst-pool problem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/369",
+      "relationship": "Bit-reversal maximizes a whole batch. The inner minimum over subquorums adds another quantifier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5802",
+      "relationship": "Our prior result maximizes total volume at fixed margins. We adapt its child filtering and native cost accounting only."
+    },
+    {
+      "reference": "https://www.math.canterbury.ac.nz/~m.steel/Non_UC/files/research/manson.pdf",
+      "relationship": "Manson, Semple and Steel give a minimum phylogenetic diversity recursion within one tree. The cross-pairing argument compares different responder pools."
+    }
+  ],
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Merkle/Multiproof/Basic.lean",
+        "title": "EthLib Merkle multiproofs",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Native recursive helper lists and their sorted lengths define the objective.",
+        "priority_evidence": "Policy v7 pinned EthLib source."
+      }
+    ],
+    "discovery_basis": "Compared the one-pool diversity recursion against general quorum fronts and derived an opposite-rounding transfer for complete binary rosters. Native accounting adapted from our #5802."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-responder-dominance.json",
+    "reproduce": "Verify Pool.result with the pinned Policy v7 Signatures verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin with Codex assistance. Balanced representative, pair transfer, native proof and formalization."
+  }
+}
