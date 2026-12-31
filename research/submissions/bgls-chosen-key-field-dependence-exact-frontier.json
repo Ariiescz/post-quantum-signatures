@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "BGLS chosen-key field-dependence exact frontier: verify/aggregate inessential, keygen/sign/aggregateVerify essential",
+  "claim": "Exact field-dependence frontier for the pinned VCVio BGLS chosen-key aggregate-signature game (AggregateSignatureAlg.unforgeableExperiment, VCVio@de1c84d6). Five parts, 0 extra hypotheses: (1) invariance - for arbitrary oracle spec and message/key/signature types, two schemes agreeing on keygen, sign and aggregateVerify give identical experiments for adversaries with the same main, regardless of verify and aggregate, so single-signature verification and the aggregation operation are security-inessential in the pinned game; (2) aggregateVerify is essential - schemes agreeing on the whole underlying SignatureAlg and on aggregate, with the same adversary main, can have experiments pure true vs pure false; (3) keygen is essential - schemes agreeing on sign, verify, aggregate and aggregateVerify can flip pure true vs pure false; (4) sign is essential - schemes agreeing on keygen, verify, aggregate and aggregateVerify can flip pure true vs pure false for an adversary that queries the signing oracle once and forges on a fresh message with the received signature; (5) reject-all barrier - if aggregateVerify never accepts, true is not in the support of the experiment for any adversary. Frontier connection: the pinned chosen-key experiment certifies only keygen/sign/aggregateVerify behaviour; it does not certify aggregation completeness or single-signature verification, which any reduction or completeness claim over this interface must supply separately.",
+  "novelty": "New mechanism for this track: complete field-dependence classification of the pinned BGLS chosen-key experiment. Deleting the closest credited results (singleton frontier pr-3521, honest-cover freshness pr-4306, multi-key reduction pr-4386) leaves this untouched: those embed a single-signature adversary, bound honest-pair cover against signing queries, or reduce multi-key to single-key; none classifies which scheme fields the experiment depends on. Anchor-dependence test: if the pinned experiment called verify or aggregate, part (1) would fail; if it ignored aggregateVerify, keygen or sign, parts (2)-(4) would fail. The conclusion is therefore a property of the pinned code, not of an abstract scheduling model.",
+  "prior_art": [
+    {
+      "reference": "Credited pr-3521 singleton frontier of the BGLS chosen-key game (AggregateSignatureAlg import)",
+      "relationship": "Closest neighbour, disclosed. It embeds a SignatureAlg adversary as a singleton aggregate and separates when aggregateVerify on singletons differs from verify. This piece instead classifies dependence on all five scheme fields for arbitrary adversaries and proves verify/aggregate inessential in general; no singleton embedding is claimed."
+    },
+    {
+      "reference": "Credited pr-4306 honest-cover freshness exact frontier (AggregateSignatureAlg import)",
+      "relationship": "Bounds distinct honest messages against signing-query count and RomQueryBound length. This piece makes no query-count or freshness-cover claim; its sign-essentiality witness uses one signing query only to show the sign field can flip the experiment."
+    },
+    {
+      "reference": "Credited pr-4386 multi-key chosen-key reduction and separation frontier",
+      "relationship": "Reduction/separation between multi-key and single-key games. This piece is a field-dependence classification inside the single pinned experiment; no reduction is claimed."
+    },
+    {
+      "reference": "VCVio SignatureAlg EUF-CMA/SUF-CMA experiments (pinned upstream)",
+      "relationship": "Those games call verify, so verify is essential there. The contrast is the point: the aggregate game replaces verify by aggregateVerify and never calls aggregate."
+    },
+    {
+      "reference": "pqsig PR #5153/#5274 closed unmerged: exact redundancy of a verification oracle for pinned VCVio SignatureAlg EUF/SUF experiments",
+      "relationship": "Disclosed closest field-irrelevance neighbour. Those concern the single-signature SignatureAlg verification oracle; this piece classifies all five fields of the distinct AggregateSignatureAlg chosen-key game, including aggregateVerify/keygen/sign essentiality separations and the reject-all support barrier. Not merged/credited."
+    },
+    {
+      "reference": "pqsig PR #4804/#3936 closed unmerged: BGLS chosen-key experiment transport / reachable-forgery frontier",
+      "relationship": "Disclosed. Transport and reachable-forgery characterisations of the same experiment; neither classifies which scheme fields the experiment depends on. Not merged/credited."
+    }
+  ],
+  "research_direction": "Aggregate signatures: field dependence of the pinned VCVio BGLS chosen-key unforgeability experiment",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "Policy v7 pin VCVio@de1c84d6 predates this contribution; AggregateSignatureAlg and unforgeableExperiment are in VCVio/CryptoFoundations/AggregateSignatureAlg.lean at that pin.",
+        "reference": "https://github.com/VCVio/VCVio",
+        "relationship": "Pinned upstream library providing the AggregateSignatureAlg anchor declarations.",
+        "title": "VCVio CryptoFoundations AggregateSignatureAlg (pinned stack)"
+      }
+    ],
+    "discovery_basis": "Built 2026-12-31 CST as pqsig laneD reserve (not claimed, no PR opened, no Check/claim/submit/Process). Import built-closure evidence: live bricks index ethpq.org/bricks.json generated 2026-12-30T14:52:45Z, 7377 bricks, 1830 post-quantum-signatures; credited pqsig bricks import VCVio.CryptoFoundations.AggregateSignatureAlg 2 times (pr-3521, pr-4306) and VCVio.OracleComp.Support 8 times at VCVio@de1c84d6, so both imports are verifier built-closure evidenced. Duplicate checks 2026-12-31: (1) credited ledger state/credited-pqsig-slugs.txt (710 slugs): aggregate-signature/bgls/chosen-key/field-dependence 0 hits (only laminar-aggregate-merge-budget, a WOTS+C merge budget, unrelated); (2) bricks: AggregateSignatureAlg in title/statement 3 bricks (pr-3521 singleton, pr-4306 honest-cover, pr-4386 multi-key reduction, all disclosed in prior_art), mechanism terms field dependence/verify inessential/aggregate inessential/never calls 0 hits; (3) GitHub gate INCOMPLETE - gh.py search on MuncleUscles/post-quantum-signatures returned 403 API rate limit twice, must finish before signing. Local notation E/U/A expands to the pinned experiment/adversary/concrete scheme type; no candidate-defined declaration occurs in the statement (pnp estimateBundleRisks reachableDefinitions=[]). GitHub duplicate gate completed 2026-12-31 CST by parent lane after quota recovery: repo:MuncleUscles/post-quantum-signatures is:pr searches BGLS (15), AggregateSignatureAlg (9), chosen-key (30), field dependence (1, leanSPHINCS expanded-key, different), unforgeableExperiment (8), exact slug (0); no open or merged PR with the field-dependence mechanism; neighbours #3521/#4306/#4386 merged and #5153/#5274/#4804/#3936 closed unmerged disclosed in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/bgls-chosen-key-field-dependence-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/bgls-chosen-key-field-dependence-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Anchored the BGLS chosen-key field-dependence frontier to pinned AggregateSignatureAlg.unforgeableExperiment: proved invariance under arbitrary verify/aggregate changes, essentiality of aggregateVerify, keygen and sign by explicit pure true/false separations, and the reject-all support barrier; axioms propext/Classical.choice/Quot.sound only. Agent-assisted formalization."
+  },
+  "limitations": "Field-dependence of the pinned experiment only: no claim that a concrete aggregate scheme is secure or insecure, no completeness theorem for aggregation, and no statement about schemes where aggregateVerify is tied to verify by an extra hypothesis (under such a hypothesis verify can matter indirectly). Essentiality witnesses are Bool toy schemes over ProbComp; invariance and the reject-all barrier are for arbitrary oracle spec and types. Exact within the pinned AggregateSignatureAlg interface at VCVio@de1c84d6."
+}
