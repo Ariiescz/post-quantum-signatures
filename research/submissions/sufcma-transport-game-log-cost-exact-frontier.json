@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned Common.Transport SUF-CMA game transport exact: log/game/cost preserved, log-length bound sharp (formal)",
+  "claim": "Exact frontier for transporting a SUF-CMA forgery game through maps of signing answers and forgeries in pinned Common.Transport (LeanVM@b813e679, Common.SufCma.Transport.mapLog, mapAdversary, forgeryGame_eq, log_length_le in formal/common/Common/Transport.lean) in Lean 4.36.0, the bridge leanSPHINCS and leanXMSS use to read the statement game as the hash-query game. (1) Log transport is exact: for inverse answer maps, the mapped signing log has the same length, the signer returned a forgery in the mapped log if and only if it returned the inverse-mapped signature in the original log. (2) Game transport is exact at no cost: when sampling, key generation, signing, verification and the winning condition correspond through the maps, the statement forgery game equals the hash-query game against the mapped adversary, and every query-cost bound of the original adversary at every weight and budget is a bound of the mapped adversary at the same weight and budget. (3) The signing-log length bound is sharp: an adversary bounded by n signing requests on every path leaves a log of at most n entries on every reachable run, and for every n there is an adversary attaining exactly n log entries whose signing-request cost is exactly n, not n-1. Normative basis: the pinned module header, which states the statement scheme has the hash-query scheme game adversary by adversary with the same queries; upstream proves the transport equalities separately and does not state the combined frontier or the sharpness of the log-length and request-cost bounds.",
+  "novelty": "Uncovered Common.Transport direction, by fresh three-gate search 2026-12-30 (see gates record): research submission slugs (1886+) and open+merged+closed PR titles and bodies (5888) contain no Common.Transport, mapLog, mapAdversary, forgeryGame_eq, log_length_le or signerReturnedForgery_mapLog item, and code/PR search for TransportExact.result and Common.SufCma.Transport.mapLog is zero. Credited and in-judging SUF-CMA families classify winning conditions, transcript splices, lifetime parameters and seed-ratchet factors for concrete leanXMSS/leanSPHINCS schemes; none states the generic game-transport frontier. The in-judging emulated-tensor and queried-points families are quantum-oracle and rewinding forms. The sharpness half is new: the log-length bound n and the signing-request cost bound n are both attained by one adversary family, so neither the winning-condition-on-short-logs reduction nor the request budget can be tightened. Merit-rejected QF finish-comparison and determined-cost forms are instrument and cost-singleton classifications, different entries.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/common/Common/Transport.lean",
+      "relationship": "Pinned upstream transport module: mapLog, signerReturnedForgery_mapLog, mapAdversary_cost, forgeryGame_eq and log_length_le separately. It does not state functorial log composition, the combined exact frontier, or sharpness of the log-length/request-cost bounds, which are proved here."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/SufCma.lean",
+      "relationship": "Pinned SUF-CMA game definition (Scheme, forgeryGame, SignerReturnedForgery, signingRequestCost) that the transport frontier is about; no transport or sharpness statement there."
+    },
+    {
+      "reference": "post-quantum-signatures credited SUF-CMA winning-domain, lifetime-parameter and seed-ratchet cards; in-judging emulated-tensor (#5899) and queried-points (#5902)",
+      "relationship": "Concrete-scheme winning-condition and lifetime classifications, and quantum-oracle/rewinding forms. None states the generic Common.Transport game/log/cost frontier or its sharpness."
+    }
+  ],
+  "research_direction": "SUF-CMA game transport through answer/forgery maps: exact log, game and cost preservation with sharp log-length bound",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/common/Common/Transport.lean",
+        "title": "LeanVM Common.Transport (pinned)",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Pinned anchor module supplying Common.SufCma.Transport.mapLog, mapAdversary, forgeryGame_eq and log_length_le, whose exact frontier is proved here.",
+        "priority_evidence": "Policy v7 pin LeanVM@b813e679; Transport.lean and its import chain compared byte-identical to the pinned commit on 2026-12-30."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-30: research slugs, open+merged+closed PR titles/bodies and code search zero for Common.Transport/mapLog/mapAdversary/forgeryGame_eq."
+  },
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected by fresh three-gate search; proved the exact SUF-CMA game-transport frontier for pinned Common.SufCma.Transport in Lean 4.36.0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sufcma-transport-game-log-cost-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sufcma-transport-game-log-cost-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "limitations": "Generic transport frontier for schemes satisfying the five correspondence hypotheses; no concrete scheme bound and no milestone claimed. Sharpness adversary makes signing requests only."
+}
