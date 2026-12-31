@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio ARSDH exact threshold: every adversary succeeds with probability zero iff the SRS degree reaches |F|-1",
+  "claim": "Over the pinned VCVio adaptive rational strong Diffie-Hellman experiment (VCVio@de1c84d6, module VCVio.CryptoFoundations.HardnessAssumptions.SDH, ARSDH.experiment of Chiesa-Guan-Knabenhans-Yu Definition 9.6), the selected theorem Contribution.arsdh_allAdversaries_success_eq_zero_iff_card_sub_one_le_degree gives the exact degree threshold for impossibility. Fix a finite field F, first and second source groups G1 and G2 with G1 an F-module containing a nonzero element, generators g1 and g2, and degree D. Every ARSDH adversary, receiving the powers-of-trapdoor SRS through degree D and returning a scalar set S with two first-source elements, succeeds with probability exactly zero if and only if |F|-1 <= D. Above the threshold a winning answer needs |S| = D+1 >= |F|, forcing S to be all of F, so the vanishing polynomial prod_{s in S}(X-s) vanishes at the trapdoor and the nonvanishing condition can never hold. Below the threshold the constant adversary answering a (D+1)-subset S of F minus {1} together with a nonzero h and (Z(1))^{-1} smul h, where Z is that vanishing polynomial, succeeds whenever the uniform nonzero trapdoor equals 1, hence with positive probability. The pinned module defines the experiment and proves no theorem about it.",
+  "novelty": "Searched on 2026-12-31 GitHub PR titles and bodies in MuncleUscles/post-quantum-signatures: ARSDH has zero hits; sampleTrapdoor has one neighbouring closed claim (#4795, SDH SRS frontier: trapdoor uniform on nonzero scalars and SRS identities, no experiment success probability); the in-flight t-SDH claim (#5900) treats the Boneh-Boyen inverse-shift experiment and a constant adversary, not the ARSDH vanishing-polynomial experiment or a degree threshold. The live bricks index (generated 2026-12-30T17:53:55Z) contains ARSDH, TSDH and sampleTrapdoor zero times; the local ledger of research slugs has no arsdh or sdh slug. Neighbouring hardness-assumption exact frontiers treat different games: XDH zero-check collapse, Uber supplied target, SXDH perfect distinguisher, Co-CDH and PairingDLog. None states when the pinned ARSDH experiment becomes impossible for every adversary, characterised exactly by the SRS degree reaching |F|-1 with a positive-probability constant witness below the threshold.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/HardnessAssumptions/SDH.lean",
+      "relationship": "Pinned upstream module: defines SDH.sampleTrapdoor, SDH.srs, TSDH.experiment and ARSDH.experiment. It proves no theorem about the ARSDH experiment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4795",
+      "relationship": "Closed neighbouring SDH SRS frontier on the trapdoor sampler and SRS identities. No ARSDH experiment, success probability or degree threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5900",
+      "relationship": "In-flight neighbouring t-SDH constant-adversary exact frontier. Inverse-shift experiment; no vanishing polynomial, scalar set or degree-versus-field-size threshold."
+    }
+  ],
+  "research_direction": "Exact degree-versus-field-size impossibility threshold of the pinned VCVio ARSDH experiment for arbitrary adversaries",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/HardnessAssumptions/SDH.lean",
+        "title": "VCVio strong Diffie-Hellman pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned specification; the root theorem is stated directly over its ARSDH.experiment and ARSDH.Adversary declarations, imported in the artifact.",
+        "priority_evidence": "Pinned commit de1c84d6 predates this submission; track policy read on 2026-12-31."
+      }
+    ],
+    "discovery_basis": "Audited on 2026-12-31: GitHub PR title+body search ARSDH total 0, sampleTrapdoor only neighbouring closed SDH SRS #4795; live bricks index generated 2026-12-30T17:53:55Z with ARSDH, TSDH and sampleTrapdoor zero occurrences; local ledger with no arsdh or sdh slug. Neighbouring SDH SRS and t-SDH claims are distinguished in the novelty field."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arsdh-degree-field-size-threshold-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/arsdh-degree-field-size-threshold-exact-frontier.json --lean with the track-pinned tools (Policy v7). Selected theorem Contribution.arsdh_allAdversaries_success_eq_zero_iff_card_sub_one_le_degree, imports [VCVio.CryptoFoundations.HardnessAssumptions.SDH, VCVio.OracleComp.Constructions.SampleableType.Measure]. Local Lean 4.36.0 lean --trust=0 exit 0 against the pinned VCVio modules; axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x668de695b5C5fD5646D1Bb3b51362217Fd2C94e7",
+    "contributions": "Chose the target after the three-way dedup search, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope: an exact iff for universal zero success probability in the pinned ARSDH experiment, characterised by the SRS degree reaching |F|-1, under the hypothesis that G1 contains a nonzero element (needed for the below-threshold witness; with trivial G1 every adversary fails at every degree). It does not bound the success probability of arbitrary adversaries below the threshold. Merit risk is medium-high, disclosed: exact frontiers for pinned hardness-assumption experiments are a crowded neighbouring shape (XDH, t-SDH, Uber, SXDH, Co-CDH, PairingDLog), although the ARSDH experiment itself has no prior claim and the statement is a degree threshold for all adversaries rather than a degenerate-adversary probability."
+}
