@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact leanSPHINCS hypertree shard replication frontier: 2^k shards, upper signatures 263168 to 2S copies, thresholds 1024 and 262144, sharp (formal)",
+  "claim": "Contribution.result is the exact upper-layer signature replication frontier for sharding the pinned leanSPHINCS hypertree index space among parallel signers, stated over Sphincs.Index with k at most Sphincs.indexBits equal to 26 and S equal to 2^k shards. The middle layer signature is determined by the quotient m equal to i / 2^(Sphincs.bitsBelowLayer 1) with bitsBelowLayer 1 equal to 8, proved in the artifact (middle_pack) to pack the middle key as treeOfIndex 1 i times 256 plus leafOfIndex 1 i, with 262144 values; the top layer signature is determined by z equal to i / 2^(Sphincs.bitsBelowLayer 2) with bitsBelowLayer 2 equal to 16, proved in the artifact (top_pack) to be leafOfIndex 2 i in the single top tree, with 1024 values. In the storage model where each shard holds a copy of every upper layer signature whose quotient value occurs among its indices, with no sharing across shards, the root counts copies by indicator sums over quotient values and shards. For every surjective shard assignment the middle copy count is at least max 262144 S and the top copy count is at least max 1024 S, separately, so the total upper copy count is at least 263168 for S at most 1024, at least 262144 plus S for S between 1024 and 262144, and at least 2S for S at least 262144. Prefix sharding by the top k index bits attains both layer bounds simultaneously at every k and is perfectly load balanced, each shard holding exactly 2^(26-k) indices. Weighted by the pinned layer signature sizes, 1156 bytes middle and 1188 bytes top, the minimum replicated upper signature storage is 1156 times max 262144 S plus 1188 times max 1024 S bytes, for example 304254976 bytes at 1024 shards and 614465536 bytes at 262144 shards. The obstruction is two-layer quotient covering: a shard count past the number of distinct keys at a layer forces replication of that layer signatures, the top threshold 1024 and the middle threshold 262144 bind in different regimes, and one prefix construction meets both covering bounds and load balance at once because quotient fibers are aligned index intervals.",
+  "novelty": "Neighbours: key-disjoint rounds (PR #3662) cap a set of indices sharing no one-time key at 1024 and schedule all indices in 65536 rounds; here a partition of all indices among shards and the replicated upper signature storage it forces. Replica strip (PR #721) prices signer work and makespan with private top-tree replicas over key-epoch cohorts; here index-space sharding and copy counts, no makespan. Semantic layer cache (PR #4518) gives exact cache support for batch verification verdicts; here signer-side shard storage replication across a partition. Index extension profile (PR #5243) characterizes attainable middle and top key counts when growing one index set; here hit counts of every quotient value across all shards of a partition, with load balance. Joint layer-key pair floor (PR #5086) counts signature pairs sharing a key at the signature limit; here stored upper signature copies as a function of shard count. Hypertree batch authpath deduplication (PR #5909) counts distinct sibling nodes inside one batch; here copies of whole upper layer signatures across shards. Addressed Merkle shards assemble shard roots, XMSS replica records concern counter safety across crashes, and the XMSS dyadic partition record concerns device lifetimes; none states this replication frontier. The no-sharing constraint is tight: with free cross-shard sharing the total would collapse to 263168 copies at every shard count, while here past 1024 shards the top layer alone forces S copies and past 262144 shards both layers force 2S, and prefix sharding meets both layer bounds plus exact load balance simultaneously, which neither per-layer fiber bound alone gives. Duplication rechecked against research/submissions (1901 records at research 3fa4f966, 31 Dec 2026) and 200 open PR titles; no record states this frontier and the slug is free.",
+  "prior_art": [
+    {
+      "reference": "FIPS 205, Stateless Hash-Based Digital Signature Standard, hypertree layers and one-time keys; leanSPHINCS Statement.LeanSphincs Sphincs.Index, Sphincs.indexBits, Sphincs.bitsBelowLayer, Sphincs.treeOfIndex and Sphincs.leafOfIndex",
+      "relationship": "Pinned shape: 26-bit index, layers of heights 8, 8, 10, middle key packed by the quotient i / 256 with 262144 values, top key by i / 65536 with 1024 values. Here sharding that index space is priced exactly in replicated upper signatures."
+    },
+    {
+      "reference": "post-quantum-signatures leansphincs-hypertree-key-disjoint-rounds-frontier-exact (PR #3662): at most 1024 indices per key-disjoint round, at least 65536 rounds",
+      "relationship": "Rounds with no shared key. Here partitions into shards, where sharing upper keys across shards is exactly the replicated storage being minimized."
+    },
+    {
+      "reference": "post-quantum-signatures sphincs-replica-strip (PR #721): parallel signer work and makespan with private top-tree replicas over key-epoch cohorts",
+      "relationship": "Replica work and makespan. Here the storage side of sharding: exact middle and top signature copy counts for every shard count."
+    },
+    {
+      "reference": "post-quantum-signatures leansphincs-semantic-layer-cache (PR #4518): memoizing verifier with exact cache support per distinct semantic layer query",
+      "relationship": "Verification cache support inside one batch. Here signer shard partitions and replication of upper signatures across shards."
+    },
+    {
+      "reference": "post-quantum-signatures sphincs-index-extension-profile (PR #5243): attainable middle and top key counts when extending a fixed index set",
+      "relationship": "One growing set and its key counts. Here every quotient value hit count across a full partition, both layers separately and load balance."
+    }
+  ],
+  "research_direction": "Hash-based hypertree parallel signing: exact upper signature replication under index sharding, pinned leanSPHINCS layers 8, 8, 10",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines hypertree layers, one-time keys and authentication paths in hash-based signatures.",
+        "priority_evidence": "FIPS 205 hypertree sections; pinned leanSPHINCS Statement.LeanSphincs Sphincs.indexBits equal to 26, bitsBelowLayer values 0, 8, 16, treeOfIndex and leafOfIndex splitting the index, middle key packed by i / 256 and top key by i / 65536."
+      }
+    ],
+    "discovery_basis": "Quotient covering argument at both upper layers. Middle signatures are determined by m equal to i / 256 (262144 values) and top signatures by z equal to i / 65536 (1024 values), proved as packing identities in the artifact. For a surjective shard assignment into S equal to 2^k shards, each quotient value is hit by at least one shard and each shard hits at least one quotient value at each layer, giving copy counts at least max 262144 S and max 1024 S separately by indicator double counting. Prefix sharding by the top k index bits hits each middle value once up to 262144 shards and each top value once up to 1024 shards, then replicates uniformly, attaining both bounds simultaneously with exactly 2^(26-k) indices per shard. Lean 4.36.0, indicator sums, no simp, no sorry, native_decide or decide in the proof, no dependencies, no local definitions reachable from the root."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-hypertree-shard-upper-signature-replication-frontier.json",
+    "reproduce": "pnp check research/submissions/leansphincs-hypertree-shard-upper-signature-replication-frontier.json --lean; locally compiled with Lean 4.36.0, Statement.LeanSphincs and Mathlib big-operator and fintype modules, theorem Contribution.result, no sorry or native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5e952cA180d4F90473b87f0BD1e422e800086157",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan, hypertree shard replication frontier, Lean formalization, record drafting."
+  },
+  "limitations": "Scope: storage replication model where each of S equal to 2^k nonempty shards holds every middle and top layer signature whose quotient value occurs in its index set, with no cross-shard sharing, coordination, cache eviction, recomputation instead of storage, fault tolerance, or non-power-of-two shard counts. Bottom layer signatures and FORS openings are per index and not counted. No hash property, makespan, or security statement is proved."
+}
