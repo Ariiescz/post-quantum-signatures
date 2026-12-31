@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Quantum union bound for every effect on pinned QuantumFoundations: failure <= 4E, distance <= E, sequential gentle measurement 2 sqrt(E), Lüders instance",
+  "claim": "QEff.result, over pinned QuantumFoundations@5ecbeec2 (IsEffect, TraceNorm.lean lines 104-105: E and 1 - E positive semidefinite; DensityMatrix; traceNormH; psdSqrt, PetzRecovery.lean lines 97-99), with credited #5868 as the one dependency: Gao's quantum union bound for sequential measurements of arbitrary effects, not only projectors, with sharper distance and disturbance constants. For every finite dimension, every list of effects K1, ..., Kn, S = K1 K2 ... Kn and E = sum_i Re tr((1 - Ki^2) rho) (lossK): (1) for every positive semidefinite rho, Re tr rho - Re tr(S rho S^H) <= 4E and Re tr((1 - S) rho (1 - S)^H) <= E; (2) for every DensityMatrix rho, traceNormH(rho - S rho S^H) <= 2 sqrt(E) (the Hermiticity proof is an argument, as in the pinned gentle_measurement). (3) Lüders measurements: for every list of effects E1, ..., En the same three bounds hold for S = psdSqrt E1 ... psdSqrt En (lud) with E = sum_i Re tr((1 - Ei) rho), the sum of the single rejection probabilities (lossE). (4) The constant 4 is optimal: for every c < 4 there are a state and a list of effects with c E < Re tr rho - Re tr(S rho S^H) (#5868's qubit projectors). The statement's own definitions lossK, lossE, lud, sand (S rho S^H), fail and UB (the three bounds) are one line each and rendered in full. Proof: one more effect K in front of S adds w = Re tr((1 - K^2) S rho S^H) to the failure probability R; with 1 - K = G^H G the pinned trace_product_cs_bound gives |tr((1 - K) S rho)|^2 <= w eps_K, because K - K^2 = (1 - K) K (1 - K) + K (1 - K) K is positive semidefinite. With A = Re tr rho - Re tr(S rho), induction gives 4tA <= 4t^2 R + E for every t > 0: t = 1/4 gives R <= 4E, t = 1/2 gives Re tr((1 - S) rho (1 - S)^H) = 2A - R <= E, hence 2 sqrt(E).",
+  "novelty": "New on the track: (1) the union, distance and gentle-measurement bounds for every effect, which #5868's limitation (3) leaves out (\"general effects 0 <= M <= 1 (which reduce to projectors through a Naimark dilation) are not treated\"); the pinned library has no Naimark dilation, and the proof here is direct; the step for an effect (stepK, splitK, kk_psd) is new, since #5868's step_bound needs (1 - P)^2 = 1 - P. (2) The Lüders instance (sqrt_effect: psdSqrt of an effect is an effect). (3) Sharper constants, projectors included: distance E for #5868's 2E and disturbance 2 sqrt(E) for its 2 sqrt(2E), the subject of #5868's limitation (4) (\"the constant 2 sqrt(2) in (2) is not claimed optimal\"). For one projector the distance bound is an identity and 2 sqrt(E) is the pinned gentle_measurement, whose constant 2 credited #4758 shows cannot be lowered as eps -> 0 (neither fact is part of this theorem). Reused by name from #5868: dist_expand, sand_re_nonneg and sharp; invK and seq_gentleK follow #5868's invariant and seq_gentle. The eigenbasis step of sqrt_effect follows credited #5573.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5868",
+      "relationship": "Credited base record (another author) and the one dependency: the projector case with constants 4, 2 and 2 sqrt(2). This record extends it to effects and sharpens the last two; dist_expand, sand_re_nonneg and sharp are used by name."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5573",
+      "relationship": "Credited (another author): gentle measurement for one effect on the pinned jeffreyUpdate. One measurement only; its eigenbasis argument is followed in sqrt_effect."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4758",
+      "relationship": "Credited (another author): the exact one-projector disturbance sqrt(e(4 - 3e)), which shows that the constant 2 in 2 sqrt(E) cannot be lowered for one projector."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/GentleMeasurement.lean",
+      "relationship": "Pinned upstream: Projector, trace_product_cs_bound (the Cauchy-Schwarz step) and the one-projector gentle_measurement. Used unchanged."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/TraceNorm.lean",
+      "relationship": "Pinned upstream: IsEffect, traceNormH and exists_selfAdjoint_involution_trace_eq_traceNormH; psdSqrt and its lemmas come from PetzRecovery.lean at the same commit. Used unchanged."
+    },
+    {
+      "reference": "J. Gao, Quantum union bounds for sequential projective measurements, Phys. Rev. A 92, 052331 (2015)",
+      "relationship": "Source of the bound 4E for projectors; cited from #5868's record and the abstract."
+    },
+    {
+      "reference": "R. O'Donnell and R. Venkateswaran, The Quantum Union Bound made easy, SOSA 2022, arXiv:2103.07827",
+      "relationship": "The invariant argument that #5868 formalized and that this record runs with a free weight."
+    }
+  ],
+  "research_direction": "QROM bounds for post-quantum signatures: sequential measurements of general effects on pinned QuantumFoundations for hybrid and decoding arguments",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5868",
+        "title": "Quantum union bound for sequential projective measurements on pinned QuantumFoundations, constant 4 optimal",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "Its limitations (3), projectors only, and (4), the constant 2 sqrt(2) not optimal, are the gaps closed here.",
+        "priority_evidence": "Credited on the post-quantum-signatures ledger as pr-5868-9989a115cd96-18268b803884."
+      }
+    ],
+    "discovery_basis": "Credited records and PR titles and bodies of every state up to #5958 were searched on 2026-12-30 for quantum union, Gao, sequential measurement, effect, POVM, Lueders, Lüders, gentle measurement and Naimark: no record or PR treats sequential measurements of effects or improves #5868's constants."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantum-union-bound-every-effect-gentle-constant-two.json",
+    "reproduce": "Run pnp check research/submissions/quantum-union-bound-every-effect-gentle-constant-two.json --lean on the pinned Policy v7 verifier. Imports QuantumFoundations.GentleMeasurement and QuantumFoundations.PetzRecovery; the selected theorem is QEff.result; one dependency, #5868."
+  },
+  "dependencies": [
+    {
+      "id": "pr-5868-9989a115cd96-18268b803884",
+      "use": "sharp gives the optimality clause (projectors read as effects); dist_expand and sand_re_nonneg are used in the final step and the gentle-measurement bound.",
+      "importance": "Supporting: the new step for effects and the sharper constants are proved here; the dependency supplies the optimality witness and two algebraic lemmas."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "A Claude Opus agent working for the submitter found the effect step and the free-weight invariant and proved the theorem in Lean over #5868's lemmas and the pinned library."
+  },
+  "limitations": "(1) Gao's bound is known; the constants 1 and 2 are not claimed new in the literature, which was not searched beyond #5868's sources: the effect case follows on paper from projectors by a Naimark dilation (#5868's limitation (3)), and the refinements of O'Donnell and Venkateswaran (#5868's limitation (4)) may already contain the constants 1 and 2. (2) Only Hermitian Kraus operators (Lüders measurements of effects): non-Hermitian Kraus operators and unitaries between the measurements are not covered. (3) Optimality is proved only for the constant 4, through projectors. (4) No consumer: no pinned theorem uses a sequence of measurements; the use is in QROM hybrid and sequential-decoding arguments. (5) Only the unnormalized accepting branch S rho S^H, not the post-selected state. (6) Gao 2015 is cited from #5868's record and its abstract, not re-read."
+}
