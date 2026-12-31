@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact leanXMSS hash-domain collision frontier: verifier tweak fields collide iff same constructor, node truncation the only loss (formal)",
+  "claim": "XmssHashDomain.xmss_hash_domain_collision_frontier. For the pinned leanXMSS tweakable hash (Statement.LeanXmss hashDomainFields with chain/leaf/node/message tags 1/2/3/12 and keygenDomainFields with parameter/chain-pair tags 5/0, consumed by Verification.tweakableHash in chainWalk, leafHash, treeFold and messageDigest, and by the secret derivations otsSecrets and publicParameterOf), domain collisions are exactly the following. Two verifier domains carry the same tweak fields iff they are the same constructor with the same key and step (chain), the same key (leaf or message), or node domains whose levels agree modulo 2^24 and whose node indices agree modulo 2^32, the truncation congruences of the 24- and 32-bit fields. Two keygen domains collide iff both are the parameter derivation or the same one-time chain pair at the same key. In the deployed ranges, node level below 2^24 and node index below 2^32 as treeFold uses over logLifetime 32, distinct verifier domains never collide. The node truncation loss is sharp: distinct node domains attain the same tweak fields.",
+  "novelty": "Nearest neighbours classify other separations: the cross-scheme domain-tag partition (closed PR 5690) lists which tags occur on the hash, keygen and randomizer sides but not when two domains of one family collide; the tweakFields truncation classification (closed PR 3797) treats the raw field constructor for arbitrary tuples, not the deployed hash/keygen domain families, their Fin-bounded keys, steps and chain pairs, or deployed-range injectivity; the leanSPHINCS domain separation (closed PR 4196) is the other scheme ADRS. None states the exact collision iff for hashDomainFields and keygenDomainFields, that node level/index truncation is the only collision source, or that distinct verifier domains are injective in the deployed ranges.",
+  "prior_art": [
+    {
+      "reference": "Cross-scheme domain-tag partition exact frontier: hash, keygen and randomizer tags of leanSPHINCS and leanXMSS are disjoint and sharp (closed PR 5690)",
+      "relationship": "Which tags occur per family. Here when two domains within the leanXMSS verifier or keygen family collide, with exact iff and deployed-range injectivity."
+    },
+    {
+      "reference": "leanXMSS tweakFields exact truncation collision classification - congruence iff, unique canonical address fields, box injectivity (closed PR 3797)",
+      "relationship": "The raw tweakFields constructor for arbitrary tuples. Here the deployed hashDomainFields/keygenDomainFields families, where LeafIndex, ChainStep and ChainPairIndex bounds upgrade congruences to equalities except for node level/index."
+    },
+    {
+      "reference": "leanSPHINCS hash/keygen domain address separation exact: PRF disjoint, injective domains, node and FORS collision iff (closed PR 4196)",
+      "relationship": "The leanSPHINCS ADRS domains. Here leanXMSS tweak fields: different tags, field widths and truncation boundary."
+    },
+    {
+      "reference": "Exact leanXMSS leaf-reuse opening frontier: two honest signings at one leaf recover one leaf, encodings equal or strictly cross (PR 5788)",
+      "relationship": "Damage from reusing a one-time leaf. Here the domain separation of the hash calls themselves, no signing or encoding classified."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-hash-domain-collision-frontier.json",
+    "reproduce": "Run pnp check research/submissions/xmss-hash-domain-collision-frontier.json --lean under Policy v7. Select XmssHashDomain.xmss_hash_domain_collision_frontier; it is the exact hash/keygen domain collision frontier for the pinned hashDomainFields/keygenDomainFields entries. Verified locally with Lean 4.36.0 in assembled verifier form (import Init plus the imports field plus source extracted from the artifact): exit 0, axioms propext and Quot.sound only, no sorry/native_decide/bv_decide, pp.all root rendering about 6806 bytes, per-conjunct intake probe 28/28 basic-tactic attempts fail (0 fallen)."
+  },
+  "limitations": "The classification is at the tweak-field level for the pinned domains: it does not assert hash-output separation (distinct inputs may still collide under Keccak), does not classify the randomizer-base tweak fields used inside otsSign, and the node truncation congruence is stated for arbitrary Nat level/index, with deployed-range injectivity as the separate conjunct.",
+  "research_direction": "leanXMSS tweakable-hash domain separation: exact collision classification of verifier and keygen domains",
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization of the exact leanXMSS hash-domain collision frontier: component congruences extracted from BitVec tweak-field equalities at widths 5/3/24/32, Fin bounds on leaf index, chain step and chain pair upgrading congruences to equalities, node level/index truncation as the only collision source with a sharp attained collision, deployed-range injectivity, and the keygen parameter/chain-pair collision iff."
+  },
+  "provenance": {
+    "mode": "integration",
+    "discovery_basis": "Searched post-quantum-signatures open/closed PRs via GitHub issue search (2026-12-31) for leanXMSS domain separation tweak address disjoint (only PR 5690 tag partition), hashDomainFields keygenDomainFields disjoint injective (only PR 4196 leanSPHINCS), xmss tweakable hash domains never collide address (0), theorem name xmss_hash_domain_collision_frontier (0). Slug absent from local state credited slugs. Search is not exhaustive.",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum"
+        ],
+        "title": "Statement.LeanXmss: the leanXMSS scheme definition",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "priority_evidence": "Pinned leanVM statement package at the Policy v7 commit; hashDomainFields, keygenDomainFields and tweakFields are defined there.",
+        "relationship": "Defines the pinned verifier and keygen domains whose tweak-field collisions are classified here."
+      },
+      {
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "priority_evidence": "Classical background; no priority claimed for hash-based signature domain separation.",
+        "relationship": "Background on tweakable-hash domain separation in hash-based signatures, the property classified here for leanXMSS."
+      }
+    ]
+  }
+}
