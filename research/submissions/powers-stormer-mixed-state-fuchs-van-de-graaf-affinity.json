@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Fuchs-van de Graaf for every pair of mixed states with the affinity, 1 - a <= T <= sqrt(1 - a^2), both sharp, and Powers-Stormer on pinned QuantumFoundations",
+  "claim": "FvdgMix.result, over pinned QuantumFoundations@5ecbeec2 (psdSqrt, PetzRecovery.lean lines 97-99; traceNormH and traceDist, TraceNorm.lean lines 100-101 and 409-412), no dependency: the Fuchs-van de Graaf inequalities for every pair of mixed states, stated with the Holevo affinity a = Re tr(psdSqrt rho * psdSqrt sigma), and the Powers-Stormer inequality. For every finite dimension, with T = traceDist rho sigma = traceNormH(rho - sigma)/2, D = sqrt rho - sqrt sigma and M = sqrt rho + sqrt sigma: (1) for all positive semidefinite rho, sigma: Re tr(D^2) <= 2T = traceNormH(rho - sigma) (Powers-Stormer) and (2T)^2 <= Re tr(D^2) Re tr(M^2); (2) for all density matrices (positive semidefinite, trace 1): 0 <= a <= 1 and 1 - a <= T <= sqrt(1 - a^2); (3) both bounds of (2) are attained at every a in [0, 1] by commuting density matrices, on Fin 3 with T = 1 - a and on Fin 2 with T = sqrt(1 - a^2). The statement's own one-line definitions (affinity, dd, mm, td, PS, FV, Wit) are rendered in full; td is the pinned traceDist with the Hermiticity proof of rho - sigma built from the two positive semidefiniteness proofs. The pinned FuchsVanDeGraaf.lean (lines 12-31) proves only 1 - F <= traceDist for a pure target and says the other direction \"needs Uhlmann's theorem / the square-root fidelity and is not proved here\"; this record gives a two-sided bound for every pair of mixed states without fidelity or Uhlmann's theorem. Proof: 2(rho - sigma) = DM + MD; Powers-Stormer in the eigenbasis of D with the helper inv_le, the product bound from the pinned trace_product_cs_bound, then Re tr(D^2) = 2 - 2a and Re tr(M^2) = 2 + 2a.",
+  "novelty": "New on the track: (1) a two-sided trace-distance bound for every pair of mixed states, 1 - a <= T <= sqrt(1 - a^2), which the pinned FuchsVanDeGraaf.lean and credited #4260 (pure target, another author; its limitations: \"no general two-state square-root fidelity, no Uhlmann theorem\") leave open; (2) Powers-Stormer and the product bound for every positive semidefinite pair, in no credited record or pinned file; (3) sharpness of both bounds at every affinity; (4) the helper inv_le, Re tr(S X) <= traceNormH X for every Hermitian involution S and every Hermitian X, without the trace-zero condition of the pinned effect_trace_le. Reused unchanged: the pinned trace_product_cs_bound, exists_selfAdjoint_involution_trace_eq_traceNormH, psdSqrt_mul_psdSqrt and psdSqrt_posSemidef. Against the textbook Fuchs-van de Graaf with the root fidelity F >= a (known, not on the pin), 1 - a <= T is the stronger lower bound and sqrt(1 - a^2) the weaker upper bound. Credited #5630 bounds a classical capped Hellinger affinity of distributions, not quantum states.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/FuchsVanDeGraaf.lean",
+      "relationship": "Pinned upstream: the pure-target easy direction 1 - F <= traceDist; no two-state bound. Not imported."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/TraceNorm.lean",
+      "relationship": "Pinned upstream: traceNormH, traceDist and exists_selfAdjoint_involution_trace_eq_traceNormH; psdSqrt comes from PetzRecovery.lean and trace_product_cs_bound from GentleMeasurement.lean at the same commit. Used unchanged."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4260",
+      "relationship": "Credited (another author): traceDist <= sqrt(1 - F) for a pure target; its limitations name the general two-state case as missing. Sharper than this record at a pure target."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5573",
+      "relationship": "Credited (another author): gentle measurement for every effect with psdSqrt; one state against its measured version, not two given states."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5630",
+      "relationship": "Credited (another author): a capped Hellinger affinity of classical distributions (Fiat-Shamir with aborts); no matrices."
+    },
+    {
+      "reference": "R. T. Powers and E. Stormer, Free states of the canonical anticommutation relations, Comm. Math. Phys. 16, 1-33 (1970)",
+      "relationship": "Source of the Powers-Stormer inequality, clause (1) here."
+    },
+    {
+      "reference": "C. A. Fuchs and J. van de Graaf, Cryptographic distinguishability measures for quantum-mechanical states, IEEE Trans. Inf. Theory 45, 1216-1227 (1999)",
+      "relationship": "The fidelity form 1 - F <= T <= sqrt(1 - F^2); clause (2) is its affinity form, stronger below and weaker above."
+    }
+  ],
+  "research_direction": "Quantum distinguishability bounds on pinned QuantumFoundations for QROM security arguments of post-quantum signatures",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/FuchsVanDeGraaf.lean",
+        "title": "QuantumFoundations FuchsVanDeGraaf.lean: pure-target overlap lower bound for trace distance",
+        "authors": [
+          "Bas Spitters"
+        ],
+        "relationship": "It proves a pure-target bound only; #4260's limitations name the general two-state case as missing.",
+        "priority_evidence": "QuantumFoundations commit 5ecbeec2, pinned in Policy v7; #4260 credited on the post-quantum-signatures ledger."
+      }
+    ],
+    "discovery_basis": "Credited records and PR titles and bodies of every state up to #6027 were searched on 2026-12-31 for Fuchs, van de Graaf, fidelity, affinity, Powers, Stormer, Uhlmann, Bhattacharyya, Hellinger, trace distance, Holevo and Hilbert-Schmidt: no record or PR proves a mixed-state Fuchs-van de Graaf bound or Powers-Stormer."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/powers-stormer-mixed-state-fuchs-van-de-graaf-affinity.json",
+    "reproduce": "Run pnp check research/submissions/powers-stormer-mixed-state-fuchs-van-de-graaf-affinity.json --lean on the pinned Policy v7 verifier. Imports QuantumFoundations.GentleMeasurement and QuantumFoundations.PetzRecovery; the selected theorem is FvdgMix.result; no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "A Claude Opus agent working for the submitter found the proof route without fidelity and proved the theorem in Lean over the pinned QuantumFoundations library."
+  },
+  "limitations": "(1) Known mathematics formalized: Powers-Stormer (1970), the affinity lower bound 1 - a <= T (Holevo, 1972) and T <= sqrt(1 - a^2), which follows from Fuchs-van de Graaf (1999) because a <= F; the direct proof is not claimed new, and the references are cited from memory, not re-read. (2) Affinity, not fidelity: the upper bound is weaker than sqrt(1 - F^2); the root fidelity and Uhlmann's theorem are neither defined nor proved. (3) At a pure target the pinned bound 1 - Re tr(P sigma) <= T and #4260's T <= sqrt(1 - Re tr(P sigma)) are sharper than (2), since there a = Re tr(P sqrt sigma) satisfies a^2 <= Re tr(P sigma) <= a (not proved here). (4) Sharpness is shown with commuting witnesses at each a; the pairs that attain the bounds are not classified. (5) No consumer: no pinned theorem uses the affinity, and no signature scheme or parameter is bounded here."
+}
