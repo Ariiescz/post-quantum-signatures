@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Helper levels characterize every gap bound for EthLib committee witness sizes",
+  "claim": "Fix any nonempty increasing signer list in a perfect height-h committee. For each t, take the distinct EthLib Merkle.helpers lengths of all increasing supersets with t more signers. For any positive g, consecutive values in every such set differ by at most g if and only if consecutive distinct levels in the initial native helper list differ by at most g. Thus g=1 tests simultaneous interval support. Empty and singleton spectra satisfy the bound vacuously.",
+  "novelty": "Partition extensions by whether they enter a tallest unused subtree. Entering it replaces that height by every lower height. Skipping it deletes a maximum. To connect these two spectra at the same cardinality, first ensure a tallest remaining block is occupied, then transplant its pattern into the skipped block. The cost difference is exactly the height difference. A single additional leaf witnesses necessity.",
+  "limitations": "Perfect binary committees and cold shared sibling counts. All supersets at each size are compared. No signer distribution, timing, cache, security or hash-count claim.",
+  "research_direction": "Target 3.2 shared sibling savings. At fixed final cardinality, subtracting witness size from the independent path baseline reverses the spacing.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2205",
+      "relationship": "Conditional counting polynomial by unused subtree. The new spacing criterion needs a bridge across its support."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5138",
+      "relationship": "One-leaf increments give the necessity direction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4304",
+      "relationship": "Local helper splicing and missing leaf intervals."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1620",
+      "relationship": "Unrestricted fixed-cardinality support. Mandatory signers can create holes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/143",
+      "relationship": "Ancestor occupancy accounting."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5802",
+      "relationship": "Reuse our native range and filtering arguments across committee results, including our local quorum exchange proof."
+    }
+  ],
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Merkle/Multiproof.lean",
+        "title": "EthLib Merkle multiproofs",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Actual helper list levels and lengths on both sides of the criterion.",
+        "priority_evidence": "Policy v7 pinned EthLib source."
+      }
+    ],
+    "discovery_basis": "Studied holes in the conditional support by exhaustive small-tree convolution and derived the tallest-block bridge. Compact Merkle Multiproofs (Ramabaja and Avdullahu, arXiv:2002.07648) addresses proof encoding."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-extension-gaps.json",
+    "reproduce": "Verify Gap.result using the pinned Signatures Policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin with Codex assistance. Spacing criterion, bridge, native transfer and Lean proof."
+  }
+}
