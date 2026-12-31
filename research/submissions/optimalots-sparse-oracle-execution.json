@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "algorithm",
+  "title": "Exact sparse execution of OptimalOTS RV64IM submissions across HASH calls",
+  "claim": "One ExecState loader takes only an image, public key, message and signature bit list. For every OptimalOTS.Riscv.Submission with a valid image and all such inputs, its model view equals initialState and drive from that state with the submission's fuel and zero initial charge equals Submission.run as an OracleComp. This preserves queries and continuations as well as the optional decision and cycle count, including executions that return none.",
+  "novelty": "The credited fast interpreter simulates ordinary instruction steps but its cycle transfer assumes an already loaded state and excludes system calls from the executed prefix. Here a constructive sparse loader establishes the competition ABI for the entire input. A running charge and an answer-dependent four-word memory update let the fast interpreter resume after each HASH, without any premise that the sparse state represents the native one.",
+  "limitations": "The result concerns the pinned typed image and competition oracle. It does not assert ELF compatibility, a faster observed runtime, lower cycle scores, termination for arbitrary images or signature security.",
+  "research_direction": "Correctness of executable RV64IM cycle accounting for OptimalOTS signature verifiers",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5171",
+      "relationship": "helvb proves interpreter correspondence and ordinary prefix accounting. The proof uses its one-step theorem directly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5172",
+      "relationship": "The program logic transfers a code region through a terminal system call to a model continuation. Here the continuation runs on sparse memory."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3542",
+      "relationship": "Establishes public input readback for native memory. The sparse loader proves complete initial state equality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3607",
+      "relationship": "Establishes the footprint of the model HASH operation. The sparse implementation inserts answer words in the interpreter dictionary."
+    }
+  ],
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/RiscvMachine.lean",
+        "title": "OptimalOTS RV64IM machine",
+        "authors": [
+          "OptimalOTS contributors"
+        ],
+        "relationship": "Defines the native image, admitted instruction set, byte metric, loader and verification execution.",
+        "priority_evidence": "The active Signatures policy pins OptimalOTS at 8b140a99."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/riscv-zkvm/blob/b878729f3e58629819283635240d021b5f6c21ac/RiscvZkvm/Interpreter/State.lean",
+        "title": "Executable interpreter state and ordinary step",
+        "authors": [
+          "riscv-zkvm contributors"
+        ],
+        "relationship": "Provides ExecState, its model view and stepExec for ordinary instructions.",
+        "priority_evidence": "The active Signatures policy pins RiscvZkvm at b878729f."
+      }
+    ],
+    "discovery_basis": "Compared the competition entry state and oracle transitions with the domain of the credited interpreter cycle theorem."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-sparse-oracle-execution.json",
+    "reproduce": "Verify SparseRunner.result under Signatures policy v7 with the credited interpreter artifact pinned by its bundle hash and the OptimalOTS.Riscv and RiscvZkvm.Interpreter.Run imports."
+  },
+  "dependencies": [
+    {
+      "id": "pr-5171-cbd9ec12a65b-c3991c53ede1",
+      "use": "Apply InterpSim.interpreter_exact at the ZisK backend to transport every ordinary step from stepExec to step.",
+      "importance": "This establishes complete sparse writeback of ordinary instructions and lets the induction focus on loading, oracle resumption and charges."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin with Codex assistance. Developed the sparse competition loader, HASH resumption and cost accumulator proof. Placeholder wallet for local sizing only."
+  }
+}
