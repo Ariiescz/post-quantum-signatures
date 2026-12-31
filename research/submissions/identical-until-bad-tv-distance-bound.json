@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Total-variation price of an identical-until-bad hop in pinned VCVio (formal)",
+  "claim": "Contribution.result proves in Lean 4.36.0 over the pinned VCVio identical-until-bad and total-variation layers (imports VCVio.OracleComp.SimSemantics.StateT.UntilBad and VCVio.EvalDist.DiscreteTVDist; dependencies []) the total-variation form of the fundamental lemma of game playing: for two stateful oracle handlers that agree until a bad flag (QueryImpl.AgreeUntilBad) and both preserve it (QueryImpl.PreservesInv), every oracle computation run from any initial state has ENNReal.ofReal (discreteTVDist run1 run2) at most the probability that the first run ends in a bad state. The bad mass is the whole price of the hop: no event separates the two runs by more.",
+  "novelty": "Upstream VCVio states identical-until-bad only event by event (prEvent_simulateQ_run_le_add_bad_left/right, equal bad mass) and defines discreteTVDist with event transfer, but never prices a game hop in total variation. The new step composes the two pinned layers: the supremum over all events of the separation between two agree-until-bad runs is at most the bad-event mass of the first run, for arbitrary stateful handlers, oracle computation and initial state. This is the exact quantity a signature game hop pays when it replaces one handler by another that differs only after a collision, leaf reuse or other bad flag.",
+  "prior_art": [
+    {
+      "reference": "VCVio pinned OracleComp.SimSemantics.StateT.UntilBad: AgreeUntilBad, prEvent_simulateQ_run_le_add_bad_left, prEvent_simulateQ_run_bad_eq (pinned upstream)",
+      "relationship": "Upstream bounds each single event by the other run plus bad mass and equalizes bad masses; no total-variation statement."
+    },
+    {
+      "reference": "VCVio pinned EvalDist.DiscreteTVDist: discreteTVDist, ofReal_discreteTVDist_eq, prEvent transfer (pinned upstream)",
+      "relationship": "Upstream defines TV and transfers single events; never applies it to agree-until-bad handlers."
+    },
+    {
+      "reference": "#2177 finite-atom identical-until-bad game-loss identity; #4099 growth-charged event hop",
+      "relationship": "#2177 is a finite weighted-atom event identity with no pinned handlers or TV; #4099 charges a single event by table growth. Neither bounds discreteTVDist of the two runs."
+    }
+  ],
+  "research_direction": "Exact total-variation pricing of identical-until-bad game hops for hash-based signature reductions.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2027-01-01: GitHub AgreeUntilBad TV 0, statEDist bad 0, discreteTVDist bad 0; local bricks/reserves none for TV-priced until-bad hop. Discarded least-error splitting variants and occupied HashCommitment/HashForest/logCounted/WriterCost/Fischlin/mPi families."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/identical-until-bad-tv-distance-bound.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON; locally the assembled imports plus source compile with Lean 4.36.0 (EthLib lake env, trust 0), axioms within propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified that pinned VCVio prices identical-until-bad hops only per event while discreteTVDist is defined separately, composed them into the total-variation bound by the event supremum characterization, and screened size, triviality and anchoring before claiming."
+  },
+  "limitations": "Both handlers must preserve the bad flag once raised (needed for equal bad masses in the reverse direction); the bound is the bad mass of the first run, with no claim about which event attains the distance."
+}

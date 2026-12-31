@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.OracleComp.SimSemantics.StateT.UntilBad",
+    "VCVio.EvalDist.DiscreteTVDist"
+  ],
+  "theorem": "Contribution.result",
+  "dependencies": [],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-!\n# Total-variation price of an identical-until-bad hop\n\nTwo stateful oracle handlers that agree until a bad flag is raised, and both\npreserve the flag once raised, produce runs whose total-variation distance is\nat most the probability that the first run ever raises the flag.  Upstream\nstates the identical-until-bad fundamental lemma event by event; this is its\nexact total-variation form, the quantity a game hop in a signature proof\nactually pays: no event of the first run can be separated from the second run\nby more than the bad mass, and the bad mass is the whole price.\n-/\n\nnamespace Contribution\n\nopen OracleComp OracleSpec MeasureTheory\n\ntheorem result {ι σ α : Type} {spec : OracleSpec ι}\n    {impl₁ impl₂ : QueryImpl spec (StateT σ ProbComp)} {bad : σ → Prop}\n    (h : QueryImpl.AgreeUntilBad impl₁ impl₂ bad)\n    (h₁ : QueryImpl.PreservesInv impl₁ bad)\n    (h₂ : QueryImpl.PreservesInv impl₂ bad)\n    (oa : OracleComp spec α) (s : σ) :\n    ENNReal.ofReal (discreteTVDist ((simulateQ impl₁ oa).run s)\n        ((simulateQ impl₂ oa).run s)) ≤\n      Pr{let z ← (simulateQ impl₁ oa).run s}[bad z.2] := by\n  classical\n  let : MeasurableSpace (α × σ) := ⊤\n  rw [ofReal_discreteTVDist_eq]\n  unfold measureETVDist Measure.statEDist\n  refine iSup_le fun t => ?_\n  rw [ENNReal.absDiff_le_iff]\n  constructor\n  · have hle := h.prEvent_simulateQ_run_le_add_bad_left h₁ oa s (· ∈ t.1)\n    rwa [prEvent_eq_evalDist_of_discrete, prEvent_eq_evalDist_of_discrete] at hle\n  · have hle := h.symm.prEvent_simulateQ_run_le_add_bad_left h₂ oa s (· ∈ t.1)\n    rw [← h.prEvent_simulateQ_run_bad_eq h₁ h₂ oa s] at hle\n    rwa [prEvent_eq_evalDist_of_discrete, prEvent_eq_evalDist_of_discrete] at hle\n\nend Contribution\n"
+}
