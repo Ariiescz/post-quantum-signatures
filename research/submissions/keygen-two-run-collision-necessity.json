@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Keygen two-run collision necessity for OptimalOTS: shared-cache public/secret key collision priced by self-key forgery",
+  "claim": "Run key generation twice in one shared random-oracle cache and ask whether the two public keys or the two secret keys collide. For every pinned OptimalOTS scheme that is Correct with signing failure at most epsilon, this two-run collision probability is at most the win probability of the self-key adversary (generate a fresh key pair, sign a fresh message with it, forge) plus epsilon, and that adversary's experiment costs at most 2*kb + 2*sb + vb under keygen/sign/verify cost bounds kb, sb, vb. Security therefore forces the collision probability below epsilon + (2*kb + 2*sb + vb) / 2^securityBits: at the pinned budgets an admissible secure scheme cannot regenerate the same public or secret key with noticeable probability. The two runs share one cache, so the priced object is the actual two-run program, not an independent collision sum: a key generation returning a hash answer collides with itself on the second run through the cache. Three witnesses delimit the statement. A constant-public-key scheme with uniform secret key is Correct, deterministic, failure-free, size and oversized compliant at costs 0/0/1, collides with probability 1, yet every secret-key outcome has probability exactly 1/2^128, the self-key adversary wins with probability 1 at cost at most 1, and the scheme is not Secure. A second scheme collides with probability 1, has signing failure exactly 1/2 with no smaller allowance, and self-key win probability exactly 1/2, so the + epsilon term cannot be reduced. A third scheme, public key equal to the uniform secret key, meets every admissible field at zero cost and collides with probability exactly 1/2^128, attaining the small end of the collision scale.",
+  "novelty": "New here is the exact pricing of the shared-cache two-run keygen collision event itself, in one root theorem over pinned upstream names only, with the collision probability bound once as a centre function pinned to the two-run program. The proof reads collision, win, signing failure and rejection off one joint draw (two key generations, the second signing, verification under the first public key); the failure part is charged to epsilon by discarding the first key generation with the pinned presampling lemma, and the rejection part splits into its public-key and secret-key halves, each charged to correctness by discarding the other key generation. The separation witness proves the bound is not a corollary of secret-key guessing: collision 1 coexists with every secret-key atom at exactly 1/2^128. Verification may use the public key arbitrarily; no public-key-independence hypothesis is made. No priority over the classical key-collision or Renyi-entropy observation is claimed; the witnesses are degenerate, disclosed as such.",
+  "prior_art": [
+    {
+      "reference": "Classical key-collision and Renyi-entropy reasoning for key generation: colliding keys from independent runs are governed by the collision entropy of the key distribution",
+      "relationship": "The underlying observation is classical and no priority for it is claimed. What is proved here is its exact form against the pinned Lean experiment, where the two runs share one lazy random-oracle cache, so the collision event is not the independent collision sum: a hash-derived key collides with itself through the cache while its marginal collision sum is tiny. The statement prices the actual two-run program against the self-key forgery win probability plus the exact signing-failure allowance, with sharpness witnesses at collision 1 and 1/2^128 and for the epsilon term."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4860 (merged, same author): public-key binding necessity via the self-key adversary under a public-key-independent verifier; PR #4540 (merged, same author): secret-key guessing necessity, every secret-key atom below budget/2^127 + epsilon",
+      "relationship": "Own closest relatives; the kinship is disclosed rather than hidden. PR #4860 assumes verification ignores the public key and concludes a cost/failure inequality; here verification is unrestricted and the conclusion prices the two-run collision probability. PR #4540 bounds individual secret-key atoms; the first witness here satisfies that bound with every atom exactly 1/2^128 while colliding with probability 1 through a constant public key, so the present bound does not follow from key guessing. The self-key adversary, presampling discard and joint-draw patterns are adapted from the author's own earlier proofs."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4500 (merged): OptimalOTS multi-user strong unforgeability and public-key collisions in one random oracle; PR #5843 (merged): zero-cost key generation necessity with a failure + budget/2^127 bound; PR #4464 and PR #4674 (merged): exact IID collision sum, birthday bound and epsilon necessity for pinned VCVio sampleIID",
+      "relationship": "Closest headline neighbours, disclosed explicitly. PR #4500 is OptimalOTS-specific multi-user unforgeability with public-key collisions; this statement is for a generic pinned Scheme, includes the secret-key half, and is a necessity direction from Secure to small two-run collision. PR #5843 prices keygen cost and oracle queries, not collision probability. PR #4464/#4674 treat generic IID sampling collision sums with no Scheme, Secure or keygen, and the shared-cache two-run event here is not an IID collision sum. Cited from title/metadata only; their bodies and proofs were not read. A keyword scan on 2026-12-31 over 6009 PR titles (keygen collision, secret key collision, self-key, two-run keygen, birthday/entropy combinations) found no exact competitor title; private drafts are invisible to such scans."
+    }
+  ],
+  "research_direction": "OptimalOTS key generation: two-run shared-cache collision necessity, self-key forgery pricing, sharp failure term",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/tree/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c",
+        "title": "OptimalOTS pinned Model and OracleAlgorithm definitions",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Pinned upstream Scheme, Adversary, experiment, PublicKey, Message, Signature, probTrue, CostAtMost, Deterministic, hash and sampleBits definitions used directly in the root statement.",
+        "priority_evidence": "Pinned contract definitions only; no competitor proof or body was read or copied."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34",
+        "title": "VCVio pinned random-oracle presampling and EvalDist probability lemmas",
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "relationship": "Pinned QueryCache API, presampling discard-prefix lemma and EvalDist probability and measure lemmas used below the root theorem in the joint-draw, discard and exact uniform-sampling arguments.",
+        "priority_evidence": "Standard pinned library lemmas only; the collision pricing, rejection split and witnesses are in the submitted source."
+      }
+    ],
+    "discovery_basis": "Read the pinned Scheme and experiment definitions and asked what security forces on two key-generation runs in one shared cache. The self-key adversary turns a collision into a forgery unless its signing fails or correctness is violated, which prices the collision probability by the win probability plus epsilon at cost 2*kb + 2*sb + vb. A constant-public-key witness with uniform secret key separates the bound from secret-key guessing, a half-failing signer shows the epsilon term is sharp, and a uniform public-equals-secret key witness attains collision 1/2^128. A keyword competitor scan on 2026-12-31 over 6009 PR titles found no exact competitor title; a fresh scan and a brand-new statement_hash check are required before any submission, and private drafts are invisible to such scans."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keygen-two-run-collision-necessity.json",
+    "reproduce": "Run the trusted pnp check research/submissions/keygen-two-run-collision-necessity.json --lean with the post-quantum-signatures config and protocol-pinned tools; expect pass, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7088d6D01B15ba5C62529A20C9120E60c6ecfc5A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the two-run shared-cache keygen collision question in the pinned experiment definition, designed the self-key pricing argument with its public-key / secret-key rejection split, and the three delimiting witnesses (constant public key separation, half-failure sharpness, uniform small collision), wrote the Lean proof and bundle, and ran the VM compile and axiom checks. AI assistance was used for proof search, drafting and checking; the named wallet signs and submits."
+  },
+  "limitations": "The root binds the collision probability once as a centre function pinned to the two-run program; every clause is then stated through that centre, with no clause dropped. The general bound needs Correct and the signing-failure allowance: without Correct a hash-padded always-rejecting verifier is Secure with collision 1, and without the failure bound an always-failing signer is vacuously correct and Secure with collision 1, so both hypotheses are necessary and the quantitative form is essential. The three witness schemes are degenerate: empty or one-bit signatures and constant or uniform keys, so sharpness concerns the collision scale and the epsilon term only, and the uniform witness is not claimed Secure. The classical key-collision observation is prior art; novelty is claimed only for the exact pinned-definition statement with its separation and sharpness witnesses. The author's own public-key binding PR #4860 and secret-key guessing PR #4540 are the closest relatives and a follow-on reading is possible; the hypotheses, conclusion and separation witness differ as disclosed in prior art. Neighbour distinctness rests on a 2026-12-31 keyword title/metadata scan over 6009 PR titles, not on reading competitor proofs; private drafts are invisible."
+}
