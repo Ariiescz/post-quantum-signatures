@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Automorphism invariance frontier for OptimalOTS DAG schemes: symmetry transport of cuts, costs and schemes, sharp root/length necessity (formal)",
+  "claim": "For the pinned OptimalOTS.Dag.Graph/Scheme (OptimalOTS@8b140a99), call a node permutation pi an automorphism when it fixes the root, preserves the parent relation (pi b in parents (pi a) iff b in parents a), node lengths, node costs and source-hood. (1) Visited and evaluated sets transport exactly: Visited (A.image pi) (pi v) iff Visited A v, and evaluated (A.image pi) = (evaluated A).image pi. (2) Revealed bits and reconstruction cost are invariant. (3) Sharpness: visited-invariance for all cuts forces pi to fix the root, and reveal-invariance for all cuts forces length preservation at every node. (4) The root/parent/length/cost conditions are closed under composition and inverse; a pi-invariant cut has pi-invariant evaluated set, permuted by pi and its inverse. (5) Any Scheme transports along pi to a companion scheme on the same graph with image disclosure sets, verifyCost unchanged at every index, revealed bits and reconstruction cost unchanged at every index, all Scheme fields discharged. Cuts in one automorphism orbit are indistinguishable to the verifier. No parameter tuple is claimed and no FORS predicate is used.",
+  "novelty": "Searched 2026-12-30, local merged tree (1880 submissions): no OptimalOTS automorphism, symmetry, relabelling or orbit-invariance submission for Dag.Graph/Scheme. GitHub PR search same day: 'optimalots automorphism' 0, 'optimalots symmetry' 0, 'dag automorphism invariance' 0, 'optimalots permutation invariance' 0, slug search 0; slug absent from upstream research (contents API 404). Disclosure-dominator values one extra disclosure, essential-cut prunes redundant nodes, cut-price scalarises at a price; none transports cuts or schemes along graph symmetries or proves the root/length hypotheses necessary. Repeat fresh duplicate search immediately before submit.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged optimalots-dag-disclosure-dominator-frontier",
+      "relationship": "Exact marginal value of one extra disclosure; here exact transport of every cut and scheme along a graph automorphism, a symmetry statement, not a marginal-value one."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged optimalots-dag-essential-cut-core-frontier",
+      "relationship": "Pruning a cut to its essential core at equal work; here orbit invariance: symmetric cuts have identical revealed bits and verifier work, with group closure and sharpness."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged optimalots-cut-price-frontier",
+      "relationship": "Scalarised optimisation over legal cuts at a bit price; here the symmetry group of the disclosure contract itself, no price and no optimisation."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged dag-disclosure-exact",
+      "relationship": "Antitonicity and exact revealBits tradeoff for A subset B; here invariance under root/parent/length/cost/source-preserving permutations."
+    }
+  ],
+  "research_direction": "OptimalOTS DAG automorphism invariance frontier: symmetry transport of cuts, costs and schemes with sharp root/length necessity",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99/formal/OptimalOTS/Dag.lean",
+        "title": "The DAG signature contract (OptimalOTS.Dag)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned Graph/Visited/evaluated/revealBits/reconstructCost/nodeCost/Scheme/verifyCost quantified over; no proof taken from it.",
+        "priority_evidence": "OptimalOTS@8b140a99 is the pin named in merged track submissions at search time 2026-12-30 (Lean 4.36.0)."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99/formal/OptimalOTS/Model.lean",
+        "title": "OptimalOTS model constants and query cost",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned maxSignatureBits used in the transported-scheme reveal bound.",
+        "priority_evidence": "Same OptimalOTS@8b140a99 pin as the Dag contract."
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-30 local merged tree (1880) and GitHub PRs (no rival; see novelty). Proof: Visited induction along the permutation, inverse transport for the iff, Finset image-sum invariance, univ/singleton cuts for sharpness, companion Scheme discharging every field."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-dag-automorphism-invariance-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/optimalots-dag-automorphism-invariance-frontier.json --lean, or the hosted preflight on the PR for the 6-checker verification."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65ba277cC12aE05035f28F285C969714f00c6474",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Statement selection, Lean proof, duplicate search and packaging by the contributor agent for this wallet; no other contributor work claimed."
+  },
+  "limitations": "Symmetry transport only: no forgery/security bound, no claim that a given graph has nontrivial automorphisms, and necessity is proved for the root and length hypotheses, not for parent/cost/source preservation at unreachable nodes."
+}
