@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio XDH exact frontier: the zero-check adversary accepts the real and random experiments equally often iff the first-source generator is zero",
+  "claim": "Over the pinned VCVio external Diffie-Hellman experiments (VCVio@de1c84d6, module VCVio.CryptoFoundations.HardnessAssumptions.XDH), the selected theorem Contribution.xdh_zeroCheck_real_eq_random_iff_generator_eq_zero gives the exact collapse frontier for the zero-check adversary, which accepts exactly when the fourth first-source element T it receives is zero. Fix a finite field F, first and second source groups G1 and G2 with G1 an F-module, and generators g1 and g2. The adversary accepts XDH.realExperiment with the same probability as XDH.randomExperiment if and only if g1 = 0. For a nonzero generator the real acceptance probability is (2|F|-1)/|F|^2, since (a*b) • g1 = 0 exactly when a = 0 or b = 0, while the random acceptance probability is 1/|F|, since c • g1 = 0 exactly when c = 0; these differ for every field. For g1 = 0 both experiments always present T = 0 and acceptance is certain in both. No hypothesis on g2 or on any pairing is used. The pinned module defines the two experiments and proves no theorem about them.",
+  "novelty": "Searched on 2026-12-30 GitHub PR titles and bodies in MuncleUscles/post-quantum-signatures: XDH.realExperiment, XDH.randomExperiment, XDH.advantage, the theorem name, the slug and external-diffie-hellman have zero hits; XDH alone has one neighbouring closed claim (#5121, SXDH perfect distinguisher on each side iff that side's generator condition), which treats the symmetric two-sided SXDH game and perfect distinguishing, not equality of real and random acceptance for a zero-check adversary in the one-sided XDH experiments. The live bricks index (generated 2026-12-30T10:19:31Z) contains XDH, realExperiment and randomExperiment zero times; the local ledger of research slugs has no xdh slug. Neighbouring exact-frontier claims treat different games: t-SDH constant adversary (#5900 in flight), one-way function advantage, trapdoor permutation advantage and Co-CDH. None states when the pinned XDH real and random experiments collapse for the zero-check adversary, characterised exactly by a zero first-source generator with the exact acceptance probabilities (2|F|-1)/|F|^2 versus 1/|F| for a nonzero generator.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/HardnessAssumptions/XDH.lean",
+      "relationship": "Pinned upstream module: defines XDH.Adversary, XDH.realExperiment, XDH.randomExperiment and XDH.advantage. It proves no theorem about the experiments."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5121",
+      "relationship": "Closed neighbouring SXDH exact frontier for perfect distinguishers on each side. Symmetric two-sided game and perfect distinguishing; no XDH zero-check real-versus-random acceptance equality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5900",
+      "relationship": "In-flight neighbouring t-SDH constant-adversary exact frontier. Different assumption and game; no XDH experiment."
+    }
+  ],
+  "research_direction": "Exact collapse frontier of the pinned VCVio XDH real and random experiments for the zero-check adversary via zero first-source generator",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/HardnessAssumptions/XDH.lean",
+        "title": "VCVio external Diffie-Hellman pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned specification; the root theorem is stated directly over its XDH.realExperiment, XDH.randomExperiment and XDH.Adversary declarations, imported in the artifact.",
+        "priority_evidence": "Pinned commit de1c84d6 predates this submission; track policy read on 2026-12-30."
+      }
+    ],
+    "discovery_basis": "Audited on 2026-12-30: GitHub PR title+body search XDH.realExperiment, XDH.randomExperiment, XDH.advantage, theorem name, slug and external-diffie-hellman total 0, XDH only neighbouring closed SXDH #5121; live bricks index generated 2026-12-30T10:19:31Z with XDH, realExperiment and randomExperiment zero occurrences; local ledger with no xdh slug. Neighbouring SXDH and t-SDH claims are distinguished in the novelty field."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xdh-zero-check-real-random-collapse-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/xdh-zero-check-real-random-collapse-exact-frontier.json --lean with the track-pinned tools (Policy v7). Selected theorem Contribution.xdh_zeroCheck_real_eq_random_iff_generator_eq_zero, imports [VCVio.CryptoFoundations.HardnessAssumptions.XDH, VCVio.OracleComp.Constructions.SampleableType.Measure]. Local Lean 4.36.0 lean --trust=0 exit 0 against the pinned VCVio modules; axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x668de695b5C5fD5646D1Bb3b51362217Fd2C94e7",
+    "contributions": "Chose the target after the three-way dedup search, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope: an exact iff for equality of real and random acceptance probabilities of the zero-check adversary in the pinned XDH experiments, characterised by a zero first-source generator, with exact probabilities (2|F|-1)/|F|^2 and 1/|F| for a nonzero generator; it does not bound arbitrary XDH adversaries or the XDH advantage. Merit risk is medium-high, disclosed: degenerate-generator collapse frontiers appear in the neighbouring SXDH perfect-distinguisher claim (#5121) and exact-probability frontiers for degenerate adversaries in neighbouring t-SDH, one-way and trapdoor-permutation claims, although the pinned XDH experiments themselves have no prior claim."
+}
