@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "List.mapM query budget exact frontier: sum budget least and recovers element budgets under attainment, tradeoff sharp",
+  "claim": "One theorem, Contribution.listMapM_queryBudget_exact_frontier, over the pinned VCVio query-tracking Iter module. For every finite oracle index type with inhabited responses, every family f of oracle computations, every per-element budget k and every list xs such that each element attains its budget on some counting-oracle path (a support point of countingOracle.simulate (f x) 0 whose total query count is exactly k x): (1) the iterated computation xs.mapM f has total query budget (xs.map k).sum if and only if every element f x has total query budget k x, so under attainment the sum budget recovers each element budget; (2) the sum budget is least possible: every total query budget m of xs.mapM f satisfies (xs.map k).sum <= m. Sharpness: attainment cannot be dropped, witnessed concretely by a two-query head computation and a query-free tail over a one-point oracle spec: [true,false].mapM f meets the sum budget 2 = 1 + 1 although the head alone does not meet budget 1 and the tail meets budget 0. This is the exact budget frontier for iterating signing-oracle calls over a list of messages: element budgets compose additively with no slack exactly when each element can attain its share, and without attainment budget can trade off between elements.",
+  "novelty": "Upstream VCVio QueryTracking/Iter proves the forward sum bounds isTotalQueryBound_listMapM and isQueryBoundP_listMapM and, for the fixed-body replicate case, exact iff characterizations; its header explicitly says that for the variable-body case (List.mapM / List.foldlM) only the forward direction is available. It nowhere states that under per-element attainment the sum budget recovers each element budget, that the sum budget is the least possible total budget, or that attainment is sharp via a budget-tradeoff witness. GitHub search on the track returned 0 hits for isTotalQueryBound_listMapM, listMapM and QueryTracking.Iter.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/Iter.lean",
+      "relationship": "Proves forward sum bounds for List.mapM and exact iff bounds only for fixed-body replicate; the variable-body converse, leastness and tradeoff sharpness are the gaps closed here."
+    }
+  ],
+  "research_direction": "Exact query-budget frontier for iterated signing-oracle calls via List.mapM in pinned VCVio.",
+  "provenance": {
+    "discovery_basis": "Read pinned VCVio OracleComp/QueryTracking/Iter at Policy v7 pin de1c84d6 (VCVio prefix in post-quantum-signatures-config/.open-math/open-policy.json libraries; module is in the VCVio umbrella import list VCVio.lean line 512): header states variable-body List.mapM/List.foldlM has only the forward direction, while fixed-body replicate has iff characterizations. GitHub PR search on MuncleUscles/post-quantum-signatures (2026-12-30, connector API): isTotalQueryBound_listMapM 0 hits, listMapM 0, QueryTracking.Iter 0. Neighbouring families checked and avoided as occupied/saturated: CommitmentScheme/hidingAdvantage/PerfectlyHiding (merged #4279), HashCommitment binding (open #4315), Wire CanonicalEncoding (merged #4565/#5539), HashChain first-merge (merged #2667), MerkleDamgard collisionFinder/encodeLen (5 closed), drawUntil support exact (#3632), ExactQueryCount (#3419), UniversalHash (open #5334), owfAdvantage (open #5816), HashAndSign (open #5799), simChalUniformGivenCommit (open #5301), birthday/LogHasCollision (open), Merkle halfPreimages (merged #3141); plus the instructed avoid-list (conditional-branch mixture, applicative-discard, uniformity/identifiability, entropy-smoothing, gamma-spread, hash-and-mac, salted-merkle, XMSS/OTS census, leaf counter, L-tree). Local proofs/spec slugs: no listmapm entry. Limits: search-API title/body matching, not every PR body read in full. Before signing, re-measure estStmt with the current pnp tools and confirm the imported module is in the pinned verifier bundle.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 is the Policy v7 VCVio revision; upstream Iter proves forward List.mapM sum bounds but not the attainment converse, leastness or tradeoff sharpness.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/Iter.lean",
+        "relationship": "Query-bound iteration laws used in the statement; exact List.mapM budget frontier proved here.",
+        "title": "VCVio.OracleComp.QueryTracking.Iter at the pinned Policy v7 commit"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/listmapm-query-budget-tradeoff-exact-frontier.json",
+    "reproduce": "Verified locally on 2026-12-30 with Lean 4.36.0 and VCVio at de1c84d6a948a3f7f6b379d94dd4358904188b34: in ethlib-root, lake env lean --trust=0 on proofs/listmapm-query-budget-tradeoff-exact-frontier.lean exited 0, and #print axioms Contribution.listMapM_queryBudget_exact_frontier reports exactly [propext, Classical.choice, Quot.sound]. pnp check (PNP_TOOLS=pnp-tools-da044c0f-git, scratch init+format+check) syntax-pass, estStmt 3,760, no warnings; re-measure before signing and confirm the imported module is in the pinned verifier bundle."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I read the pinned VCVio QueryTracking/Iter module, whose own header states that for the variable-body case (List.mapM / List.foldlM) only the forward direction is available, and checked the track for competing work (see provenance). I proved the missing exact frontier: counting-oracle paths compose under bind, attaining element paths combine into an attaining path for the whole list (giving leastness of the sum budget), the residual-budget lemma plus the attaining tail recovers the head budget and induction recovers every element budget, and a concrete two-query/free pair shows the attainment hypothesis is sharp because budgets trade off between elements."
+  },
+  "limitations": "The recovery and leastness statements assume each listed element attains its budget k x on some counting-oracle path and that oracle responses are inhabited; without attainment only the forward sum bound holds, as the tradeoff witness shows. The statement is about total query count (IsTotalQueryBound), not per-index or predicate-filtered budgets, and it does not characterize the least budget when element budgets are not attained."
+}
