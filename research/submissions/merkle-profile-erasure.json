@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Sharp erasure threshold for preserving EthLib committee helper profiles",
+  "claim": "In a perfect binary committee of height h=a+b, let 2^a ≤ k < 2^(a+1) and k ≤ 2^h. After any fewer than 2^b signer exclusions, every increasing k-signer selection has a replacement avoiding the exclusions with exactly the same multiset of EthLib Merkle.helpers levels. This preserves the number of helper digests at each level. Some 2^b exclusions prevent such a replacement. When k=2^a and exactly 2^b positions are excluded, a given selection can be replaced iff its helper levels and those of the excluded set share at least one level.",
+  "novelty": "Failure of both child matchings forces one child to be blocked against both opposite children. Separate dyadic size bounds allow replacement even above the product threshold from averaging. At product equality, tightness forces an empty sibling on one side and two occupied children on the other. Recursing gives disjoint helper supports. Conversely, a disjoint replacement forces a common helper level, ruling out even unrelated realizations of the blocked profile.",
+  "limitations": "Counts whole helper digests by level. Replacement permits different leaf indices and helper positions. Loss of a level multiset need not imply loss of its scalar length. No participation distribution or actual runtime claim. (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) = (N/A, N/A, N/A, N/A, N/A).",
+  "research_direction": "Target 3.2 shared committee Merkle witness savings across quorum sizes.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5810",
+      "relationship": "Our responder-pool theorem transfers affordable quorums with possible strict cost decrease."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1194",
+      "relationship": "Undominated profiles for minimum cost on roster trees."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1620",
+      "relationship": "Unrestricted support of scalar helper counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2338",
+      "relationship": "Aggregate cost over all fixed-size selections."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5813",
+      "relationship": "Our conditional extension gaps. Reused mask, range, sublist and native permutation proof through our local stack-intervals work."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5802",
+      "relationship": "Our earlier child filtering and occupancy accounting."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1511.04837",
+      "relationship": "Fan, Fan and Shi on p-homogeneous trees and translational tiling. Related equality geometry. The proof here uses recursive child matchings."
+    }
+  ],
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Merkle/Multiproof.lean",
+        "title": "EthLib Merkle multiproofs",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Actual helper-level multisets for increasing leaf-index lists.",
+        "priority_evidence": "Policy v7 pinned EthLib source."
+      }
+    ],
+    "discovery_basis": "Asked when all witness profiles survive arbitrary exclusions. Compared averaging with a recursive match of the two child orientations, then examined equality and the converse for every realization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-profile-erasure.json",
+    "reproduce": "Verify Erasure.result with the pinned Policy v7 Signatures verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin with Codex assistance. Dyadic avoidance threshold, equality characterization, sharp construction and Lean proof."
+  }
+}
