@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "algorithm",
+  "title": "Exact worst-case uncached EthLib Merkle witness volume from signer frequencies",
+  "claim": "For any perfect committee tree, n rounds, fixed set of missing positions and frequencies f(i) at most n, a three-integer subtree recurrence computes the attained maximum number of missing native Merkle.helpers entries summed across the rounds. Every active-round mask with count between start and cap realizes the maximum with strictly increasing signer lists. No roster exceeds cap active rounds. Each round below start costs at least one entry of the maximum.",
+  "novelty": "The two child occupancies compete for the same active rounds. Their loss bounds absorb any apparent gain from reducing a child below its maximizing interval. The one-sided charge saturates at the opposite capacity, while two paid sides force full parent occupancy. Splitting an arbitrary parent mask realizes both child optima simultaneously.",
+  "limitations": "Fixed cache with binary per-position misses and no updates. Empty rounds permitted. No fixed per-round threshold, distributional independence, cache placement, runtime or security claim. Volume counts helper digests only.",
+  "research_direction": "Signature committee Merkle witness volume under shared sibling deduplication.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2676",
+      "relationship": "Expected helper overlap under independent Bernoulli participation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2678",
+      "relationship": "Weighted single-set helper optimization and greedy loss."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4978",
+      "relationship": "Tuple averages for multiproof helper counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5008",
+      "relationship": "Ordered packet selection under joint resource limits."
+    }
+  ],
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Merkle/Multiproof.lean",
+        "title": "EthLib Merkle multiproofs",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "The volume uses the native sorted helper positions.",
+        "priority_evidence": "Policy v7 pinned EthLib source."
+      }
+    ],
+    "discovery_basis": "Derived a first maximizing occupancy and a unit loss invariant for optimizing all integral correlations of the leaf participation counts."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-correlated-helper-volume.json",
+    "reproduce": "Check Volume.result using the pinned Policy v7 Signatures verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin with Codex assistance. Derived the three-scalar recurrence, mask realization and Lean proof against EthLib."
+  }
+}
