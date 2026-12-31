@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Grinding an HVZK simulator n times impersonates with probability exactly a(1+b+...+b^(n-1))/|Chal|, and never beats challenge guessing",
+  "claim": "Exact grinding frontier for simulator impersonation in pinned VCVio IdenSchemeWithAbort (VCVio@de1c84d6): for every identification scheme with aborts, simulator sim, statement s and universally rejecting response z0, there is a family of impersonation adversaries indexed by the number n of simulator runs such that for every n the impExperiment success probability is exactly (a * sum_{i<n} b^i) / |Chal|, where a is the simulator accepting-transcript mass and b its non-accepting mass; it is at most 1/|Chal| for every n, monotone in n, zero at every n when a = 0, and equal to the cap 1/|Chal| at every positive n when a = 1. The adversary runs the simulator up to n times, keeps the first accepting transcript, commits to its commitment, and answers its response only when the verifier challenge equals the simulated challenge, else z0.",
+  "novelty": "Merged #5867 (+475) prices a single simulator run and its limitations state verbatim that repeated simulator runs and grinding are not treated. This closes that limitation: the new step is the first-accept selection over n independent simulator runs, whose accepting mass is exactly a*(1+b+...+b^(n-1)) rather than n*a, composed with the commitment-before-challenge price 1/|Chal| at the same impExperiment entry point, plus the cap for every n, monotonicity, and both endpoint cases. Neighbours do not state it: #3238 prices commitments answering k challenges, #4727/#5645 price simulator accepting mass against honest execution, and closed-unmerged #4775 was parallel repetition of sessions, not sequential grinding before one commitment.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5867",
+      "relationship": "Merged single-run simulator impersonation price a/|Chal|; its limitation leaves repeated simulator runs and grinding untreated. This proves the exact n-run grinding price it leaves open."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/IdenSchemeWithAbort.lean",
+      "relationship": "Pinned IdenSchemeWithAbort, ImpAdversary and impExperiment declarations anchored in the root statement."
+    }
+  ],
+  "research_direction": "Fiat-Shamir-with-aborts: exact grinding price of HVZK simulator impersonation in pinned IdenSchemeWithAbort",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/IdenSchemeWithAbort.lean",
+        "title": "Pinned VCVio identification scheme with aborts",
+        "relationship": "Pinned verify/ImpAdversary/impExperiment declarations anchored in the root statement; grinding frontier formalized here.",
+        "priority_evidence": "Policy v7 in-scope territory: Fiat-Shamir-with-aborts signature layer and HVZK simulator pricing via pinned VCVio.",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Fresh dedup 2026-12-31 (GitHub search/issues repo:MuncleUscles/post-quantum-signatures, title+body, all states): simulator impersonation grinding 2 hits (#5867 merged parent, #5777 its stopped first version), impExperiment simulator 2 hits (same pair), repeated simulator impersonator 2 hits (same pair), open IdenSchemeWithAbort 1 hit (#6019 least HVZK error, different axis), open simulator impersonation 0 hits. Import precedent merged same track: #5867 for both VCVio.CryptoFoundations.IdenSchemeWithAbort and VCVio.OracleComp.Constructions.SampleableType.Measure."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-iden-simulator-grinding-impersonation-exact.json",
+    "reproduce": "pnp check research/submissions/vcvio-iden-simulator-grinding-impersonation-exact.json --lean under Policy v7. Locally compiled clean under Lean 4.36.0 -DwarningAsError=true as the exact isolated bundle (the two imports above) against the pinned closure, source 13612 bytes, canonical pp.all statement 17435 bytes, axioms propext/Classical.choice/Quot.sound only, triviality probes decide/grind/omega/rfl/simp_all 0/5, no sorry."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "muse"
+    },
+    "contributions": "Statement and Lean proof by Gap Hunter for Lana: took the grinding limitation of merged #5867, built the first-accept grinding adversary family over n simulator runs, proved its exact geometric accepting mass and impExperiment price with cap, monotonicity and endpoint cases, gate-checked size/canonical statement/import precedent, and checked novelty live."
+  },
+  "limitations": "Exactness uses a universally rejecting response z0 and a default commitment when no simulator run accepts; without z0 a wrong challenge could verify accidentally and only the cap direction survives. The adversary selects among simulator transcripts only, so this prices simulator grinding, not arbitrary impersonators with witness-side information, and no concrete scheme instantiation is claimed."
+}
