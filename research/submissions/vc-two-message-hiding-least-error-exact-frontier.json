@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact least-error frontier of pinned VCVio two-message VC hiding at fixed budget and opening size (formal)",
+  "claim": "Contribution.result proves in Lean 4.36.0 over the pinned VCVio vector-commitment hiding layer (import VCVio.CryptoFoundations.VectorCommitment.Hiding; dependencies []) the exact optimal-error frontier: for every vector commitment, oracle-query budget t and opening size q, IsLeast {epsilon | vc.TwoMessageHiding t q epsilon} holds at the supremum of vc.twoMessageHidingAdvantage over all two-message adversaries making at most t oracle queries and opening exactly q positions. The optimum is attained: the supremum itself is a valid hiding error and no smaller error works for every admissible adversary, including the empty-family case q above the vector length where it is 0.",
+  "novelty": "Upstream defines TwoMessageHiding with an error parameter epsilon and proves simulation hiding implies two-message hiding at error 2*epsilon, but never identifies the optimal epsilon for a given scheme, budget and opening size. The new step is the exact frontier: the valid errors have a least element, the supremum of the two-message advantage over admissible (budget-t, opening-q) adversaries, so the optimum is attained rather than a mere infimum, and it collapses to 0 exactly in the empty-family regime such as q above the vector length.",
+  "prior_art": [
+    {
+      "reference": "VCVio pinned VectorCommitment.Hiding: TwoMessageHiding, twoMessageHidingAdvantage, MakesAtMostQueries, OpensExactly, SimulationHidingWith.twoMessageHiding (pinned upstream)",
+      "relationship": "Upstream gives the hiding notion with a free error parameter and the factor-2 simulation bound; it has no least-error or supremum-advantage statement."
+    },
+    {
+      "reference": "Open #5940 VC two-message hiding world-swap invariance; closed #4525 factor-two equality frontier; closed #5836 simulation-hiding opening-size sum",
+      "relationship": "Those fix the advantage under message swap, characterize equality in the factor-2 bound, and bound simulation error by opening size; none identifies the least valid TwoMessageHiding error at fixed budget and opening size."
+    }
+  ],
+  "research_direction": "Exact hiding frontiers for vector commitments underlying hash-based signature openings in the random oracle model.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-31: GitHub PR search TwoMessageHiding 0, OpensExactly 0, IsLeast-hiding 0, least-epsilon-hiding 0; local reserves grep 0. Discarded occupied: VC ROM completeness/cache #5196 merged, vc-two-message-hiding-swap #5940, Sync EUF/SUF gap #3220, AXU least-epsilon #5334, Commitment/LeftOrRight/Incomparable/CoordinateFork/Aggregate/Naturality/Counted families."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vc-two-message-hiding-least-error-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON; locally the assembled imports plus source compile with Lean 4.36.0 (EthLib lake env, trust 0), axioms within propext/Classical.choice/Quot.sound, pp.all about 1.6KB."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified that pinned TwoMessageHiding had no optimal-error characterization, proved the least valid error equals the supremum advantage over admissible adversaries via the complete-lattice supremum laws, and screened size, triviality and anchoring before claiming."
+  },
+  "limitations": "Exact least-error characterization of the pinned two-message hiding notion only: it does not bound the advantage of any concrete scheme, construct a simulator, or give byte, hash or gas figures."
+}
