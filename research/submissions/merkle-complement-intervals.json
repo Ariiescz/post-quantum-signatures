@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "No gaps in EthLib witness sizes at fixed complementary helper levels",
+  "claim": "Take any two increasing k-signer subsets of a perfect height-h committee, with 0 < k < 2^h. Suppose their complements have the same number of EthLib Merkle.helpers at each level. Every integer between the two original helper counts is attained by a k-signer subset with exactly that same complementary helper-level multiset. Thus shared sibling savings against k separate height-h paths also interpolate in whole digest units.",
+  "novelty": "Compare mixed subtree counts level by level. A deficit forces a mixed node with two occupied children. If there is no helper at its height the deficit propagates upward until a matching helper exists. Redistribute the two children across the fork and the empty subtree. This replaces one helper by two smaller ones while preserving every opposite level count. Iteration works within the prescribed complementary profile.",
+  "limitations": "Perfect binary committees. Helper counts measure whole digests. Signer positions may change. Neither complement positions nor simultaneous transmission are prescribed. No scheduling, runtime or security claim.",
+  "research_direction": "Target 3.2 exact shared sibling savings. Partition all k-signer inputs by the native helper-level multiset of their complements.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/143",
+      "relationship": "Shared sibling counts and occupancy accounting."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1168",
+      "relationship": "Split convolution for unconditional size distributions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1620",
+      "relationship": "Unrestricted support interpolation using extreme and balanced splits."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5813",
+      "relationship": "Our earlier spacing theorem fixes mandatory signers. Reuse our mask, range and native helper permutation arguments via our unpublished Stack Intervals proof. That work uses a traversal budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5764",
+      "relationship": "Recovery from helper positions, which contain more information than level counts."
+    }
+  ],
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Merkle/Multiproof.lean",
+        "title": "EthLib Merkle multiproofs",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Actual EthLib helper lists on both signer sets and their complements.",
+        "priority_evidence": "Policy v7 pinned EthLib source."
+      }
+    ],
+    "discovery_basis": "Studied the joint distribution of two complementary witness sizes. Derived the mixed subtree exchange to preserve a whole level profile. Ramabaja and Avdullahu, Compact Merkle Multiproofs (arXiv:2002.07648), address encoding."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-complement-intervals.json",
+    "reproduce": "Verify Opposite.result with the pinned Policy v7 Signatures verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin with Codex assistance. Mixed subtree exchange, conditional spectrum, native transfer and Lean proof."
+  }
+}
