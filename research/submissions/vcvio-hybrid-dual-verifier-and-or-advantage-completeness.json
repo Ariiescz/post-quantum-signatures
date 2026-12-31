@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Hybrid dual-verifier AND/OR EUF-CMA advantage identity and AND completeness price for pinned VCVio SignatureAlg",
+  "claim": "For a pinned VCVio SignatureAlg scheme s in the plain ProbComp model with two verifiers u and w, let AND be s.withVerify of the verifier that runs u then w and accepts iff both accept, and OR be s.withVerify of the verifier that runs u then w and accepts iff either accepts. For every EUF-CMA adversary a, unforgeableAdvantage probComp of AND plus unforgeableAdvantage probComp of OR equals unforgeableAdvantage probComp of s.withVerify u plus unforgeableAdvantage probComp of s.withVerify w, exactly. Moreover, if s.withVerify u is Complete probComp delta1 and s.withVerify w is Complete probComp delta2, then the AND scheme is Complete probComp (delta1+delta2).",
+  "novelty": "Upstream SignatureAlg defines withVerify, unforgeableAdvantage and Complete but states no dual-verifier combiner law. The nearest org work, closed #1581, is a set-level forgery-set taxonomy (AND as intersection, OR as union of forgery sets) whose verification failed; it has no pinned VCVio game advantage identity and no completeness pricing. Here the same adversary's exact EUF-CMA advantages satisfy Adv_AND + Adv_OR = Adv_u + Adv_w in the pinned game, so the OR fallback premium over either single verifier is exactly the other verifier's advantage minus the AND advantage, and AND completeness error adds. Single-verifier completeness antitone/least-error (#3359, merit-rejected) and map completeness transport (#5814, merit-rejected) do not state this dual-verifier quantitative law.",
+  "prior_art": [
+    {
+      "reference": "VCVio CryptoFoundations/SignatureAlg.lean at pinned VCVio de1c84d6 (SignatureAlg.withVerify, unforgeableAdvantage, unforgeableExperiment, Complete, ProbCompRuntime.probComp)",
+      "relationship": "Upstream defines verifier replacement, the EUF-CMA game advantage and completeness error, but states no AND/OR dual-verifier combiner identity and no AND completeness error sum."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged #2781 SUF/same-message transport through oracle interpretation, importing VCVio.CryptoFoundations.SignatureAlg",
+      "relationship": "Rule-53 olean evidence for the exact import; its statement is same-message SUF transport, not a dual-verifier AND/OR advantage identity or completeness price."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed #1581 exact hybrid AND/OR combiner frontier (AND forgery intersection, OR union, negotiation collapse)",
+      "relationship": "Nearest family member: set-level forgery-set taxonomy for arbitrary verifier policies; verification stopped with proof/bundle check failure before merit review. It does not state the pinned VCVio unforgeableAdvantage identity for a fixed adversary or AND completeness pricing."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed #3359 verifier-acceptance completeness antitone/least-error and #5814 SignatureAlg.map completeness transport, both merit-rejected 0 points",
+      "relationship": "Single-verifier completeness monotonicity/least error and monad-map completeness transport; neither combines two verifiers on one transcript nor relates completeness to the EUF-CMA advantage identity."
+    }
+  ],
+  "research_direction": "Hybrid classical+PQ signature verification: exact EUF-CMA advantage accounting and completeness pricing for AND/OR dual-verifier combiners in pinned VCVio games",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 2026-12-31 org:MuncleUscles all tracks open+merged+closed (issue search, bodies matched, rate 29 down to 18, no rate limiting): slug vcvio-hybrid-dual-verifier-and-or-advantage-completeness total=0; hybrid AND OR combiner quantitative advantage total=0; withVerify unforgeableAdvantage total=0; AND OR verifier advantage total=0; unforgeableAdvantage identity sum total=0; hybrid signature combiner forgery intersection union total=1 (#1581 set-level taxonomy, verification failed, no pinned-game advantage identity); withVerify Complete total=3 (#3920 verification failed, #3359 merit-rejected single-verifier completeness antitone/least-error, #5814 merit-rejected map completeness transport; none is a dual-verifier AND error sum); dual verifier completeness signature total=13 (leanXMSS/other tracks, no SignatureAlg dual-verifier law); hybrid verifier completeness advantage total=1 (merged pq-theory #576, unrelated); SignatureAlg total=90 and unforgeableAdvantage total=31 screened, nearest open #5903/#5937/#5945/#5952 are MAC conversion, freshness-drop, least-error and aggregate families, none dual-verifier AND/OR. No org PR claims the pinned-game AND/OR advantage identity with AND completeness price."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-hybrid-dual-verifier-and-or-advantage-completeness.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-hybrid-dual-verifier-and-or-advantage-completeness.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact quantitative AND/OR dual-verifier combiner law for pinned VCVio SignatureAlg EUF-CMA games: AND advantage plus OR advantage equals the sum of the two single-verifier advantages for the same adversary, and AND completeness error is at most the sum of the two single-verifier completeness errors. AI-assisted (Muse)."
+  },
+  "limitations": "Plain-model ProbComp specialization: the scheme and both verifiers run in ProbComp and advantages are measured by ProbCompRuntime.probComp, while the adversary still has the signing oracle; no ambient random-oracle oracle in the scheme or verifiers, and the identity is not claimed for an arbitrary ProbCompRuntime whose observation need not preserve bind. Both verifiers are run on the same keygen/signing-oracle transcript and the same candidate forgery; the completeness price is for AND acceptance only."
+}
