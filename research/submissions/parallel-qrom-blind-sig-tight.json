@@ -1,0 +1,98 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tight Parallel-QROM (MAXDEPTH) Straight-Line OM-EUF and Adaptive Blindness for Generic Post-Quantum Commit-and-Prove Blind Signatures",
+  "research_direction": "Two-port Parallel-QROM (MAXDEPTH) straight-line OM-EUF and adaptive blindness for generic post-quantum commit-and-prove blind signatures",
+  "claim": "Proves `ParallelQromBlindSigTight.result` (dependencies `[]`, 0 self-definitions in the statement, baseline-only over pinned `VCVio` and `QuantumFoundations`) for generic post-quantum Fischlin-style commit-and-prove blind signatures built from any base signature verifier `baseVerify : C -> Sig -> Bool`, commitment `Com : M -> R -> C` (instantiated in blindness via `H (inCom (m, r))`), `k`-special-sound `t`-fold parallel sigma protocol (`sigVer`, `aProver`, `zProver`, `simProver`), and injective domain-separated hash `H : X -> Y`, inside a live two-port stateful `QuantumRuntime` interleaving width-`w` parallel QROM queries (`inl w`) adaptively with sequential classical protocol queries (`inr q`).\n\n1. Perfect Completeness: For every `H`, message `m`, commitments `aV : Fin t -> A`, and accepting responses `resp`, `bVer H m (honSig H m aV resp)` holds.\n2. Tight Parallel-QROM (MAXDEPTH) Straight-Line OM-EUF Reduction: For any `d`-depth `Q`-point two-port parallel quantum procedure `prog` making at most `ell` classical base-signing queries and outputting `ell + 1` distinct messages with verifying blind signatures, there exists a zero-query straight-line compressed-oracle extractor `(B, rhoB, exB, exM1, exM2, exR1, exR2)` with `tr rhoB = tr rho` such that, for every `baseSign` and `H_0`, `Pr[OM-EUF] <= (sqrt(Pr[base-OM-EUF(B)] + Pr[Com-collision(B)]) + omErr(|Y|, d, Q, ell, mu, k, t) * sqrt(tr rho))^2`, where `omErr = sqrt(8 d Q mu (k - 1)^t / |Y|) + sqrt(32 Q^3 / |Y|) + sqrt(2 (ell + 1) mu (k - 1)^t / |Y|) + sqrt(2 (ell + 1) t / |Y|)`. Zero rewinding and zero exponential loss in `ell`.\n3. Tight Adaptive Parallel-QROM (MAXDEPTH) Signer-Side Blindness (`t >= 1`): Under `p_a1`-min-entropy commitments, `p_unopen`-min-entropy unopened responses, and `eps_hvzk`-statistical HVZK, for any `d`-depth `Q`-point procedure interacting with the two-phase left-or-right blindness oracle (`b in {false, true}`: commit phase returning `(H(inCom(m_b, r_0)), H(inCom(m_{1-b}, r_1)))` on `m_0 != m_1`, followed by honest unblinding), `|bAvg false - bAvg true| <= (8 sqrt(2 d Q p_a1) + 8 sqrt(d Q p_unopen) + 4 eps_hvzk + 8 sqrt(2 d Q / |R|) + 1 / |R|) * tr rho`.\n4. Concrete Ethereum Keccak-256 and SHA3-512 Margins: For `t = 256, k = 2, mu = 1, eps_hvzk = 0`, both `omErr^2 <= 2^-130` and `blErr <= 2^-130` (`< 2^-128`) whenever `2^256 <= |Y|, 2^330 <= |R|, d <= 2^20, Q <= 2^39, ell <= 2^20, p_a1, p_unopen <= 2^-330`; and both `<= 2^-259` (`< 2^-256`) for SHA3-512 (`2^512 <= |Y|, 2^650 <= |R|, d <= 2^40, Q <= 2^80, ell <= 2^40, p_a1, p_unopen <= 2^-650`).",
+  "novelty": "First machine-checked live two-port Parallel-QROM (`MAXDEPTH`) straight-line one-more existential security (`OM-EUF`) and adaptive signer-side blindness proof for generic post-quantum commit-and-prove blind signatures inside a live stateful `QuantumRuntime`, unifying compressed-oracle straight-line extraction (zero rewinding, zero exponential `ell` loss) with a 5-hop phase-O2H blindness hybrid and concrete Ethereum Keccak-256 (`<= 2^-130`) and SHA3-512 (`<= 2^-259`) margins in a single standalone zero-dependency theorem.\n\nClosest prior art: `#1225` treats one-time hash-based blind signatures without general `ell`-session OM-EUF or compressed-oracle extraction; `#2156` studies partially blind signatures without a live two-port Parallel-QROM `QuantumRuntime` or straight-line compressed-oracle extractor; `#4957`, `#5676`, and `#5756` prove Parallel-QROM security for non-blind hash-based signatures (`XMSS`/`SLH-DSA`/`leanXMSS`).\n\nNew proof steps: (1) Two-port stateful compressed-oracle engine (`B0b_CompEngine`) with unitary compression/uncompression over width-`w` parallel QROM queries interleaved with classical signing queries (`compileCompUncomp`, `avg_winPure_eq_comp`) and `Q^3 / |Y|` DB collision invariant (`no_new_coll_step`). (2) Straight-line `ell`-session OM-EUF reduction (`B1_BlindExtraction`) extracting `k`-special-sound witnesses from the final compressed DB (`extract_base_or_coll`) into a zero-query wrapper `B` with quotient-projected log `SLg`. (3) Five-hop adaptive Parallel-QROM blindness hybrid (`B2a_Blindness`) combining phase-O2H commitment hiding (`8 sqrt(2 d Q p_a1)`), unopened-branch hiding (`8 sqrt(d Q p_unopen)`), statistical HVZK (`4 eps_hvzk`), and salted commitment hiding (`8 sqrt(2 d Q / |R|) + 1 / |R|`) with quotient-projected log `BLg` and verified concrete Keccak-256/SHA3-512 margins.",
+  "prior_art": [
+    {
+      "reference": "Marc Fischlin (CRYPTO 2006): Round-Optimal Composable Blind Signatures in the Common Reference String Model",
+      "relationship": "Introduces the generic commit-and-prove blind signature paradigm (commit to message, obtain base signature on commitment, output non-interactive proof of knowledge). Formalized and proved tightly secure here in the live two-port Parallel-QROM (MAXDEPTH) model with straight-line compressed-oracle OM-EUF extraction and adaptive blindness."
+    },
+    {
+      "reference": "Shuichi Katsumata, Yi-Fu Lai, Jason T. LeGrow & Ling Qin (CRYPTO 2021 / ePrint 2021/450) & Rafael del Pino & Shuichi Katsumata (EUROCRYPT 2022 / ePrint 2022/083)",
+      "relationship": "Establish post-quantum blind signature constructions and QROM generic security frameworks. This PR gives the first machine-checked live two-port Parallel-QROM (MAXDEPTH) straight-line OM-EUF and adaptive blindness proof with explicit non-asymptotic bounds and concrete Keccak-256/SHA3-512 margins."
+    },
+    {
+      "reference": "Mark Zhandry (CRYPTO 2019 / ePrint 2018/1079): How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+      "relationship": "Introduces the compressed oracle technique for straight-line extraction in the QROM. Extended and formalized here inside a live two-port parallel-query stateful QuantumRuntime with interleaved classical signing queries."
+    },
+    {
+      "reference": "Ambainis, Hamburg & Unruh (CRYPTO 2019 / ePrint 2018/904) & Chung, Guo, Liu & Qian (FOCS 2020 / ePrint 2020/1305)",
+      "relationship": "Provide O2H and parallel-QROM (MAXDEPTH) depth-query tradeoff foundations; extended here to live two-port stateful QuantumRuntime programs for both straight-line compressed-oracle OM-EUF and 5-hop phase-O2H adaptive blindness."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #1225, #2156, #4957, #5676, and #5756",
+      "relationship": "Cover one-time/partially blind signatures (#1225, #2156) and non-blind Parallel-QROM hash-based signatures (#4957, #5676, #5756). This PR provides the end-to-end live two-port Parallel-QROM straight-line OM-EUF and adaptive blindness theorem for generic post-quantum commit-and-prove blind signatures."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6 & lean-crypto-foundations/QuantumFoundations@5ecbeec2",
+      "relationship": "Imported unchanged: quantum oracle runtime, Kraus decompositions, subinstruments, and query charge bounds."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2006/356",
+        "title": "Round-Optimal Composable Blind Signatures in the Common Reference String Model",
+        "authors": [
+          "Marc Fischlin"
+        ],
+        "relationship": "Introduces the generic commit-and-prove blind signature paradigm; formalized and proved here in the live two-port Parallel-QROM (MAXDEPTH) model.",
+        "priority_evidence": "CRYPTO 2006 / IACR ePrint 2006/356."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/1079",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Provides the compressed oracle technique; extended here to live two-port parallel QROM queries with interleaved classical signing queries for straight-line OM-EUF extraction.",
+        "priority_evidence": "CRYPTO 2019 / IACR ePrint 2018/1079."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2020/1305",
+        "title": "Tight Quantum Time-Space Tradeoffs for Function Inversion",
+        "authors": [
+          "Kai-Min Chung",
+          "Siyao Guo",
+          "Qipeng Liu",
+          "Luowen Qian"
+        ],
+        "relationship": "Provides parallel-QROM (MAXDEPTH) depth-query foundations; extended here alongside O2H (ePrint 2018/904) to straight-line OM-EUF and 5-hop adaptive blindness.",
+        "priority_evidence": "FOCS 2020 / IACR ePrint 2020/1305."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2021/450",
+        "title": "Post-Quantum Blind Signatures from Lattices and Standard Assumptions",
+        "authors": [
+          "Shuichi Katsumata",
+          "Yi-Fu Lai",
+          "Jason T. LeGrow",
+          "Ling Qin"
+        ],
+        "relationship": "Develops post-quantum blind signature security reductions in the QROM; extended here with a machine-checked live two-port Parallel-QROM straight-line OM-EUF and adaptive blindness proof with concrete Keccak-256 and SHA3-512 margins.",
+        "priority_evidence": "CRYPTO 2021 / IACR ePrint 2021/450."
+      }
+    ],
+    "discovery_basis": "On 2026-12-30 we surveyed MuncleUscles/post-quantum-signatures (open, merged, and closed PRs matching blind, OM-EUF, compressed oracle, commit-and-prove, Fischlin, MAXDEPTH, QuantumRuntime). No live two-port Parallel-QROM (MAXDEPTH) straight-line OM-EUF and adaptive signer-side blindness theorem for generic post-quantum commit-and-prove blind signatures with compressed-oracle extraction and concrete Keccak-256 / SHA3-512 parameter margins exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-blind-sig-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-blind-sig-tight.json --lean` (Policy v7, `lean4:4.36.0`, dependencies `[]`). Local: axioms `['Classical.choice', 'Quot.sound', 'propext']`, `bundle_hash` `97a8f0ef9d861a92ea5bc3412e7e0632acbdf428a769e33342cc9034c889e8b2`, `statement_hash` `5ef1355f5697e387b199294c141093097b1cb5cae5ce2926206e3aa8a4da044d` (32549 B), source 249980 B, bundle 253491 B, `leanexport` 259.01 MB / 4,783,051 interned nodes, `IntakeProbe` 103.6s (`truncated: false, fallen: 0, Init: 61, Mathlib: 48, PolyFun: 2, QuantumFoundations: 11, VCVio: 15`), 6/6 kernels PASS (233.2s): leanchecker 43.0s, leanchecker-paranoid 51.2s, lean4lean 51.6s, nanoda_bin 12.9s, con-leche 34.2s, con-ron 40.2s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `ParallelQromBlindSigTight.result` (zero dependencies), ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models domain-separated hash calls (`inCom`, `inH`, `inG`) as a quantum random oracle (QROM) rather than a concrete sponge or compression function (Keccak-256, SHA3-512, SHAKE256). Models the signing oracle (in OM-EUF) and the two-phase blind-issuance oracle (in blindness) as sequential classical queries interleaved adaptively with width-`w` parallel quantum superposition QROM queries; superposition signing queries (BZ-style quantum chosen-message queries) are outside scope. In OM-EUF, the reduction outputs a zero-query straight-line compressed-oracle wrapper `B` that reduces to base-signature OM-EUF or commitment collision with an additive `Q^3 / |Y|` compressed-oracle collision term and `O(sqrt(d Q mu (k-1)^t / |Y|))` extraction term. In blindness, the two-phase oracle models single-pair adaptive challenge issuance (`m_0 != m_1`) under statistical HVZK (`eps_hvzk`) and per-coordinate min-entropy (`p_a1`, `p_unopen`) on the underlying sigma protocol, with commitments instantiated as `H (inCom (m, r))`."
+}
