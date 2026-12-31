@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Independent vs distinct uniform pair divergence at most 1/n for pinned VCVio uniformSample continuations",
+  "claim": "For a pinned VCVio SampleableType alpha with Fintype and DecidableEq, card alpha = n >= 2, a SampleableType instance on the distinct pairs {p : alpha x alpha // p.1 != p.2}, an arbitrary continuation k : alpha x alpha -> ProbComp gamma and event E, let P1 be the E-probability after a uniform independent pair $ᵗ (alpha x alpha) then k, and P2 the same after a uniform distinct pair then k. Then P1 <= P2 + n^-1 and P2 <= P1 + n^-1 exactly: sampling a pair with and without replacement diverge by at most the diagonal mass 1/n for every continuation. The diagonal event has probability exactly n^-1 for the independent pair and 0 for the distinct pair, so the bound is attained; any epsilon >= n^-1 bounds both directions, and any run event bounded by P1 is bounded by P2 + n^-1.",
+  "novelty": "Upstream SampleableType.Measure gives the uniform pair law, product/fiber bounds and the cover-encoding equality, but no comparison between sampling a pair with and without replacement. The nearest org work, closed #1392, is a birthday collision count for independent draws that was cap-closed before judging; it does not price the divergence to the distinct-pair law. Here every continuation and event satisfy |P_independent - P_distinct| <= 1/n in both directions, with the diagonal event attaining 1/n versus 0, which is the form needed when a signing reduction replaces two independent challenges by two distinct challenges or conversely.",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/Constructions/SampleableType/Measure.lean at pinned VCVio de1c84d6 (uniformSample, prEvent_uniformSample, natCast_card_mul_prEvent_uniformSample_bind, prEvent_uniformSample_prod_le_of_forall_fst)",
+      "relationship": "Upstream gives uniform pair/fiber laws and averaging over a uniform draw, but states no divergence bound between the independent pair and the distinct (without-replacement) pair for an arbitrary continuation."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited #4848 discard hybrid chain union bound, importing VCVio.OracleComp.Constructions.SampleableType.Measure",
+      "relationship": "Rule-53 olean evidence for the exact import; its statement is a discard/hybrid union bound, not a with/without-replacement pair divergence."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed #1392 birthday collision exact count (descFactorial frontier, pair count, union bound)",
+      "relationship": "Nearest family member: counts collisions of independent draws; comments show it was cap-closed unsigned before judging. It does not compare against the uniform distinct-pair law or bound arbitrary-continuation event divergence by 1/n."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures in-judging #5972 cover-encoding divergence bound (uniformSample injections covering a set)",
+      "relationship": "Adjacent same-import divergence result for two covering encodings of one draw, charged by uncovered masses; it does not compare independent versus distinct pairs or attain a diagonal-mass bound."
+    }
+  ],
+  "research_direction": "Distribution bounds for pinned VCVio uniform sampling: with/without-replacement divergence for challenge pairs under arbitrary continuations",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 2026-12-31 org:MuncleUscles all tracks open+merged+closed (issue search, bodies matched, status 200 throughout, rate 29 down to 15, no rate limiting): slug vcvio-independent-vs-distinct-uniform-pair-divergence total=0; distinct uniform pair probability divergence total=0; distinct pair uniformSample continuation total=0; with replacement without replacement divergence probability total=0; injective tuple uniform distribution divergence total=0; prEvent_replicate_uniformSample total=0; diagonal mass uniform pair probability bound total=2 (leftover-hash #4927, sponge equality-test #3439, neither pair divergence); uniform pair distinct coordinates event probability total=3 (unrelated); birthday bound uniform pair collision probability total=8, nearest closed pqsig #1392 birthday collision exact count checked directly in comments: cap-closed unsigned, never judged, counts independent-draw collisions and does not bound divergence to the without-replacement pair. No org PR claims the continuation-uniform 1/n divergence between independent and distinct uniform pairs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-independent-vs-distinct-uniform-pair-divergence.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-independent-vs-distinct-uniform-pair-divergence.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Quantitative with/without-replacement divergence bound for pinned VCVio uniformSample pairs composed with an arbitrary ProbComp continuation: both directions differ by at most 1/n, sharp on the diagonal event. AI-assisted (Muse)."
+  },
+  "limitations": "Pair case only (two draws), card alpha >= 2, and the distinct-pair sampler is taken as a SampleableType instance hypothesis on the subtype, which upstream SampleableType.subtype supplies from a Fintype and a nonempty subtype; the bound is for one arbitrary continuation and event, not a total-variation statement about the pair laws themselves, and the 1/n price is exact only as attained by the diagonal event."
+}
