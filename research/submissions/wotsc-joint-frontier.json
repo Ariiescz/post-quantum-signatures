@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact joint offline-steps by storage-slots WOTS+C frontier, pinned leanSPHINCS and leanXMSS: slope-1/3 descent, K-dependent plateau, dip to 29 (formal)",
+  "claim": "SELECTED THEOREM JointFrontier.result (Lean 4.36.0, imports exactly #5532's list [Statement.LeanSphincs, Statement.LeanXmss], dependency #5532). It closes the gap credited #5532 names verbatim, \"the joint offline-steps by storage-slots frontier is not proved\", on both pinned WOTS+C layers and at every offline budget B and slot count K. Codewords as in #5532: x : Sphincs.Encoding with Sphincs.TargetSum.Valid x (64 chains, digits at most 3, sum 128) and x : LeanXmss.Encoding with HashSig.digitSum x = LeanXmss.targetSum (sum 133). A layout T stores, on chain i, a set T i of walked positions; offline T = sum over chains of the deepest stored position (offline hash steps), slots T = sum of |T i| (stored values), and digit d costs d minus the deepest stored position at most d (0 = the secret) online steps. For each layer the theorem has two conjuncts: every layout T has a valid codeword costing at least F(offline T, slots T), and for all B, K some layout with offline <= B and slots <= K caps every valid codeword at F(B, K). So F(B, K) is exactly the least worst-case online work within B offline steps and K slots. leanSPHINCS: F = min (max OF_S (max (max (max (min 128 (min (149-K) (192-B))) (min 85 (min ((512-2K-B)/3) (192-B)))) (max (min ((384-2K)/3) (192-B)) (min 128 (min (149-K) (192-2K))))) ((193-K)/2))) (if 129 <= B and 65 <= K then 63 else 128); leanXMSS: F = min (min (max OF_X (max (max (max (min 133 (min (152-K) (191-B))) (min 88 (min ((517-2K-B)/3) (191-B)))) (max (min ((389-2K)/3) (min 63 (192-B))) (min 133 (min (152-K) (191-2K))))) ((193-K)/2))) (max 29 (max (157-K) (221-B)))) (if 128 <= B and 64 <= K then 63 else 133); OF_S = max (min 128 (149-B)) (max (min 85 (170-B)) (min 42 (192-B))) and OF_X = max (min 133 (152-B)) (max (min 88 (172-B)) (min 44 (192-B))) are #5532's unlimited-storage frontiers (truncated subtraction, floor division). What the slot limit adds: (1) a slope-1/3 interior descent (512-2K-B)/3 (leanXMSS 517) below the 85 / 88 plateau, falling one step per three units of offline budget plus two slots; (2) a third plateau whose height (384-2K)/3 (leanXMSS 389) depends on K, where #5532's is the constant 42 / 44; (3) on leanXMSS a dip from layouts {2}^r {2,3}^(64-r): max 29 (157-K) (221-B), 29 at B = 192, K = 128, below the storage-only value; (4) the storage-only slice for K < 64 (149-K, 192-2K; leanXMSS 152-K, 191-2K) and for leanXMSS at every K, with parity caps 63 at B >= 129, K >= 65 (leanXMSS B >= 128, K >= 64). Sample values (leanSPHINCS / leanXMSS): (B, K) = (110, 80): 80 / 81; (100, 96): 73 / 75; (140, 120): 48 / 49; (96, 48): 96 / 95; (192, 40): 109 / 111; (192, 128): 32 / 29. Consumer: a WOTS+C signer that walks and caches chain values before the digest arrives (for example a memory-bounded hardware-wallet signer) reads off the least online work for its offline budget and storage, and the layout family that attains it. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "Credited #5532 pins the frontier with unlimited storage (K >= B) and names the joint frontier as not proved; credited #1219 is the storage-only slice with unlimited offline work on leanSPHINCS for 64 <= K <= 192. New here: the exact value at every cell with K < B on both layers, where 3,738 (leanSPHINCS) and 4,205 (leanXMSS) of the cells 0 <= B, K <= 192 lie strictly above both slices; the slope-1/3 descent and the K-dependent third plateau, which neither slice has; the leanXMSS {2,3} dip (36 cells strictly below the other terms, down to 29); and the first credited storage-only values for K < 64 and for leanXMSS (#1589 tried K <= 63 on leanSPHINCS and was closed uncredited). The lower bound is one general argument (#5532's codeword plus a greedy codeword over eight chain classes, no enumeration); decide +kernel checks only the finite attaining certificates of the upper bound. Disclosed reductions: for K >= B the frontier is #5532's OF(B) and the proof applies #5532's layouts at budget min(B, K); at B >= 192 (storage only) the leanSPHINCS values for 64 <= K <= 192 agree with #1219's floor((193-K)/2) with 63 at K = 65. #1219's theorem is not cited: the storage-only terms are reproved here by the same greedy codeword that gives the other terms.",
+  "limitations": "The worst case is over the pinned constant-sum layer, not a digest distribution. Only chain steps are counted: no PRF, retry or grinding, FORS, tree, memory-access or other hash costs; one OTS key; a slot holds one chain value regardless of its size. The upper bound is checked cell by cell by decide +kernel on K < B <= 224 (25,200 cells per layer: some block layout fits (B, K) and one of four per-chain certificates gives the frontier value; the soundness of that check is proved once); beyond B = 224 the frontier does not depend on B, and for K >= B it is #5532's value, so the theorem holds for all B, K. The attaining families are explicit (#5532's keep-all layouts; {}^a {1}^b {2}^c {1,2,3}^z; {1}^a {2}^b {1,2}^c; {2}^63 {1,3}; {2}^r {2,3}^(64-r)), but a closed-form rule for which family attains each cell is not in the theorem. Optimal layouts are not unique and are not classified. Only the two pinned layers (64 chains, radix 4, sums 128 and 133). 5-tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s): signature format unchanged; verifier hashes and gas not affected; signing_hashes is the online WOTS+C chain work bounded here; q_s N/A.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5532",
+      "relationship": "Credited unlimited-storage frontier (every walked value kept), declared dependency: its OfflineFrontier.result gives the lower-bound term OF in the first conjunct (applied first, at the deepest-position layout of T) and the attaining layouts for K >= B. Its limitations name the joint offline-steps by storage-slots frontier as not proved; this record proves it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1219",
+      "relationship": "Credited storage-only slot model on leanSPHINCS (free offline work): floor((193-K)/2) for 64 <= K <= 192 with 63 at K = 65. The B >= 192 slice here agrees with it on that range; its theorem is not cited (reproved here, with K < 64 and leanXMSS added)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1589",
+      "relationship": "Closed, never credited (invalid at the intake triviality rule, 2/4 parts closed). Storage-only leanSPHINCS values for K <= 63, min(128, 149-K, 192-2K), which agree with the B >= 192 slice here on that range. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1325",
+      "relationship": "Credited. Attainable costs for prescribed periodic WOTS+C caches (checkpoints at every multiple of a fixed period); no optimisation over layouts and no offline budget. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5133",
+      "relationship": "Credited. FIPS 205 WOTS+ (w = 16, checksum chains): worst-case online work under a slot budget only, with no offline budget; different scheme. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5253",
+      "relationship": "Credited one-value offline-precomputation model on leanSPHINCS; #5532 extends it. Different model (one stored value per chain, restart on overshoot). Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2210",
+      "relationship": "Open. Same several-checkpoint cost model, different quantity (total offline plus online work at the all-2 word); no storage limit. Not used."
+    }
+  ],
+  "research_direction": "WOTS+C signer precomputation: exact joint offline-budget by storage-slot frontier on the pinned leanSPHINCS and leanXMSS layers",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5532",
+        "title": "Exact WOTS+C offline-budget frontiers at every budget, one or several checkpoints per chain, pinned leanSPHINCS and leanXMSS: closes a #5253 limitation (formal)",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "Names the joint frontier as not proved; its theorem is the dependency for the OF term and the K >= B layouts.",
+        "priority_evidence": "Credited on ResearchV6 as pr-5532-7a1b88e85e8b-3b3270a0df9e."
+      }
+    ],
+    "discovery_basis": "Exhaustive branch and bound over all class histograms (counts of the 8 stored-position sets over 64 chains) with an exact max-plus digit DP, on every cell 0 <= B, K <= 192 of both layers, validated against brute force on small layers, a rerun with a permuted class order, and an unpruned recheck of every attaining layout; the closed form matches every cell. PRs searched through #6086 on 2026-12-31 (titles and bodies): 5532, joint, storage, slot, checkpoint, offline budget, cache, precomput."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-joint-frontier.json",
+    "reproduce": "Run the pinned full Lean verifier (Policy v7 image ba418ed1) on research/artifacts/wotsc-joint-frontier.json, root JointFrontier.result, imports exactly #5532's list, with the dependency manifest for pr-5532-7a1b88e85e8b-3b3270a0df9e (bundle 72435a49...25ab). The upper-bound cell checks use decide +kernel. #print axioms gives propext, Classical.choice, Quot.sound; no sorry, native_decide or bv_decide."
+  },
+  "dependencies": [
+    {
+      "id": "pr-5532-7a1b88e85e8b-3b3270a0df9e",
+      "use": "OfflineFrontier.result's first and third conjuncts (every keep-all layout has a valid codeword costing at least OF at its budget) are applied first in lowerS / lowerX, at the layout that keeps positions 1..max T i on each chain, whose budget is offline T and whose cost bounds online T from below. Its second and fourth conjuncts (keep-all layouts attaining OF at every budget) give the attaining layouts at budget min(B, K), which use at most that many slots. Its lemma OfflineFrontier.exists_valid_le_caps (a valid codeword under per-chain digit caps) builds the greedy codeword of the other lower-bound terms.",
+      "importance": "It is the K >= B part of the joint frontier and the OF term of the lower bound everywhere; the new terms are proved here on top of it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "AI-assisted (Claude, Anthropic): gap analysis, exhaustive joint frontier computation and closed form, greedy lower-bound codeword, layout families with certificates, Lean formalization and verification; human-directed submission.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
