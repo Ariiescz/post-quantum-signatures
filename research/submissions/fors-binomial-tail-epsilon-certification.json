@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Binomial predicate-tail epsilon-certification: two-sided truncation bracket, exact ratio frontier, and anchored rho=1/2 admissible cut q=65536, R=127",
+  "claim": "Certification tool for security-floor predicate sums whose terms have a binomial core C(q,r) x^r (1-x)^(q-r) over a query budget q. Contribution.result proves: (1) two-sided truncation bracket with epsilon-certification corollary - for nonnegative tail terms shrinking successively by a factor at most rho in [0,1) after a cut R, every nonempty finite tail block satisfies a_{R+1} <= tail <= a_{R+1}/(1-rho), so the truncation error is bracketed within the factor 1/(1-rho), and if the partial sum through R plus a_{R+1}/(1-rho) is below epsilon then the partial sum plus the actual tail is below epsilon, i.e. a finite computation certifies the floor total < epsilon; (2) exact binomial ratio frontier - once (q-R)x <= rho(R+1)(1-x) holds at R it holds at every r>=R since (q-r)/(r+1) decreases, so each successive binomial-core term is at most rho times the previous; (3) anchored admissible cut that bites: at the upstream leanSPHINCS FORS scale x=(2^Sphincs.forsTreeHeight)^-1 with rho=1/2, query budget q=65536 and cut R=127 (the smallest R satisfying the frontier condition at this budget: it fails at R=126 since 2(65536-126)=130820 > 1023*127=129921 and holds at R=127 since 130818 <= 130944), every finite discarded tail satisfies a_128 <= tail <= 2*a_128, and partial sum through 127 plus 2*a_128 below epsilon certifies partial sum plus tail below epsilon.",
+  "novelty": "The geometric tail bound itself is classical; the contribution is the packaged certification decision: a two-sided truncation bracket (not only an upper bound), the epsilon-certification corollary in the exact form a predicate security-floor argument consumes (partial sum + explicit tail bound < epsilon implies total < epsilon), the exact admissible-cut frontier for the binomial core, and the concrete anchored cut q=65536, R=127, rho=1/2 where the tail is at most twice its first discarded term. Fresh dedup 2026-12-31: 298 open PR titles against research and 1,903 merged submission slugs; binomial-tail, geometric sandwich, predicate tail, tail truncation, epsilon-certification, truncation bracket and admissible cut all 0 open / 0 merged. Nearest track work is Chernoff tail bounds and retry-truncation laws, different method and quantity; no ratio-frontier truncation-bracket epsilon-certification claim found. No code copied from open or credited PRs.",
+  "prior_art": [
+    {
+      "reference": "fors-poisson-hterm-moments-mgf-and-chernoff-tails (credited, this track)",
+      "relationship": "Chernoff/Poisson tail bounds; different method and quantity from the exact ratio frontier + two-sided truncation bracket + epsilon-certification corollary."
+    },
+    {
+      "reference": "slh-dsa-bundle-chernoff (credited, this track)",
+      "relationship": "Bundle Chernoff bound; not a termwise ratio-frontier tail certificate with an admissible cut."
+    },
+    {
+      "reference": "grinding-retry-truncation-exact (credited, this track)",
+      "relationship": "Retry truncation law; not predicate-sum binomial-core tails or floor certification."
+    },
+    {
+      "reference": "fors-reveal-rate-exp-brackets-and-binomial-split-bounds (credited, this track)",
+      "relationship": "Binomial split bounds for reveal rates; not a truncation bracket / epsilon-certification tool for predicate floors."
+    }
+  ],
+  "research_direction": "Predicate-sum floor certification: admissible-cut frontier, truncation bracket, epsilon corollary for binomial cores.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Rework of a locally prepared candidate after jury feedback on a classical distribution identity (PR #5864, 1/1/1): sharpness conjunct dropped, headline changed from exact law to the certification decision (truncation bracket + epsilon corollary + anchored admissible cut). Fresh dedup immediately before packaging 2026-12-31 over 298 open PR titles against research and 1,903 merged research/submissions slugs scanned for binomial-tail, geometric sandwich, predicate tail, tail truncation, epsilon-certification, truncation bracket, admissible cut, Chernoff, predicate, truncation and binomial claims; the certification terms returned 0 open / 0 merged, Chernoff/binomial hits are credited results of a different kind. No code copied from open or credited PRs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fors-binomial-tail-epsilon-certification.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/fors-binomial-tail-epsilon-certification.json --lean with the pinned Policy v7 image; locally the source compiles exit 0 with pinned Lean 4.36.0 (Statement.LeanSphincs constants stubbed locally with identical values, Docker absent), #print axioms Contribution.result gives exactly propext, Classical.choice, Quot.sound, no sorry/native_decide, canonical pp.all rendering 13,862 B including the predTerm definition check, under the 22,000 B target and 32,768 B pilot limit. Exact rational numeric checks: bracket and epsilon-certification at q=100, R=20, x=1/10, rho=1/2; frontier minimality at q=65536, x=1/1024, rho=1/2 (fails R=126, holds R=127); float tail at the anchored cut approx 1.233e-12 <= 2*a_128 approx 1.253e-12."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb572c7bee1f8606121daedaa58ee02c5563cae02",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the exact binomial ratio frontier, two-sided truncation bracket and epsilon-certification corollary, verified the anchored admissible cut q=65536, R=127, wrote and kernel-checked the Lean formalization (Contribution.result and supporting lemmas), ran the track prior-art/dedup search, and packaged this submission, with AI agent assistance."
+  },
+  "limitations": "Binomial core only: the FORS factor f(r) multiplying C(q,r)x^r(1-x)^(q-r) in a full predicate is not included; the frontier condition must be rechecked with f(r+1)/f(r) for a specific predicate, so this certifies the binomial core that predicate arguments reduce to, not a full FORS predicate evaluation. Anchored scale x=(2^forsTreeHeight)^-1 is the specified-leaf-index scale, not a claim about a deployed acceptance probability. The epsilon corollary certifies a finite partial sum plus a finite tail block; extending to an infinite tail uses the same bound for every block length. Exact rational model; no hash/QROM/gas claim, no 5-tuple claimed (not a parameter set)."
+}
