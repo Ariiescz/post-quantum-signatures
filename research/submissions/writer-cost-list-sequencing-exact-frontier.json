@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact writer-cost list-sequencing frontier of pinned VCVio: sequenced total has exact pathwise cost iff every component does (formal)",
+  "claim": "Contribution.result proves in Lean 4.36.0 over pinned VCVio writer-cost accounting (import VCVio.OracleComp.QueryTracking.WriterCost; dependencies []) the exact decomposition frontier for sequenced recorded cost. For every lawful base monad with exact attach, every family g : ι → AddWriterT ℕ m α of natural-cost computations and every finite list l, the sequenced list l.mapM g has an exact pathwise cost (AddWriterT.PathwiseHasCost, nonempty support with constant recorded cost on every reachable execution) if and only if every component g i with i ∈ l has an exact pathwise cost. Deterministic total recorded cost of sequential signing/hash subroutines is therefore equivalent to deterministic cost of each subroutine: no cancellation or compensation between components can manufacture an exact total, and exact components always compose to an exact total.",
+  "novelty": "Pinned upstream WriterCost proves only one-direction laws: exact pathwise cost under map, addition under bind, and Fin.mOfFn families of equal cost giving n • k. It has no List.mapM sequencing law and no converse. Here the frontier is an iff for arbitrary finite lists with component-dependent costs: exactness of the sequenced total forces exactness of each component (fix reachable executions of the others; two reachable costs of one component would give two reachable totals, contradicting constancy by cancellation in ℕ), and component exactness composes back to the total.",
+  "prior_art": [
+    {
+      "reference": "VCVio pinned OracleComp.QueryTracking.WriterCost: AddWriterT.pathwiseHasCost_bind, pathwiseHasCost_map, pathwiseHasCost_fin_mOfFn (pinned upstream)",
+      "relationship": "One-direction composition laws for bind/map and equal-cost Fin families; no list sequencing and no decomposition converse, which is proved here."
+    },
+    {
+      "reference": "post-quantum-signatures PRs #6058/#5839 (closed): recorded-cost splice and randomized handler cost certification via withAddCost",
+      "relationship": "Handler-level recorded cost for specific schemes; no PathwiseHasCost statement and no componentwise decomposition of a sequenced list."
+    }
+  ],
+  "research_direction": "Exact structural laws for recorded query/cost accounting in signature security experiments.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2027-01-01: GitHub post-quantum-signatures PathwiseHasCost 0 PRs, PathwiseCostAtMost 0, AddWriterT 0, WriterCost 0; closest withAddCost PRs #6058/#5839 are handler splices. Local submissions/reserves grep for PathwiseHasCost: 0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/writer-cost-list-sequencing-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON; locally the assembled import+source compiles under Lean 4.36.0 with axioms [propext, Classical.choice, Quot.sound] only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified that pinned WriterCost lacks list sequencing and any decomposition converse, and proved the exact iff between sequenced-total and componentwise exact pathwise cost."
+  },
+  "limitations": "Natural-number recorded costs and finite lists sequenced with List.mapM over a lawful base monad with exact attach; it does not treat expected cost, cost distributions, or adaptive sequencing where later components depend on earlier outputs beyond the fixed family."
+}
