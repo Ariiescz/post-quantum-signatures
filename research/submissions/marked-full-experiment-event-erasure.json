@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact event erasure of the pinned VCVio marked signature experiment: phase and signing-attempt markers are inert (formal)",
+  "claim": "Contribution.result proves in Lean 4.36.0 over pinned VCVio counted experiments (import VCVio.CryptoFoundations.SignatureAlg.CountedExperiment; dependencies []) the exact event-erasure law for SignatureAlg.SigningView.Events.fullExperiment. For every signing view and signing-enabled adversary, interpreting the marked experiment with handlerWithEvents (QueryImpl.id' spec) -- native queries forwarded unchanged, every phase and signing-attempt marker answered by unit -- equals, as one program, the unmarked experiment: generate keys, run the adversary through the logged signing oracle, verify the returned candidate, and return the key pair together with the complete outcome (forgery, chronological raw signing log, verification bit). Phase/attempt instrumentation therefore neither creates nor hides forgery mass: advantages of the marked and plain programs coincide verbatim.",
+  "novelty": "Upstream CountedExperiment defines Events.fullExperiment, viewWithEvents, mainWithEvents and handlerWithEvents, and proves the cost interpretation simulateQ_fullKeys plus key-prefix/congruence laws, but no erasure law: nothing upstream says the markers themselves are inert. This result is the missing structural inverse of the marking construction, covering all four phases and signing attempts simultaneously, including the adversary's native traffic routed through the marked client and the raw reply log. It is not a cost, budget or endpoint variant: the equality is at the level of the whole free-oracle program with keys retained.",
+  "prior_art": [
+    {
+      "reference": "VCVio pinned CryptoFoundations.SignatureAlg.CountedExperiment: Events.fullExperiment, viewWithEvents, mainWithEvents, handlerWithEvents, simulateQ_fullKeys (pinned upstream)",
+      "relationship": "Defines the marked experiment and its cost interpretation; proves no event-erasure law, which is proved here."
+    },
+    {
+      "reference": "VCVio pinned CryptoFoundations.SignatureAlg.SigningView: runWithSigningOracle, simulateQ_runWithSigningOracle_mapClient (pinned upstream)",
+      "relationship": "Logged signing-oracle client machinery used in the proof; upstream states no marked-experiment erasure."
+    }
+  ],
+  "research_direction": "Exact structural laws for instrumented signature experiments: marking, counting and erasure of phase events.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2027-01-01: GitHub post-quantum-signatures fullExperiment 0 PRs, viewWithEvents 0, mainWithEvents 0, handlerWithEvents 0, countedExperiment 5 distinct; local bricks/reserves grep fullExperiment only a mention in rom-hmsg note, no erasure result."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/marked-full-experiment-event-erasure.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON; locally the assembled import+source compiles under Lean 4.36.0 with axioms [propext, Classical.choice, Quot.sound] only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified that upstream proves cost interpretation of the marked experiment but not marker erasure, and proved the exact program equality covering keygen, adversary, signing callbacks and verification."
+  },
+  "limitations": "Erasure is stated for the identity native handler; stateful or caching native interpretations follow by composing with the same handler on both sides, which is not separately stated. No cost or query-budget claim is made."
+}
