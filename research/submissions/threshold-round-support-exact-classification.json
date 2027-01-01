@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact support classification of pinned VCVio threshold extraction round (formal)",
+  "claim": "Contribution.result proves in Lean 4.36.0 over the pinned VCVio rewinding layer (import VCVio.CryptoFoundations.Rewinding.ThresholdRound; dependencies []) the exact support classification of a threshold extraction round with a deterministic acceptance child: some ws is a possible output of Rewinding.thresholdChildren iff ws has length k, ws is a sub-multiset of the challenge pool, and every element of ws accepts. Every ordering of such a list is reachable and no other list is.",
+  "novelty": "Upstream defines thresholdChildren/collectChildren, bounds output length and prices success probability and expected calls for the uniform pool, but never says which lists a threshold round can return. The new step is the exact reachable-output frontier for arbitrary pools with duplicates: length, sub-multiset and acceptance are jointly necessary and sufficient, so a Fischlin-style extraction round returns precisely the accepting sub-multisets of the requested size, in any order.",
+  "prior_art": [
+    {
+      "reference": "VCVio pinned Rewinding.ThresholdRound: thresholdChildren, collectChildren, length_collectChildren_le, thresholdRound_success (pinned upstream)",
+      "relationship": "Upstream bounds length and computes success probability/expected calls; no support classification of thresholdChildren outputs."
+    },
+    {
+      "reference": "#5264 threshold-attempt expected weight exact; #5054 logCounted distinct-vs-total",
+      "relationship": "#5264 prices expected weight of thresholdDraws, #5054 counts distinct logged points; neither classifies reachable threshold-round output lists."
+    }
+  ],
+  "research_direction": "Exact reachable-output frontier for rewinding threshold extraction in signature soundness.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2027-01-01: GitHub thresholdChildren 0 PRs, ThresholdRound 0, averageAcceptRate 0; local bricks/reserves none for threshold support. Discarded least-error splitting variants and crowded CommitmentScheme/Fischlin/HashSig families."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/threshold-round-support-exact-classification.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON; locally the assembled imports plus source compile with Lean 4.36.0 (EthLib lake env, trust 0), axioms within propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified that the pinned threshold extraction round had length and probability bounds but no reachable-output classification, proved the exact support iff (length, sub-multiset of pool, all accepting) by induction on pool and output list, and screened size, triviality and anchoring before claiming."
+  },
+  "limitations": "Deterministic acceptance child (pure if-then-else) and uniform first sampling; probabilistic children and success probability are upstream territory, not claimed here."
+}
