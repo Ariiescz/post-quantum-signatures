@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Permutation trace compatibility exact: Extensions nonempty iff partial bijection, covering unique",
+  "claim": "One theorem, Contribution.permutation_trace_compatibility_exact_classification, over the pinned VCVio random-permutation conditioning layer (VCVio.OracleComp.Constructions.RandomPermutation.Conditioning, Policy v7 VCVio pin de1c84d6): for every type alpha and every recorded forward-edge trace (a list of pairs in alpha), the pinned extension space OracleComp.PermutationConditioning.Extensions trace is nonempty if and only if the trace is a partial bijection, i.e. it is functional in the source (two recorded edges with the same source have the same target) and injective in the target (two recorded edges with the same target have the same source). Moreover, at the covering endpoint, if every element of alpha occurs as a recorded source then any two extensions of the trace are equal, so the realizing permutation is forced. Upstream Conditioning takes Nonempty (Extensions trace) as an uncharacterized compatibility hypothesis for uniform extension sampling, fresh-answer surjectivity, and programming; this result gives the exact finite criterion for that hypothesis and the exact uniqueness endpoint, which is the compatibility frontier for programming a random permutation / QROM-style oracle on a recorded trace: a programmed trace is realizable exactly when it never assigns one source two answers or one answer to two sources, with repetitions of identical edges harmless.",
+  "novelty": "Upstream VCVio RandomPermutation.Conditioning defines Extensions, UnusedInputs/Outputs, answer fibers, FreshProgram, and uniform extension sampling, but everywhere assumes Nonempty (Extensions trace) as a hypothesis and never characterizes when a trace is realizable, nor states covering uniqueness. GitHub search on MuncleUscles/post-quantum-signatures (2027-01-01, connector API): PermutationConditioning 0 hits, uniformExtensions 0, answerFiber 0, 'Extensions trace' 0, 'permutation trace compatibility' 0, 'trace compatibility' 0, permutation_trace_compatibility 0. This is the eager uniform-extension trace space, not the lazy-permutation partial-bijection census family and not answer relabelling, slot renaming, cache-point discipline, pair hazard, fresh-answer union, tape family, salted Merkle, gamma spread, hash-and-mac, entropy smoothing, or rewinding.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/Constructions/RandomPermutation/Conditioning.lean",
+      "relationship": "Defines PermutationConditioning.Extensions and uniform extension sampling under a Nonempty (Extensions trace) compatibility hypothesis; the exact partial-bijection characterization of that hypothesis and covering uniqueness are absent and proved here."
+    }
+  ],
+  "research_direction": "Exact compatibility frontier for programming random permutations on recorded traces in pinned VCVio.",
+  "provenance": {
+    "discovery_basis": "Read pinned VCVio OracleComp/Constructions/RandomPermutation/Conditioning at Policy v7 pin de1c84d6 (module in VCVio umbrella VCVio.lean line 453, so the single import is inside the pinned bundle): upstream defines Extensions and assumes Nonempty (Extensions trace) for answer surjectivity, fresh programming, and uniform sampling, with no realizability criterion. GitHub PR search on MuncleUscles/post-quantum-signatures (2027-01-01, connector API): PermutationConditioning 0, uniformExtensions 0, answerFiber 0, 'Extensions trace' 0, 'permutation trace compatibility' 0, 'trace compatibility' 0. Limits: search-API title/body matching, not every PR body read in full. Before signing, refresh config+pin, re-scan competitors including title phrases, re-measure estStmt with current pnp tools, and confirm the import stays in the pinned bundle.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 is the Policy v7 VCVio revision; upstream states no characterization of Nonempty (Extensions trace).",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/Constructions/RandomPermutation/Conditioning.lean",
+        "relationship": "Defines Extensions and assumes trace compatibility; the exact partial-bijection criterion and covering uniqueness are proved here.",
+        "title": "VCVio.OracleComp.Constructions.RandomPermutation.Conditioning at the pinned Policy v7 commit"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/permutation-trace-compatibility-exact-classification.json",
+    "reproduce": "Verified locally with Lean 4.36.0 against pinned VCVio: lake env lean --trust=0 on proofs/permutation-trace-compatibility-exact-classification.lean in ethlib-root (import VCVio.OracleComp.Constructions.RandomPermutation.Conditioning only; module already built). Exit 0, axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I read the pinned VCVio RandomPermutation.Conditioning module and checked the track for competing work (see provenance). Upstream defines Extensions and assumes Nonempty (Extensions trace) throughout. I proved the exact characterization: necessity is by applying a realizing permutation and its injectivity to recorded edges; sufficiency chooses a recorded answer for each recorded source, shows the resulting map on the finite recorded-source subtype is injective from target-injectivity, extends the pair of injective maps to a permutation of alpha, and checks it realizes every recorded edge using source-functionality. Covering-source uniqueness follows since two extensions agree on every recorded edge."
+  },
+  "limitations": "The classification is about realizability of a finite recorded forward-edge trace by a permutation of the same type; it does not count extensions, does not give the uniform-extension sampling law (upstream), and does not address inverse-edge traces except insofar as they can be recorded as forward edges of the inverse permutation. Uniqueness is stated at the full-covering endpoint only, not as a count of extensions for partially recorded traces. It is an exact compatibility criterion, not a distinguishing-advantage bound."
+}
