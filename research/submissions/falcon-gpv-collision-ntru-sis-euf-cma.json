@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Falcon GPV collision term bounded by NTRU-SIS at (2 beta)^2, and Falcon EUF-CMA from NTRU-SIS through the forward-fiber bound",
+  "claim": "FalconSis.result (VCVio@de1c84d6, dependency #5827) bounds the collision term of Falcon's hash-and-sign (GPV) reduction by NTRU-SIS at squared-norm bound 4 beta2 (beta2 = beta^2), and so bounds Falcon's EUF-CMA advantage by NTRU-SIS plus #5827's defect and salt terms. The pinned Falcon/Security.lean (lines 39-40) notes \"no lemma relates the collision advantage of the GPV reduction for falconPSF to SIS.advantage of ntruPSFCollisionProblem\"; that link is a definitional unfolding, and this record proves the next step, a collision gives a short kernel vector, on a copy of the definitions.\nModel: Rq n = Fin n -> ZMod 12289 with the product of the pinned negacyclicConvCoeff (Ring/Kernel.lean 236-242), the squared l2 norm of valMinAbs-centred coefficients, and falconPSF n beta2 T: eval h (s1, s2) = s1 + s2 * h, short iff norm <= beta2, any trapdoor sampler T (Falcon/Scheme.lean 191-198). sisAdv hr bound B is the chance that B, given the public key h from hr, returns x != 0 with x.1 + x.2 * h = 0 and norm <= bound; diff C returns x1 - x2.\nFor every n, beta2, key relation hr and T: (1) for every collision finder C, the pinned collisionFindingAdvantage (GPVHashAndSign/Basic.lean 214-230) is at most sisAdv hr (4 beta2) (diff C); (2) for the pinned GPVHashAndSign over this PSF (Falcon's falconSignatureAlg, Scheme.lean 299-307), every EUF-CMA adversary A within s signing and q hash queries, every public sampler F and weights a, b, kappa <= 1: w * Adv(A) <= sisAdv hr (4 beta2) (diff B) + #5827's signing and forward-fiber defect terms + w * salt, B the pinned collision reduction built from A.",
+  "novelty": "New: (1) the first bound on this ledger from a GPV collision term to a lattice problem: every collision finder for Falcon's function gives an explicit NTRU-SIS solver (the difference of its pair) with at least its advantage at squared norm 4 beta2; (2) the first Falcon EUF-CMA statement in terms of NTRU-SIS, supplying for Falcon the link #4793's limitations name (\"no lemma links the collision term to SIS\"); (3) the norm step ||x - y||^2 <= 2||x||^2 + 2||y||^2 for centred coefficients mod 12289 and linearity of the copied product, reusable for other GPV endpoints over Falcon. Known and reused: the collision-to-short-kernel-vector step is Gentry, Peikert and Vaikuntanathan 2008, Proposition 6.1 (textbook); the EUF-CMA hop is #5827's GpvForwardFiber.result, unchanged; the coefficient triangle inequality is Mathlib's ZMod.natAbs_valMinAbs_add_le.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/LatticeCrypto/Falcon/Security.lean#L27-L40",
+      "relationship": "Pinned Falcon security file: states no EUF-CMA theorem and notes no collision-to-SIS.advantage lemma (a definitional link); defines ntruSISProblem (lines 194-200) and ntruPSFCollisionProblem (210-221), whose validity tests the copied sisOk and collision predicate follow."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/LatticeCrypto/Falcon/Scheme.lean#L191-L198",
+      "relationship": "Pinned falconPSF and falconSignatureAlg (lines 299-307, GPVHashAndSign over falconPSF); copied with the trapdoor sampler left arbitrary, together with Rq, negacyclicMul and pairL2NormSq (Arithmetic.lean 66, 99-100, 121-122)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/LatticeCrypto/Ring/Kernel.lean#L236-L242",
+      "relationship": "Pinned negacyclicConvCoeff, the coefficient formula copied as nmul (nmul_eq states the copy in the pinned if-then-else form); Ring/Norms.lean 79 and 166-167 give the centred norm."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/Basic.lean#L214-L230",
+      "relationship": "Pinned collision-finding experiment and advantage, used unchanged as the left side of clause (1); GPVHashAndSign, reduction and appendForgeQuery are also imported unchanged."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5827",
+      "relationship": "Credited dependency: EUF-CMA of GPVHashAndSign bounded by the collision advantage of the pinned reduction plus defect and salt terms; clause (2) replaces its collision term by NTRU-SIS."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4793",
+      "relationship": "Credited: sharper GPV endpoints under sampler correctness and regularity; its limitations say no lemma links the collision term to SIS, which clause (1) supplies for Falcon."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5012",
+      "relationship": "Credited: parallel-QROM GPV/Falcon reduction to collision finding over abstract functions; its claim certifies parameter inequalities rather than SIS/NTRU hardness; no lattice step."
+    },
+    {
+      "reference": "C. Gentry, C. Peikert, V. Vaikuntanathan, Trapdoors for Hard Lattices and New Cryptographic Constructions, STOC 2008, Proposition 6.1",
+      "relationship": "Textbook source of the step from a collision of an SIS-type function to a short kernel vector; clause (1) formalizes it for Falcon's ring and norm."
+    }
+  ],
+  "research_direction": "Security reductions for post-quantum signature schemes: Falcon EUF-CMA from NTRU-SIS in the pinned VCVio GPV framework",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/LatticeCrypto/Falcon/Security.lean#L27-L40",
+        "title": "VCVio LatticeCrypto/Falcon/Security.lean: Falcon security definitions",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Notes the missing collision-to-SIS link for falconPSF; this record proves the kernel-vector step after it, on a copy of the definitions.",
+        "priority_evidence": "VCVio commit de1c84d6, pinned in Policy v7; no credited record on the post-quantum-signatures ledger relates a GPV collision to NTRU-SIS."
+      }
+    ],
+    "discovery_basis": "Credited records and PR titles and bodies of every state up to #6113 were searched on 2027-01-01 for NTRU, SIS, ntruSISProblem, ntruPSFCollisionProblem, falconPSF, Falcon, kernel vector and short integer solution: no record relates a GPV collision to NTRU-SIS."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/falcon-gpv-collision-ntru-sis-euf-cma.json",
+    "reproduce": "Run pnp check research/submissions/falcon-gpv-collision-ntru-sis-euf-cma.json --lean on the pinned Policy v7 verifier. Imports VCVio.CryptoFoundations.GPVHashAndSign.AppendQuery, VCVio.ProgramLogic.Unary.HoareTriple and Mathlib.Data.ZMod.ValMinAbs; one dependency (#5827); the selected theorem is FalconSis.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-5827-3d4c65cb9c93-f0d52c2128ff",
+      "use": "GpvForwardFiber.result gives the EUF-CMA bound for GPVHashAndSign with the collision advantage of the pinned reduction; clause (2) applies it to Falcon's function and replaces that term by clause (1).",
+      "importance": "It carries the whole EUF-CMA game hop; this record adds the lattice hop, so the two together give the Falcon EUF-CMA bound in terms of NTRU-SIS."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "A Claude Opus agent working for the submitter copied the Falcon definitions, proved the collision-to-NTRU-SIS bound and its composition with #5827 in Lean."
+  },
+  "limitations": "(1) Ring, norm and preimage sampleable function are our copy of the pinned Falcon definitions (LatticeCrypto is not an importable prefix under Policy v7); the statement cannot name the pinned falconPSF or ntruSISProblem, and agreement is by inspection of the cited lines (functions in place of Vector). (2) The pinned ntruSISProblem samples h uniformly with bound p.betaSquared; ours takes h from an arbitrary key generator hr with bound 4 beta2 (the usual GPV factor); NTRU key indistinguishability is not proved. (3) Open for Falcon: #5827's defect terms for ffSampling, CorrectAt and regularity; no security level, quantum oracle or finite-precision terms. (4) Tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) = (N/A, N/A, N/A, N/A, s); no FORS predicate."
+}
