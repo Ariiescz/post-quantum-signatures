@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Two-independent-key composition for OptimalOTS: exact simulation-cost overhead and weak-key sharpness",
+  "claim": "Generate two key pairs in one shared random-oracle cache, let the adversary see both public keys, choose one message per key, receive both signing results, and output an index with a forgery for the indexed key. For every pinned OptimalOTS scheme, if the choose and forge phases cost at most Bc and Bf and keygen, sign and verify cost at most cK, cS and cV, then each index is simulated by a one-key adversary that generates and signs for the other key itself, at total experiment cost exactly Bc + Bf + 2*cK + 2*cS + cV, and the two-key win probability is at most the sum of the two simulation win probabilities. Security therefore bounds it strictly below (T + T)/2^securityBits for T = Bc + Bf + 2*cK + 2*cS + cV. The second-index simulation runs the key generations and signings in the opposite order, so the proof shows two independent programs commute in the pinned random-oracle model from any starting cache: uniform answers are fresh, hash answers are cached consistently, and cache updates at distinct inputs commute. The factor 2 is essentially optimal in the security-only class: a weak-key family marked weak with probability 1/2^64, with deterministic verification and no signing failure but not Correct, has one-key optimum exactly q = 1/2^64 and attains two-key win probability exactly 2*q - q^2.",
+  "novelty": "New here is the exact pinned-definition composition statement for a generic Scheme: the two-key experiment itself as one centre function over pinned upstream names only, the simulation-cost overhead priced exactly against the pinned Secure budget accounting (which charges the challenged keygen, signing and verification plus the simulated other keygen and signing), the commutation lemma for independent programs in the shared-cache random-oracle model that the second-index simulation needs, and matching one-key and two-key optima for the weak-key family. No priority over the classical multi-user security or hybrid-argument observation is claimed; the witness family is degenerate and disclosed as such, and sharpness is stated without Correct or admissibility, exactly as the security-only statement requires.",
+  "prior_art": [
+    {
+      "reference": "Classical multi-user signature security and the hybrid argument: security for many independent keys follows from single-key security with a loss linear in the number of keys",
+      "relationship": "The underlying observation is classical and no priority for it is claimed. What is proved here is its exact two-key form against the pinned Lean experiment, where both key generations and both signings share one lazy random-oracle cache, the overhead is priced exactly in the pinned cost model, and the factor 2 is shown essentially optimal by matching optima of an explicit weak-key family."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4500 (merged): OptimalOTS multi-user strong unforgeability and public-key collisions in one random oracle; PR #4071 (open): N-key SUF-CMA reduction for leanXMSS; PR #3019 (closed): multi-key SUF-CMA for derived keys",
+      "relationship": "Closest headline neighbours, disclosed explicitly. PR #4500 is OptimalOTS-specific multi-user unforgeability with public-key collisions; this statement is for a generic pinned Scheme, with the exact simulation-cost overhead and weak-key sharpness optima. PR #4071 and #3019 concern specific constructions or derived keys, not the generic two-independent-key composition. Cited from title/metadata only; their bodies and proofs were not read. A keyword scan on 2026-12-31 (multi-key, multi-user, two-key, independent keypairs, union bound, hybrid argument, parallel key experiment) found no exact competitor title; private drafts are invisible to such scans."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #6030 (open): hybrid argument step count must be constant; PR #6043 (open): support-level EUF/SUF/NMA vacuity; PR #6027 (open, same author): keygen two-run collision necessity",
+      "relationship": "Adjacent recent work by title. PR #6030 concerns hybrid step counts and #6043 support-level vacuity; neither title states a two-key composition bound or sharpness optima. PR #6027 is the author's own two-run keygen collision statement; the present work prices forgery against either of two keys, not key collision, and the joint-draw, discard-prefix and presampling patterns are adapted from the author's own earlier proofs. Cited from title/metadata only; no competitor body or proof was read."
+    }
+  ],
+  "research_direction": "OptimalOTS composition: two independent keys, exact simulation overhead, program commutation in the random-oracle model, weak-key sharpness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/tree/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c",
+        "title": "OptimalOTS pinned Model and OracleAlgorithm definitions",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Pinned upstream Scheme, Adversary, experiment, PublicKey, Message, Signature, probTrue, CostAtMost, Secure, securityBits and sampleBits definitions used directly in the root statement.",
+        "priority_evidence": "Pinned contract definitions only; no competitor proof or body was read or copied."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34",
+        "title": "VCVio pinned random-oracle presampling and EvalDist probability lemmas",
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "relationship": "Pinned QueryCache API, randomOracle query equation, presampling discard-prefix lemma and EvalDist probability lemmas used below the root theorem in the commutation, joint-draw and exact uniform-sampling arguments.",
+        "priority_evidence": "Standard pinned library lemmas only; the composition bound, commutation proof and sharpness optima are in the submitted source."
+      }
+    ],
+    "discovery_basis": "Read the pinned Scheme, experiment and Secure definitions and asked what one-key security forces on an adversary facing two independent keys in one shared cache. Each index simulates by generating and signing for the other key, which prices the overhead exactly; the second simulation reorders key generations and signings, forcing a commutation lemma for independent programs in the random-oracle model. A weak-key family with marking probability 1/2^64 has matching one-key and two-key optima, so the factor 2 is essentially optimal without Correct. A keyword competitor scan on 2026-12-31 found no exact competitor title; a fresh scan and a brand-new statement_hash check are required before any submission, and private drafts are invisible to such scans."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/two-independent-key-composition.json",
+    "reproduce": "Run the trusted pnp check research/submissions/two-independent-key-composition.json --lean with the post-quantum-signatures config and protocol-pinned tools; expect pass, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7088d6D01B15ba5C62529A20C9120E60c6ecfc5A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the two-independent-key composition question in the pinned experiment definition, designed the two one-key simulations with exact cost accounting, proved commutation of independent programs in the shared-cache random-oracle model, and the weak-key sharpness family with matching one-key and two-key optima, wrote the Lean proof and bundle, and ran the VM compile and axiom checks. AI assistance was used for proof search, drafting and checking; the named wallet signs and submits."
+  },
+  "limitations": "The root binds the two-key win probability W (its type carries the choose/forge adversary types once), the weak-key probability q = 1/2^64 and the total budget T = Bc + Bf + 2*cK + 2*cS + cV as centres; every clause is then stated through those centres, freshness in the equivalent BEq form (proved equal to the pinned decide form in the source), and the security bound as (T + T)/2^securityBits. The weak-key witness clause states not Correct, the one-key optimum exactly q and two-key attainability exactly 2*q - q^2; its deterministic verification, no signing failure, zero keygen/sign/verify costs, signature-size bound, oversized rejection and the two-key upper bound for the witness are proved in the source (tkWeakFields, tkWeakTwoKeyLe) but trimmed from the root statement to fit the canonical statement-size limit. The bound is for two keys, not n keys, and the overhead charges both adversary phases, both key generations, both signings and one verification, matching the pinned Secure budget accounting; a cheaper accounting would need a different security definition. Sharpness holds only in the security-only class: the weak-key family is not Correct, so the factor 2 is not shown optimal among correct or admissible schemes. The classical multi-user observation is prior art; novelty is claimed only for the exact pinned-definition statement with its commutation lemma and matching optima. Merged multi-user work such as PR #4500 is the closest territory neighbour and a follow-on reading is possible; the generic scheme, exact overhead and sharpness differ as disclosed in prior art. Neighbour distinctness rests on a 2026-12-31 keyword title/metadata scan, not on reading competitor proofs; private drafts are invisible."
+}
