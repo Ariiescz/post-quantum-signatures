@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Close-reduction frontier: additive error epsilon must be negligible, bounded is not enough (formal)",
+  "claim": "For pinned VCVio SecurityGame over Unit adversaries, with zero candidate-defined declarations in the root statement: it is not true that a reduction map and an error term epsilon bounded pointwise by 1, with source advantage at most the reduced target advantage plus epsilon at every security parameter and the target game secure against every adversary, imply the source game is secure against every adversary. The witness has epsilon constantly 1 (so the bound is attained), target advantage constantly 0 (hence negligible and target-secure), the closeness inequality tight at 1 = 0 + 1, yet source advantage constantly 1, which is not negligible. Hence the negligible-epsilon hypothesis in secureAgainst_of_close_reduction (and secureAgainst_of_close) cannot be weakened to any constant bound; negligibility of the additive game-hop error is the exact frontier.",
+  "novelty": "Exact hypothesis frontier for the pinned game-hopping theorems. Upstream proves security transfer along a close reduction only under a negligible error term and gives no necessity statement. Here every other hypothesis holds with equality (reduction is the identity, closeness tight, target advantage zero, epsilon attains its bound 1) and only negligibility of epsilon fails, maximally: the conclusion then fails with source advantage 1 at every security parameter. This separates the additive-error axis from the multiplicative polynomial-loss axis and from hybrid step-count: a single hop with bounded but non-negligible error already destroys security, so signature security proofs must budget each hop error as negligible, not merely bounded.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Asymptotics.Security (SecurityGame, secureAgainst, secureAgainst_of_close, secureAgainst_of_close_reduction) and Asymptotics.Negligible (negligible)",
+      "relationship": "Upstream proves transfer under a negligible error term only; no necessity or sharpness statement for the epsilon hypothesis is given."
+    },
+    {
+      "reference": "merged hybrid step-count PR #6093 and closed negligible-frontier PR #3756; closed poly-loss #6146 and provisional cost-closure #6151",
+      "relationship": "#6093 varies the number of hybrid steps with negligible per-step loss; #3756 classifies negligible functions themselves; #6146 is multiplicative exponential loss; #6151 is cost-class closure. None drops or weakens the additive epsilon negligibility in a single close reduction."
+    },
+    {
+      "reference": "research ledger, open PR titles, bricks and PR search (2027-01-01)",
+      "relationship": "Ledger 1988 slugs and 288 open PR titles (re-pulled before submission) 2027-01-01: close-reduction/game-hop/secureAgainst 0 in both (hybrid/negligible slugs are hash-chain, signature combiner, index-bound, signer-failure, QROM, discard-hybrid, dual-verifier and hybrid step-count only). PR search (all states): secureAgainst_of_close 0, secureAgainst_of_close_reduction 0, close reduction negligible epsilon 0, game hopping epsilon negligible 0, negligible epsilon essential 0; SecurityGame secureAgainst only #6146 (closed merit 0, poly-loss) and #6151 (provisional accepted, cost-closure), #6014/#6030 (closed hybrid), #6093 (merged hybrid step-count). No prior submission addresses the epsilon hypothesis of the close reduction."
+    }
+  ],
+  "research_direction": "Pinned VCVio close-reduction epsilon negligibility sharpness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate prior-art search 2027-01-01: Ledger 1988 slugs and 288 open PR titles (re-pulled before submission) 2027-01-01: close-reduction/game-hop/secureAgainst 0 in both (hybrid/negligible slugs are hash-chain, signature combiner, index-bound, signer-failure, QROM, discard-hybrid, dual-verifier and hybrid step-count only). PR search (all states): secureAgainst_of_close 0, secureAgainst_of_close_reduction 0, close reduction negligible epsilon 0, game hopping epsilon negligible 0, negligible epsilon essential 0; SecurityGame secureAgainst only #6146 (closed merit 0, poly-loss) and #6151 (provisional accepted, cost-closure), #6014/#6030 (closed hybrid), #6093 (merged hybrid step-count). No prior submission addresses the epsilon hypothesis of the close reduction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-close-reduction-epsilon-sharp.json",
+    "reproduce": "Version-2 bundle, imports ['Mathlib.Tactic', 'VCVio.CryptoFoundations.Asymptotics.Security'], theorem CloseReductionEpsilonSharp.result. Local Lean 4.36.0 lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound, no sorry/native_decide; triviality 0/1 (simp/decide/rfl/trivial/omega/aesop fail the root); canonical pp.all measured before submission; pnp syntax check before submission (see summary)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xeD8989de283357ccf9E84eeAd43F0952ddb6Ab92",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted (muse-spark): three-gate search, formulated and formalized the exact frontier stated in the claim, with zero candidate-defined root declarations, verified locally with triviality self-check."
+  },
+  "limitations": "The witness uses Unit adversaries, identity reduction, constant epsilon 1 and constant advantages 1 and 0, isolating the additive-error hypothesis from loss factors, step counts and cost classes; it does not classify intermediate decay rates between negligible and constant. Non-milestone jury route; imports only Mathlib.Tactic and pinned VCVio Asymptotics.Security (no Statement.*)."
+}

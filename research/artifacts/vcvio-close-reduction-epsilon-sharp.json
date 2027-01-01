@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Tactic",
+    "VCVio.CryptoFoundations.Asymptotics.Security"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-!\n# The error term in a close reduction must be negligible\n\nThe pinned `SecurityGame.secureAgainst_of_close_reduction` transfers\nsecurity when the source advantage is at most the reduced target advantage\nplus an error term `ε`, provided `ε` is negligible. That negligibility\nhypothesis cannot be weakened to mere boundedness: even with `ε ≤ 1`\npointwise, a target game of advantage `0` at every security parameter\n(hence secure against every adversary) is compatible, via the closeness\ninequality with `ε` constantly `1`, with a source game of advantage `1`\nat every security parameter, which is not negligible. The frontier for\nthe additive error of a game hop is therefore exactly negligibility, not\nany constant bound.\n-/\n\nnamespace CloseReductionEpsilonSharp\n\nopen Filter Asymptotics\nopen scoped ENNReal\n\ntheorem result : ¬ ∀ (g₁ g₂ : SecurityGame Unit) (reduce : Unit → Unit)\n    (ε : ℕ → ℝ≥0∞),\n    (∀ n, ε n ≤ 1) →\n    (∀ A n, g₁.advantage A n ≤ g₂.advantage (reduce A) n + ε n) →\n    g₂.secureAgainst (fun _ => True) →\n    g₁.secureAgainst (fun _ => True) := by\n  intro h\n  have hneg := h ⟨fun _ _ => 1⟩ ⟨fun _ _ => 0⟩ id (fun _ => 1)\n    (fun _ => le_refl 1)\n    (fun _ _ => by simp)\n    (fun _ _ => negligible_of_zero (fun _ => rfl)) () trivial\n  have h0 := hneg 0\n  simp only [pow_zero, one_mul] at h0\n  have huniq := tendsto_nhds_unique h0 tendsto_const_nhds\n  norm_num at huniq\n\nend CloseReductionEpsilonSharp\n",
+  "theorem": "CloseReductionEpsilonSharp.result",
+  "dependencies": []
+}
