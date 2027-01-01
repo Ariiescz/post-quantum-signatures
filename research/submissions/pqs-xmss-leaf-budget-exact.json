@@ -1,0 +1,59 @@
+{
+  "attribution": {
+    "contributions": "Statement and Lean proof: exact lifetime query and byte budget of one leanXMSS key over the pinned EthLib leaf counter and signature size, with adaptive distinct-leaf bound, forced reuse past 2^32, counter attainment of the full lifetime, restart composition and disjointness, and multi-key byte provisioning.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x3df14403292b97e32bf09fba55b6d9096d1fafd9",
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    }
+  },
+  "claim": "Contribution.result machine-checks the exact lifetime budget of one leanXMSS key (height-32 tree, 2^32 one-time leaves) over the pinned EthLib specification objects XMSSLeafCounter/getNextXmssLeafIndex and XMSS_SIGNATURE_SIZE=1556. (1) Adaptive bound: any strategy answering q signing queries at distinct leaves of the tree, adapting freely to earlier answers, has q <= 2^32. (2) Reuse forced: every leaf assignment for 2^32+1 queries repeats a leaf, so query 2^32+1 under one key reuses a one-time leaf unless the signer refuses or rotates keys. (3) Attainment: the pinned counter serves the full 2^32-query lifetime from leaf 0, spending exactly leaves 0..2^32-1 each once and ending at counter 2^32. (4) Restart composition and disjointness: serving q1+q2 in one run equals serving q1, persisting the counter, and serving q2 after restart with leaves concatenated, and batches across a restart are disjoint. (5) Byte budget: every signature is exactly 1556 bytes, a batch carries length*1556 bytes, the full-lifetime batch carries exactly 6,682,969,112,576 bytes. (6) Multi-key provisioning: k*2^32 signatures carry exactly k*6,682,969,112,576 bytes. Consumer: signer implementations and aggregators provisioning key lifetime, rotation, and byte budgets; if false, a signer could exhaust or reuse one-time leaves inside its planned lifetime.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/pqs-xmss-leaf-budget-exact.json",
+    "kind": "formal",
+    "reproduce": "Run the pinned pnp check research/submissions/pqs-xmss-leaf-budget-exact.json --lean. Bundle imports EthLib.Cryptography.Xmss.Leaves and EthLib.Cryptography.Xmss.Types at EthLib@7e6e4b91; root theorem Contribution.result quantifies over the upstream XMSSLeafCounter, getNextXmssLeafIndex, XMSSSignature and XMSS_SIGNATURE_SIZE declarations. Compiled locally 2027-01-01 with lean --trust=0 rc=0 against the pinned EthLib modules built from source, then the hosted-equivalent six-kernel gate on the leanexport of Contribution.result: leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche and con-ron all accept rc=0."
+  },
+  "kind": "lemma",
+  "limitations": "The budget is the counting frontier of the height-32 one-time leaf set and the pinned counter/size objects: it does not model WOTS+ chain security, Merkle authentication paths, hash-function assumptions, or signature verification, and the adaptive bound is over distinct-leaf assignments, so it bounds lifetime queries rather than proving unforgeability. The counter iteration frontier itself is already credited in merged #3856 and is used here only as the attainment mechanism, not restated as the claim.",
+  "novelty": "Fresh dedup 2027-01-01 (gh title search, open+closed, MuncleUscles/post-quantum-signatures): no title states the 2^32 lifetime query budget with forced reuse and byte provisioning; searches for 2^32 leaves XMSS, 4294967296 XMSS, leaf reuse forced, XMSS signature bytes total and 1556 XMSS are empty. Closest credited neighbour is merged #3856, the leaf-counter iteration frontier (draws succeed iff nextLeafIndex+k<2^64, interval leaves, maximal draws), disclosed in the statement; open #2624/#3204 are counter bit-flip/sibling laws and closed #2273 is leaves past the tree. The new step is the system budget the counter serves: adaptive distinct-leaf bound q<=2^32 with attainment by the pinned counter, forced reuse at query 2^32+1, restart composition/disjointness, and exact lifetime and multi-key byte totals at 1556 bytes per signature.",
+  "prior_art": [
+    {
+      "reference": "Merged PR #3856 in MuncleUscles/post-quantum-signatures (credited, XMSS leaf-counter iteration exact frontier)",
+      "relationship": "Closest credited neighbour: iterated pinned draws succeed iff nextLeafIndex+k<2^64 with interval leaves and maximal draws. This submission does not restate that frontier; it claims the system budget above it, namely the adaptive 2^32 lifetime bound, forced reuse at query 2^32+1, restart composition, and exact lifetime/multi-key byte totals."
+    },
+    {
+      "reference": "EthLib.Cryptography.Xmss Leaves and Types at EthLib@7e6e4b91 (pinned Policy v7 library)",
+      "relationship": "Upstream specification objects the root statement quantifies over: XMSSLeafCounter, getNextXmssLeafIndex, XMSSSignature and XMSS_SIGNATURE_SIZE. The library states the objects; the lifetime budget theorem over them is the new step."
+    }
+  ],
+  "research_direction": "Exact lifetime query and byte budgets for hash-based one-time signature keys",
+  "title": "XMSS lifetime budget exact: adaptive signer capped at 2^32 distinct leaves, reuse forced at query 2^32+1, 1556-byte signatures",
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Fresh dedup 2027-01-01 (gh title search open+closed in MuncleUscles/post-quantum-signatures): 2^32 leaves XMSS, 4294967296 XMSS, leaf reuse forced, XMSS signature bytes total and 1556 XMSS searches empty; XMSS leaf counter search found merged #3856 (iteration frontier, disclosed as mechanism), open #2624/#3204 counter bit laws, closed #2273 leaves past the tree. Root statement quantifies over upstream EthLib@7e6e4b91 declarations XMSSLeafCounter, getNextXmssLeafIndex, XMSSSignature and XMSS_SIGNATURE_SIZE, addressing the target rule that closed #6107, with multi-clause quantified proof beyond fixed tactics for the triviality rule.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Pinned library in track Policy v7, EthLib commit 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c.",
+        "reference": "https://github.com/ethereum/EthLib/tree/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Xmss",
+        "relationship": "Upstream specification objects quantified over in the root statement: leaf counter and draw, signature type and size.",
+        "title": "EthLib.Cryptography.Xmss Leaves and Types"
+      },
+      {
+        "authors": [
+          "MuncleUscles contributors"
+        ],
+        "priority_evidence": "Merged PR #3856 found by fresh title search 2027-01-01.",
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3856",
+        "relationship": "Closest credited neighbour, the counter iteration frontier; used only as attainment mechanism and disclosed, not restated as the claim.",
+        "title": "XMSS leaf-counter iteration exact frontier"
+      }
+    ]
+  },
+  "schema_version": 3
+}
