@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned leanXMSS signer tree-work permutation count exact frontier: subtree 233*2^l-1, path 233*(2^32-1)-32, keygen 233*2^32+1",
+  "claim": "Over any unit-cost Keccak-f[1600] permutation read in the upstream EthLib counted monad, for every public parameter, scheme seed, leaf index and secret key: the pinned leanXMSS subtree node LeanXmss.KeyGenerationAndSigning.treeNode at level l (any index) costs exactly 233*2^l-1 permutations, because each of its 2^l one-time keys costs 232 (32 paired chain-seed derivations, 64 chains walked 3 steps each, and the 8-permutation leaf hash of the 1024-byte chain ends) and its 2^l-1 internal nodes cost one each; the authentication path LeanXmss.KeyGenerationAndSigning.treePath, which the signer recomputes from scratch level by level, costs exactly 233*(2^32-1)-32 permutations; and LeanXmss.KeyGenerationAndSigning.keygenFields costs exactly 233*2^32+1 (one seed hash, one parameter hash, and the height-32 root). No input dependence: the counts are exact on every input, not bounds.",
+  "novelty": "Closest prior: closed PR #692 exact verifier work spectrum ({1,100} leanXMSS verification, {271,352,433,515} leanSPHINCS verification) counts verification only, not the signer's tree recomputation or key generation; closed PR #959 counts leanSPHINCS keygen/signing, a different scheme; closed PR #4235 gives the treePath sibling entries, not their cost; upstream EthLib Permutations proves the counted-monad cost lemmas for leanSPHINCS verification (count_keccakHash, count_sequenceFin, count_walkChain) but no leanXMSS treeNode/treePath/keygenFields count. None states the 233*2^l-1 subtree law, the 233*(2^32-1)-32 path total, or the 233*2^32+1 keygen total. Dedup 2026-12-31: PR search (open and closed, metadata only) for treePath permutations, treeNode permutations, oneTimePublicKey permutations and signer path recomputes returned no such count; slug 404 on research submissions and artifacts. Root theorem references pinned LeanXmss.KeyGenerationAndSigning.treeNode, treePath and keygenFields directly.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #692 (closed)",
+      "relationship": "Exact verifier permutation spectrum for leanXMSS/leanSPHINCS verification. Verification cost only; the signer's from-scratch path recomputation and key generation are not counted there."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #959 (closed)",
+      "relationship": "Exact leanSPHINCS keygen/signing permutation counts. Different scheme and different tree geometry (hypertree/FORS, not the height-32 leanXMSS tree)."
+    },
+    {
+      "reference": "EthLib@7e6e4b91 EthLib.Cryptography.Proofs.LeanSphincs.Permutations: Counted, count_keccakHash, count_sequenceFin, count_walkChain",
+      "relationship": "Upstream counted monad and cost lemmas this proof builds on; upstream applies them to leanSPHINCS verification only."
+    }
+  ],
+  "research_direction": "Exact Keccak-f permutation cost of pinned leanXMSS signer tree work: subtree, authentication path and key generation closed forms.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib (Statement.LeanXmss treeNode/treePath/keygenFields, pinned in post-quantum-signatures Policy v7)",
+        "title": "leanXMSS signer tree definitions",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Pinned definitions read at the Policy v7 pin.",
+        "priority_evidence": "post-quantum-signatures .open-math/open-policy.json (Policy v7, EthLib@7e6e4b91)."
+      }
+    ],
+    "discovery_basis": "Each one-time key leaf costs 32+192+8=232 permutations and each internal node one, so a level-l subtree costs 232*2^l+(2^l-1)=233*2^l-1; summing the 32 sibling subtrees of treePath gives 233*(2^32-1)-32, and keygen adds the seed and parameter hashes to the height-32 root."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-leanxmss-tree-path-keygen-permutation-count-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/pq-leanxmss-tree-path-keygen-permutation-count-exact-frontier.json; locally the B_test-wrapped assembly (import Init + EthLib.Cryptography.Proofs.LeanSphincs.Permutations + Mathlib.Data.Fintype.Card + namespace B_test + source) compiles under Lean 4.36.0 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact permutation counts of pinned leanXMSS treeNode (233*2^l-1 at every level), treePath (233*(2^32-1)-32) and keygenFields (233*2^32+1) over any unit-cost permutation."
+  },
+  "limitations": "Counts are Keccak-f[1600] permutation calls of the pinned definitions as written (the signer recomputes sibling subtrees from scratch; a caching implementation would call fewer). The permutation itself is abstract unit-cost; no claim about wall-clock time or gas."
+}
