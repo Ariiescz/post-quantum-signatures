@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact permutation invariance of pinned VCVio lazy random-oracle execution: output multiset and final cache are order-free (formal)",
+  "claim": "Contribution.result proves in Lean 4.36.0 over the pinned VCVio lazy random oracle (import VCVio.OracleComp.QueryTracking.RandomOracle.Commute; dependencies []) the exact permutation-invariance law for finite lists of arbitrary oracle computations. For every oracle spec with sampleable ranges, every two lists of computations related by List.Perm, every initial cache and every continuation, executing the list against OracleSpec.randomOracle while threading the cache gives the same joint distribution (evalDist) of the multiset of all outputs together with the final cache, in either execution order. Scheduling independent hash/signing subroutines against a shared lazy random oracle therefore neither creates nor hides output mass: only the output multiset and final cache matter, never the order. This extends the pinned two-computation swap and the query-list permutation law to arbitrary computation lists retaining all outputs.",
+  "novelty": "Pinned upstream proves two computations commute and that a list of bare queries is permutation invariant through the final cache only, discarding answers. No pinned or prior result treats a list of arbitrary oracle computations under an arbitrary permutation while retaining every output: here the full joint law of the output multiset and final cache, for every continuation, is shown order-free. The closest prior PR (#5863) commutes two fixed EUF-CMA experiments; it has no list, no permutation and no multiset of outputs.",
+  "prior_art": [
+    {
+      "reference": "VCVio pinned OracleComp.QueryTracking.RandomOracle.Commute: evalDist_simulateQ_run_bind_simulateQ_run_swap, evalDist_simulateQ_queryAll_run_bind_of_perm (pinned upstream)",
+      "relationship": "Proves the two-computation swap used in the adjacent-transposition step and query-list permutation through final cache only; no arbitrary computation list with retained outputs, which is proved here."
+    },
+    {
+      "reference": "post-quantum-signatures PR #5863 (closed): two EUF-CMA experiments sharing one lazy random oracle commute in distribution",
+      "relationship": "Fixed pair of experiments; no finite list, arbitrary permutation, or output-multiset joint law."
+    }
+  ],
+  "research_direction": "Exact structural laws for lazy random-oracle execution in signature security experiments.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2027-01-01: GitHub post-quantum-signatures randomOracle+perm 0 PRs, evalDist_simulateQ_run_bind 0, queryAll+perm 0, mapM+randomOracle 0; closest lazy-RO commute PR #5863 is a fixed pair. Local submissions grep for the upstream swap/queryAll names: 0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/lazy-random-oracle-permutation-invariance.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON; locally the assembled import+source compiles under Lean 4.36.0 with axioms [propext, Classical.choice, Quot.sound] only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified that pinned upstream stops at two computations and bare query lists, and proved permutation invariance for arbitrary computation lists retaining the output multiset and final cache for every continuation."
+  },
+  "limitations": "Distribution equality for the output multiset and final cache under permutation of a finite computation list against one lazy random oracle; it does not claim equality of the ordered output list, nor anything about adaptive scheduling where later computations depend on earlier outputs."
+}
