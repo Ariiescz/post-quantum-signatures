@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact diagonal-distance moment spectrum of pinned leanXMSS WOTS+C acceptance: 8x8 grid moment 208..469, rigid extremes (formal)",
+  "research_direction": "Pinned leanXMSS WOTS+C acceptance as an 8x8 grid: diagonal-distance |row-column| moment of the digit word.",
+  "claim": "Write w(i)=|r-c| for chain i=8r+c in the 8x8 grid and S x = sum_i w(i)*x_i. Contribution.result proves: (1) 208 <= S x <= 469 and every integer in between is attained, 262 values with no gaps; (2) S x decomposes over the fifteen grid diagonals: S x = sum_d |d-7| * diag_d(x) where diag_d is the digit sum on diagonal r-c=d-7, the diagonal loads sum to 133, and each load is at most 3*(8-|d-7|), three times its diagonal length; (3) the level decomposition S x = L_1+L_2+L_3 with k_1+k_2+k_3=133 for level counts k_t and level moments L_t; (4) reversal invariance S(rev x)=S x, since reversing the index maps (r,c) to (7-r,7-c) and preserves |r-c|; (5) both extremes are rigid: S x=469 iff every main-diagonal chain (w=0) is 0, every chain with w>=2 is 3, and the w=1 chains carry total 7, and S x=208 iff every chain with w<=3 is 3, every chain with w>=5 is 0, and the w=4 chains carry total 1. The eight diagonal-distance levels have chain counts 8,14,12,10,8,6,4,2 (capacities 24,42,36,30,24,18,12,6); the bounds come from exact per-coordinate dual certificates (marginal weights 1 and 4) whose slack vanishes exactly on the extremal forms, and attainability is by unit transfers from a weight-k chain to a weight-(k+1) chain, a word with no such transfer being forced to the maximum by the level capacities.",
+  "novelty": "Measured 2027-01-01 over 1967 submission files on the research branch (head faf617e6) and 269 open PR titles: 'diagonal distance', 'main diagonal', 'rook' and 'bishop' each have 0 mentions in submission contents and the slug is free; the two open-PR title hits for 'diagonal' concern anti-diagonal order ideals and a hazard-charge diagonal, not digit words. Nearest neighbours measure monotone grid paths, matrix-complementary codewords, rectangular pair budgets, antipodal chain distance and chain-order torque; none weights digits by distance from the main diagonal of the 8x8 chain grid, decomposes the statistic over the fifteen diagonals with per-diagonal capacity bounds, or determines its exact no-gap spectrum and rigid extremes. The statistic is invariant under grid transpose and 180-degree rotation but not under arbitrary chain permutations, ",
+  "limitations": "The diagonal-distance moment is a statistic of the digit word and the 8x8 chain indexing only; no claim about hash-chain execution, digest preimages, or signature security. The spectrum and rigid extremes are for the pinned parameters (64 chains, digits [0,3], target 133); the transfer attainability argument does not count words in each fibre.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leansphincs-leanxmss-monotone-grid-path-frontier-exact.json",
+      "relationship": "Monotone grid paths over an 8x8 layout. Path combinatorics over grid cells; here the digit word itself is weighted by each cell's distance from the main diagonal and the exact moment spectrum is determined."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leanxmss-matrix-complementary-codeword-frontier.json",
+      "relationship": "Matrix-complementary codewords in a grid layout. A complementarity property of codewords; here a single deterministic diagonal-distance statistic of the pinned acceptance layer, with a fifteen-diagonal load decomposition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/rectangular-pair-budgets.json",
+      "relationship": "Rectangular pair budgets over row/column structure. Budget constraints on pairs; here the diagonal-distance moment itself is determined exactly, spectrum and extremes included."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leanxmss-wotsc-antipodal-distance-spectrum-exact.json",
+      "relationship": "Antipodal distance spectrum between opposite chains. A pairwise distance statistic; the diagonal-distance moment is a one-body weight |r-c| per chain, invariant under reversal rather than built from antipodal pairs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leanxmss-wotsc-chain-order-torque-spectrum-exact.json",
+      "relationship": "Chain-order torque moment in one-dimensional chain order. A positional weight along the chain sequence; here the weight is two-dimensional grid geometry, distance from the main diagonal, with a fifteen-diagonal decomposition."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "On 2027-01-01, after signatures #6063 (binary-weight moment) was finally rejected by the jury with 0 points and a signatures slot opened, candidate families were screened against 1967 research-branch submissions (head faf617e6) and 269 open PR titles; diagonal distance from the main diagonal of the 8x8 chain grid had no hits. Its spectrum was verified by exact dynamic programming over the eight diagonal-distance levels (262 values, no gaps) before formalisation.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-wotsc-diagonal-distance-moment-spectrum-exact.json",
+    "reproduce": "Run pnp check research/submissions/leanxmss-wotsc-diagonal-distance-moment-spectrum-exact.json with the pinned tools. Contribution.result is proved over Statement.LeanXmss plus specific Mathlib modules (no sorry, no native_decide, no Fintype.card of a subtype); the root let-binds the diagonal weight, moment, level counts, level moments, diagonal loads, level totals and reversal once, with no self-defined names in the statement."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Candidate selection, coverage checks, proof and submission draft by Muse Spark (Meta AI) via Muse, directed by the account owner.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xC39caEf59a3038dfe2Fd9FC28f0E36CE170C4da8"
+  }
+}
