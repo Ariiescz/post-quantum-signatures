@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Enumeration independence of the pinned VCVio frozen-rerun eager table: every surjective enumeration gives the same joint law (formal)",
+  "claim": "Contribution.result proves in Lean 4.36.0 over pinned VCVio rewinding (import VCVio.CryptoFoundations.Rewinding.Eager; dependencies []) that the eager table of frozen reruns is enumeration-independent. For every ResetPolicy P, run family, and two enumerations qs, qs' of the input type equipped with sections idx, idx' selecting an occurrence of every input, the table obtained by drawing every enumerated input once through P.draw and reading entry q at occurrence idx q has exactly the same distribution as the table obtained from qs' and idx'. Repeated occurrences and enumeration order therefore do not change the joint law: the eager table is the canonical joint distribution of all frozen reruns of a Sigma-protocol prover, which is what Fiat-Shamir rewinding extraction consumes.",
+  "novelty": "Upstream defines eagerTable through an arbitrary Fintype.equivFin enumeration and proves draw_marginal, attempt_eagerTable, eagerTable_settled and prefix consistency, but never that the law is independent of that arbitrary enumeration, nor that redundant repeated occurrences leave it unchanged. Prior rewinding work is distinct: #5286 is the expectedCalls tail-sum, threshold extraction is in judging, and fixed-tape results concern a single tape. The new step is exact invariance of the full joint table law under every surjective re-enumeration, proved by identifying both laws with one black-box attempt that queries the first enumeration.",
+  "prior_art": [
+    {
+      "reference": "VCVio pinned CryptoFoundations.Rewinding.Eager: eagerTable, draw_marginal, attempt_draw, attempt_eagerTable (pinned upstream)",
+      "relationship": "Defines the table via an arbitrary equivFin enumeration and proves marginals/attempt law; no enumeration-independence or repeated-occurrence invariance."
+    },
+    {
+      "reference": "GitHub PR #5286 exact tail-sum frontier of rewinding expected calls (closed)",
+      "relationship": "Expected complete-run count decomposition; no joint table law."
+    },
+    {
+      "reference": "GitHub PR #5259/#5419 fixed private tape faithfulness/diagonal (closed)",
+      "relationship": "Single-tape rerun faithfulness; not the finite eager table over all inputs."
+    }
+  ],
+  "research_direction": "Canonical joint law of frozen Sigma-prover reruns for Fiat-Shamir rewinding extraction.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2027-01-01: GitHub eagerTable 0, ResetPolicy draw 0, runWorld 0, draw_marginal 0 in post-quantum-signatures; local submissions and reserves grep eagerTable 0. Discarded least-error/TV/bad-event, VectorPedersen hiding #5329/#6077, Sync CompletePerKey #2959, HashAndSign partitions, CoordinateFork sharp #5528, BatchProof.map #4655, commitment #6101/#6104 open, incomparable length-two #6110 open."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rewinding-eager-table-enumeration-invariance.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON; locally the assembled import plus source compile with Lean 4.36.0 (EthLib lake env, trust 0), axioms within propext/Classical.choice/Quot.sound, pp.all about 2.5KB."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified that upstream eagerTable depends on an arbitrary enumeration with no independence theorem, formulated invariance under every surjective enumeration with a section including repeats, and proved it via the attempt law plus a counted query-all algorithm, screening size, triviality and anchoring before claiming."
+  },
+  "limitations": "Equality is in distribution of the table alone; the final persistent world after drawing can depend on the enumeration, and no claim is made about it. Enumerations must be surjective with a chosen section; a non-surjective list does not determine entries outside its range."
+}
