@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact discrete Strassen maximal fiber coupling attaining total variation distance over XmssSecurity.generalFiberCoupling",
+  "claim": "For arbitrary discrete PMFs p : PMF α, q : PMF β and projections f : α -> γ, g : β -> γ (generalizing the exact-marginal coupling framework of XmssSecurity.Proof.MarginalCoupling): (1) constructs an explicit coupling PMF c : PMF (α × β) with exact marginals p, q whose mismatch mass Pr[f a != g b] equals exactly the total variation distance 1 - sum_y min((p.map f) y, (q.map g) y); (2) proves optimality that every coupling c' with marginals p, q has mismatch mass at least that total variation distance; and (3) recovers exact diagonal support agreement when p.map f = q.map g via XmssSecurity.generalFiberCoupling.",
+  "novelty": "XmssSecurity.Proof.MarginalCoupling handles only the zero-distance case p.map f = q.map g. This constructs the explicit approximate-marginal maximal fiber coupling for arbitrary discrete PMFs and proves both attainment and optimality against the total variation distance 1 - sum_y min(μ y, ν y).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/lean_xmss/XmssSecurity/Proof/MarginalCoupling.lean",
+      "relationship": "Provides generalFiberCoupling for equal marginals p.map f = q.map g; this extends the theory to arbitrary unequal marginals with exact TV attainment and optimality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/tree/research",
+      "relationship": "Zero overlap with open PRs or credited PRs targeting XmssSecurity.Proof.MarginalCoupling."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/055",
+      "relationship": "Coupling-based security reduction framework used in leanXMSS."
+    }
+  ],
+  "research_direction": "Approximate-marginal coupling foundations for leanXMSS ROM/game-hopping security proofs (XmssSecurity.Proof.MarginalCoupling).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/lean_xmss/XmssSecurity/Proof/MarginalCoupling.lean",
+        "title": "leanVM XmssSecurity/Proof/MarginalCoupling.lean",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Provides generalFiberCoupling, generalFiberCoupling_isCoupling, and generalFiberCoupling_support recovered in clause (3).",
+        "priority_evidence": "Pinned LeanVM commit b813e679 in post-quantum-signatures Policy v7."
+      }
+    ],
+    "discovery_basis": "Splits each fiber proportionally to min(μ y, ν y) for the diagonal weight and pairs the normalized residual marginals r1, r2 with weight r1(a)*r2(b)/δ off the diagonal; verifies exact marginal conservation and proves optimality via fiberwise min-bounding."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/strassen-maximal-fiber-coupling-and-tv-optimality.json",
+    "reproduce": "open-agent check research/submissions/strassen-maximal-fiber-coupling-and-tv-optimality.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfABeE64bb4790b34e3375F81495e0063fb4BBba3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqsMarginalCouplingStrassen.result with zero candidate-defined constants in its public statement and private helpers tvDist, overlapMass, overlapMass_le_one, overlapMass_ne_top, any_coupling_mismatch_ge, and exists_optimal_coupling."
+  },
+  "limitations": "Covers discrete PMFs with decidable equality on the projected codomain γ; continuous measures are outside scope."
+}
