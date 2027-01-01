@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Fischlin signature key-only unforgeability from a hard relation, message chosen by the forger (pinned VCVio)",
+  "claim": "FischlinNma.result (no dependency, pinned VCVio@de1c84d6) proves key-only unforgeability (EUF-NMA) of VCVio's Fischlin signature (Fischlin/Defs.lean line 154, the transform that turns a Sigma protocol, such as a lattice or MPC-in-the-head identification scheme, into a signature with straight-line extraction) in its classical random-oracle runtime, from a hard relation, with the message chosen by the forger after its oracle queries. For every specially sound Sigma protocol with unique responses, generable relation hr, rho, b, S, and every forger A in VCVio's eufNmaExperiment (SignatureAlg.lean line 517) making at most Q random-oracle queries on every generated key: eufNmaAdvantage (Fischlin.runtime) A <= Pr[hardRelationExperiment hr (reduction A)] + knowledgeSoundnessError Q rho b S, the pinned error (Q+1)(S+1)C(S+rho-1, rho-1)/2^(b rho). The solver runs A through upstream's knowledgeRun (ExtractionGuarantee.lean line 38: logged lazy oracle, then onlineExtract on A's proof and log) and returns the witness. No bound on rho is assumed.\nUpstream's knowledgeSoundness (Induction.lean line 708) fixes the statement and the message before the prover starts (ExtractionGuarantee.lean line 18), and upstream states no unforgeability theorem for Fischlin (Induction.lean lines 722-728 leave the EUF-CMA corollary unstated). A forger picks its message after seeing hash answers, so the fixed-message bound does not apply to it; this is the first unforgeability bound for the pinned Fischlin signature, with the same error as the fixed-message bound.",
+  "novelty": "New: (1) adaptive-message knowledge soundness (nmaMiss_le): the acceptance-while-the-extractor-misses event for a prover that outputs its own message is bounded by the pinned knowledge error. Upstream's supermartingale induction is generic in its slot key, but its Fischlin instantiation (ksRelevant, Induction.lean line 391) fixes the message; here relevance ignores the message and the slot key is (message, commitment list), with cell injectivity, deadness and the leaf bound proved again for it; (2) the reduction of EUF-NMA to the hard relation through the online extractor, and the bridge from VCVio's eufNmaAdvantage under Fischlin.runtime to the logged run. Reused: upstream's private knowledge-soundness machinery (Extraction, Potential, Induction, about 100 KB) is copied unchanged apart from visibility and namespace, so a later bundle can import it; knowledgeRun, onlineExtract and the error are used by name.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/Fischlin/KnowledgeSoundness/Induction.lean",
+      "relationship": "Pinned upstream (Apache-2.0): knowledgeSoundness for a fixed statement and message and its private induction, copied here and re-instantiated with the message in the slot key."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/Fischlin/ExtractionGuarantee.lean",
+      "relationship": "Pinned upstream: knowledgeRun and the recovery bound for a fixed message; knowledgeRun is the solver's core here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg.lean",
+      "relationship": "Pinned upstream: EufNmaAdversary, eufNmaExperiment and eufNmaAdvantage, the game bounded here, used unchanged."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4932",
+      "relationship": "Credited, another author: exact recovery identity of knowledgeRun for a fixed message; no unforgeability bound and no adaptive message."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5213",
+      "relationship": "Credited, another author: Fischlin verification defect at zero repetitions; at rho = 0 the bound here is at least 1 and so consistent with it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5861",
+      "relationship": "Credited, another author: straight-line extraction for generic commit-and-prove blind signatures in the parallel QROM, in its own model; not the pinned Fischlin scheme."
+    }
+  ],
+  "research_direction": "Unforgeability of Sigma-protocol signatures with straight-line extraction (Fischlin) toward EUF-CMA",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/Fischlin/KnowledgeSoundness/Induction.lean",
+        "title": "Fischlin knowledge soundness via online extraction (VCVio)",
+        "authors": [
+          "Oleksandr Vovkotrub",
+          "Devon Tuma"
+        ],
+        "relationship": "Pinned upstream proof whose induction is re-keyed here for an adaptive message.",
+        "priority_evidence": "Pinned library commit de1c84d6 of the track's Policy v7."
+      }
+    ],
+    "discovery_basis": "PRs of every state up to #6137 and all credited records searched on 2027-01-01 (Fischlin, straight-line, online extractor, key-only, EUF-NMA, hard relation): no unforgeability bound for the Fischlin signature."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fischlin-key-only-unforgeability-adaptive-message-hard-relation.json",
+    "reproduce": "Run pnp check research/submissions/fischlin-key-only-unforgeability-adaptive-message-hard-relation.json --lean on the pinned Policy v7 verifier. Imports VCVio.CryptoFoundations.Fischlin.ExtractionGuarantee and four VCVio and Mathlib modules; the selected theorem is FischlinNma.result; no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "A Claude Opus agent working for the submitter re-keyed the induction for an adaptive message and proved FischlinNma.result. The copied VCVio code (Extraction, Potential and Induction files, by Oleksandr Vovkotrub) stays under its Apache-2.0 license, with its notice kept in the source."
+  },
+  "limitations": "Classical single-key random-oracle model, not the quantum one. Key-only attack: the forger sees no signatures, so this is not EUF-CMA (simulating the Fischlin signer without the witness is not done). The bound is conditional on the hardness of the relation; no Sigma protocol instance is proved special sound. The message and witness types must be inhabited: the solver feeds upstream's knowledgeRun a placeholder message, whose verdict it ignores, and returns a default witness when extraction fails. Large bundle: most of the source is upstream's copied proof. No FORS predicate or byte and gas model applies; the tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, N/A, N/A, N/A, 0)."
+}
