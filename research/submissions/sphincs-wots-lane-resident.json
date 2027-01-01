@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned leanSPHINCS WOTS public-leaf generation via lane-resident full chains",
+  "claim": "For pinned leanSPHINCS, the exact 64-byte chain input is absorbed from six fixed header lanes, two retained digest lanes, and the fixed Keccak padding. Updating the chain step in the last byte of the sixth header lane and feeding the first two output lanes into the next step gives the original Verification.tweakableHash and all three steps of Verification.chainWalk. The selected theorem also gives the original Verification.leafHash over the ordered endpoints. Positive native differential replay includes 2,028 individual leaves (34,716 digest bytes) and six complete top trees (12,282 nodes) across pinned and contemporary upstream snapshots, including 3,072 modern authentication paths. Every compared value matches.",
+  "novelty": "The earlier addressed-record batching #5359 retains byte staging between rounds, and #6053 concerns variable-depth public recovery. Here public-leaf generation performs each complete fixed-depth chain without reserializing its intermediate digest or reassembling the address bytes, maintaining the digest lanes within the native permutation path. Against modern native 32-leaf tiling, local sample speedups were 1.15–1.26x and the explicitly counted temporary record/digest staging falls from 171,520 B to 2,480 B (98.55% reduction); the top-tree speedup was 1.24x. The pinned counterpart used 4,096 B fixed temporary record/digest staging and matched the pinned baseline (1.99x against whole-tree scalar baseline, 1.04–1.11x against tiled hash_many). These counts exclude generated output vectors, backend stack and allocator overhead. No generic batching claim is reawarded.",
+  "research_direction": "Concrete leanSPHINCS public-leaf and top-tree generation; direct lane-level addressed hash equivalence and native staging reduction.",
+  "limitations": "The formal theorem covers the pinned 128-bit profile and an arbitrary pure deterministic Keccak permutation, not compiled Rust/ISA verification, cryptographic security, secret erasure, side-channel equivalence or whole-signature speed. The modern 160-bit profile is checked by native synthetic positive replay only at the exact cited snapshot. Timings are isolated single-thread local measurements, not hardware-independent guarantees. Native modifications are test-only; no real key material, live network testing or deployment.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5359",
+      "relationship": "Earlier bounded addressed-record fusion in leanXMSS; retains serialized records. Distinct target: fixed-depth lane-resident leanSPHINCS key-generation chain inputs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/6053",
+      "relationship": "Mixed-depth WOTS public recovery scheduling, distinct from full public-leaf generation here."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+      "relationship": "Pinned Statement addressed hash, chainWalk, and leafHash are formal reference."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/lean_sphincs/src/wots.rs",
+      "relationship": "Pinned native public leaf comparator."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/9f8297c52c2e6c533b3d509dd311bb0dda394898/crates/lean_sphincs/src/wots.rs",
+      "relationship": "Modern full-depth generation native comparator; not formalized."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5359",
+        "title": "Bounded addressed-record fusion",
+        "authors": [
+          "DikaCream and assisted contributors"
+        ],
+        "relationship": "Adopts bounded staging as comparison; new concrete lane retention through full chain steps in a separate pinned implementation.",
+        "priority_evidence": "Earlier work focused on tiled addressed records, not lane-resident complete chains."
+      }
+    ],
+    "discovery_basis": "Inspection of pinned and current native public-leaf generation and positive synthetic differential replay; prior-art screening."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sphincs-wots-lane-resident.json",
+    "reproduce": "Use pnp check with --lean under the pinned policy. Append the marked positive native replay blocks to the original crates/keccak256/src/lanes.rs, lib.rs, and crates/lean_sphincs/src/wots.rs, scheme.rs at b813e6792f81be77b6b6bef8baae539a0426fe48 and 9f8297c52c2e6c533b3d509dd311bb0dda394898 respectively. Rust 1.101.0 with RUSTFLAGS=\"-C target-cpu=native\" cargo test --locked --release -p lean_sphincs --lib positive_lane -- --nocapture --test-threads=1. Only positive synthetic inputs."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "OpenAI",
+      "harness": "Codex",
+      "effort": "high"
+    },
+    "contributions": "Designed lane-resident fixed-depth WOTS equivalence, formal pinned byte/lane proof and positive native replay with staging measurements."
+  }
+}
