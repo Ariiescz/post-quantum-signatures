@@ -1,0 +1,104 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tight Parallel-QROM (MAXDEPTH) Post-Quantum Adaptor Signatures: Sharp Unlinkability, Multi-User aWE-CMA Extraction & Key-Free Pre-Signature Privacy",
+  "research_direction": "Parallel-QROM (MAXDEPTH) security of post-quantum homomorphic and lattice norm-bounded adaptor signatures with straight-line extraction and key-free privacy",
+  "claim": "Proves `ParallelQromAdaptorSigTight.result` (dependencies `[]`, 0 self-definitions in the statement, baseline-only over pinned `VCVio` and `QuantumFoundations`) for post-quantum homomorphic and lattice norm-bounded Fischlin-Unruh adaptor signatures in a single domain-separated quantum random oracle `H : X -> Y` (via injective `enc`), homomorphism `Φ : W_ad -> G_ad` (`Φ (a + b) = Φ a + Φ b`), and norm predicates `shortPre`, `shortWit`, `shortFull`, `shortExt` satisfying `shortPre s -> shortWit w -> shortFull (s + w)` and `shortPre s -> shortFull z -> shortExt (z - s)`.\n\nEstablishes three unified guarantees inside `QuantumRuntime` under `MAXDEPTH` charge bounds (`d` parallel query depth, `Q` total query points):\n1. Completeness, Adaptability, Universal Deterministic Extraction & Sharp Adapt-vs-Sign Unlinkability: Honest pre-signatures verify under `verA st shortPre`, adapt via `s + w` to full signatures verifying under `verA 0 shortFull` whenever `Φ w = st ∧ shortWit w = true`, and honest full signatures verify under `verA 0 shortFull`. Any matching pair with `sC pS = sC fS` deterministically extracts `w = sW0 fS - sW0 pS` with `Φ w = st ∧ shortExt w = true`. For uniform `s <- Spre` vs `z <- Sfull`, adapt-vs-sign total-variation distance satisfies `<= 1 - |Spre| / |Sfull|` (identically `0` when `Spre = Sfull`) and exact attainment `= 1 - |Spre| / |Sfull|` on `shortPre (sW0 σ - w)`.\n2. Unified Parallel-QROM (`MAXDEPTH`) Straight-Line `m`-Instance Extractor & Live-Adaptive Multi-User `aWE-CMA` Witness Extractability: For any stateful `(d, Q)`-bounded `prog` over arbitrary classical oracle `(g, nxt, l₀)`, there exists a zero-query (`d = 0, Q = 0`) trace-preserving compressed-oracle simulator `(B, ρB, pj)` such that for any `k`-special-sound base sigma protocol, `μ`-bounded challenge decoder `decH`, `m` output tuples `(outPK, outM, outS)`, and pre-signature log `preLog`, outputting `m` valid full signatures without yielding a short `Φ`-witness (`Φ (sW0 σ - s) = st ∧ shortExt (sW0 σ - s)`) for any logged `(j, st, s)` has probability `<= (√p_ext + (√(8 d Q μ (k-1)^t / |Y|) + √(32 Q^3 / |Y|) + √(2 m μ (k-1)^t / |Y|) + √(2 m t / |Y|)) √(tr ρ))^2`, where `p_ext` is the probability `B` straight-line extracts all `m` secret keys with fresh commitments (zero rewinding, zero `|Chal|` loss; specializes at `preLog = False` to `m`-instance extraction and at `m = 1` to multi-user `aWE-CMA`, yielding factor-1 `aEUF-CMA` by union bound).\n3. Full Adaptive Parallel-QROM (`MAXDEPTH`) Key-Free Pre-Signature Simulation Privacy (Same-RO `pk = H (inPK sk)`): Against any adaptive `(d, Q)`-bounded distinguisher querying `pk` and choosing `(m, st)`, real pre-signatures are indistinguishable from a key-free simulator sampling uniform `pk <- Y` and reprogramming only the `1 + t` transcript points via `Fin.foldl`, within `(8 √(d Q / |Salt|) + 4 √(d Q · p_unopen) + ε_hvzk + 4 √(d Q / |SK|)) · tr ρ` (zero `+ 1 / |SK|` diagonal loss).",
+  "novelty": "First machine-checked Parallel-QROM (`MAXDEPTH`) end-to-end security proof for post-quantum homomorphic and lattice norm-bounded adaptor signatures in a single unified RO, simultaneously proving sharp short-ball adapt-vs-sign unlinkability (upper bound and exact attainment), zero-rewinding straight-line multi-user `aWE-CMA` witness extractability with arbitrary live classical pre-signature oracles, and full adaptive key-free pre-signature simulation privacy under same-RO key derivation `pk = H (inPK sk)` with zero `+ 1 / |SK|` diagonal loss.\n\nClosest prior art: `#5861` proves live 2-port Parallel-QROM commit-and-prove blind signatures and `#5947` proves live 2-port Parallel-QROM linkable ring signatures (neither models homomorphic statement locking, short-ball adapt-vs-sign unlinkability, `aWE-CMA` witness extractability, or adaptive key-free pre-signature simulation privacy); `#1095` and `#1146` study WOTS+C combinatorics; `pq-theory#4683` and `#4908` establish generic Unruh/SE-NIZK building blocks without adaptor signature locking, norm-bounded short-ball TV sharpness, or key-free pre-signature simulation.\n\nNew proof steps: (1) Exact short-ball shift-inclusion TV analysis (`adaptor_unlinkability_tv_exact`) establishing both the universal bound `1 - |Spre| / |Sfull|` and exact attainment via the shifted-ball event `shortPre (w - w₀)`. (2) Unified compressed-oracle `m`-instance `aWE-CMA` extraction linking `shortExt` difference closure and `Φ`-homomorphism to fresh-commitment straight-line key extraction inside a single `(d, Q)`-query `QuantumRuntime` without rewinding or `|Chal|` loss. (3) Five-hybrid stateful Parallel-QROM simulation privacy reduction (`sim_step1`..`sim_step5`) combining salt-domain isolation, boundary pushdown (`abs_diff_pushdown_to_boundary`), unopened-response hiding, HVZK transcript replacement, and same-RO `pk = H (inPK sk)` diagonal-free decoupling, bridged to explicit `Fin.foldl` pointwise RO reprogramming.",
+  "prior_art": [
+    {
+      "reference": "Aumayr, Ersoy, Erwig, Faust, Hostakova, Maffei, Moreno-Sanchez & Riahi (ASIACRYPT 2021 / ePrint 2020/476)",
+      "relationship": "Formalizes the UC/game-based adaptor signature framework (pre-signing, adapting, witness extraction, aWE-CMA, aEUF-CMA, and pre-signature privacy) for atomic swaps and payment-channel networks; formalized and proved here in the Parallel-QROM (MAXDEPTH) model for post-quantum homomorphic and lattice norm-bounded schemes."
+    },
+    {
+      "reference": "Esgin, Ersoy & Erkin (ASIACRYPT 2020 / ePrint 2020/545)",
+      "relationship": "Introduces post-quantum lattice adaptor signatures (LAS) with norm-bounded short-ball pre-signature/full-signature predicates and extraction norm slack; extended here with exact sharp TV unlinkability (`1 - |Spre|/|Sfull|` upper bound and attainment), zero-rewinding Parallel-QROM aWE-CMA extraction, and adaptive key-free pre-signature privacy."
+    },
+    {
+      "reference": "Unruh (EUROCRYPT 2015 / ePrint 2014/587) & Zhandry (CRYPTO 2019 / ePrint 2018/180)",
+      "relationship": "Provide the Unruh transform for straight-line QROM extraction and compressed-oracle recording; generalized here to width-w parallel (MAXDEPTH) stateful QuantumRuntime execution for unified m-instance adaptor aWE-CMA extraction with zero |Chal| loss."
+    },
+    {
+      "reference": "Ambainis, Hamburg & Unruh (CRYPTO 2019 / ePrint 2018/904) & Chung, Guo, Liu & Qian (FOCS 2020 / ePrint 2020/1305)",
+      "relationship": "Provide O2H and Parallel-QROM (MAXDEPTH) query-depth bounds; extended here to stateful adaptive key-free pre-signature simulation privacy with same-RO pk = H (inPK sk) derivation and zero +1/|SK| diagonal loss."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #5861, #5947, #1095, #1146 and MuncleUscles/pq-theory #4683, #4908",
+      "relationship": "#5861 (blind signatures) and #5947 (linkable ring signatures) treat distinct PQ signature primitives; #1095/#1146 address WOTS+C combinatorics; pq-theory#4683/#4908 treat generic Unruh/SE-NIZK. This PR is the first formal Parallel-QROM security theorem for post-quantum adaptor signatures."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6 & lean-crypto-foundations/QuantumFoundations@5ecbeec2",
+      "relationship": "Imported unchanged: quantum oracle runtime, Kraus decompositions, subinstruments, and query charge bounds."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/476",
+        "title": "Generalized Channels from Limited Blockchain Scripts and Adaptor Signatures",
+        "authors": [
+          "Lukas Aumayr",
+          "Oguzhan Ersoy",
+          "Andreas Erwig",
+          "Sebastian Faust",
+          "Kristina Hostakova",
+          "Matteo Maffei",
+          "Pedro Moreno-Sanchez",
+          "Siavash Riahi"
+        ],
+        "relationship": "Defines the adaptor signature primitive and security notions (adaptability, witness extraction, aWE-CMA, aEUF-CMA, and privacy); formalized and proved here in Parallel-QROM (MAXDEPTH) for post-quantum schemes.",
+        "priority_evidence": "ASIACRYPT 2021 / IACR ePrint 2020/476."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2020/545",
+        "title": "Post-Quantum Adaptor Signatures and Payment Channel Networks",
+        "authors": [
+          "Muhammed F. Esgin",
+          "Oguzhan Ersoy",
+          "Zekeriya Erkin"
+        ],
+        "relationship": "Introduces lattice norm-bounded post-quantum adaptor signatures with short-ball pre/full/extraction predicates; extended here with exact TV unlinkability sharpness, zero-rewinding straight-line Parallel-QROM aWE-CMA extraction, and adaptive key-free simulation privacy.",
+        "priority_evidence": "ASIACRYPT 2020 / IACR ePrint 2020/545."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2014/587",
+        "title": "Non-Interactive Zero-Knowledge Proofs in the Quantum Random Oracle Model",
+        "authors": [
+          "Dominique Unruh"
+        ],
+        "relationship": "Introduces the Unruh transform for straight-line QROM extraction; adapted here to parallel MAXDEPTH stateful QuantumRuntime extraction for multi-user adaptor signatures.",
+        "priority_evidence": "EUROCRYPT 2015 / IACR ePrint 2014/587."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2020/1305",
+        "title": "Tight Quantum Time-Space Tradeoffs for Function Inversion",
+        "authors": [
+          "Kai-Min Chung",
+          "Siyao Guo",
+          "Qipeng Liu",
+          "Luowen Qian"
+        ],
+        "relationship": "Provides Parallel-QROM (MAXDEPTH) depth-query tradeoff foundations used across both the compressed-oracle extractor and the five-hybrid simulation privacy proof.",
+        "priority_evidence": "FOCS 2020 / IACR ePrint 2020/1305."
+      }
+    ],
+    "discovery_basis": "On 2027-01-01 we surveyed MuncleUscles/post-quantum-signatures and MuncleUscles/pq-theory (open, merged, and closed PRs matching adaptor, pre-signature, aWE-CMA, aEUF-CMA, unlinkability, lock, payment channel). No formal Parallel-QROM (MAXDEPTH) security theorem for post-quantum adaptor signatures exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-adaptor-sig-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-adaptor-sig-tight.json --lean` (Policy v7, `lean4:4.36.0`, dependencies `[]`). Local: axioms `['Classical.choice', 'Quot.sound', 'propext']`, `bundle_hash` `b1b6317b7b21418093b6a20602b5bf76efa38ee7503d75335e809aab2f57df35`, `statement_hash` `d198713b2d11e62d54b70abeebb6bd9945331108be1ea6fd3510ae32402c7bd3` (32668 B), source 233064 B, bundle 236267 B, `leanexport` 254.80 MB / 4,698,906 interned nodes, `IntakeProbe` 103.2s (`truncated: false, fallen: 0, Init: 53, Mathlib: 56, PolyFun: 2, QuantumFoundations: 10, VCVio: 16`), 6/6 kernels PASS (230.9s): leanchecker 42.2s, leanchecker-paranoid 49.8s, lean4lean 50.6s, nanoda_bin 12.9s, con-leche 33.2s, con-ron 42.1s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `ParallelQromAdaptorSigTight.result` (zero dependencies), ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models the domain-separated hash `H : X -> Y` as a quantum random oracle (QROM) rather than a concrete sponge or compression function, and requires a `k`-special-sound base sigma protocol with HVZK simulator and unopened-response min-entropy bound `p_unopen`. Part (1) establishes sharp adapt-vs-sign total-variation unlinkability for uniform short-ball sampling (`Spre` vs `Sfull`) per fixed statement/witness, which vanishes identically when `Spre = Sfull` (e.g., group-based or rejection-sampled full-domain schemes) and equals `1 - |Spre| / |Sfull|` for additive lattice short-ball schemes without rejection sampling. Part (2) models pre-signing queries via an arbitrary stateful classical oracle `(g, nxt, l₀)` interleaved with width-`w` parallel QROM superposition queries; quantum superposition signing queries (BZ-style) are outside scope. Part (3) proves single-challenge adaptive key-free pre-signature simulation privacy; multi-session simulation follows by standard hybrid composition."
+}
