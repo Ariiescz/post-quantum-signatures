@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact leanSPHINCS/leanXMSS framing hash-input partition: eight classes, lengths 40-96 distinct, parameter iff (formal)",
+  "claim": "Contribution.result is stated over pinned leanVM@b813e679 objects (imports Statement.LeanSphincs and Statement.LeanXmss), zero custom definitions in the root statement and zero hypotheses. It classifies the eight framing hash inputs of leanSPHINCS and leanXMSS jointly. Lengths, for every parameter tuple: keyDerivationInput 44 bytes, framedMessage 45, the PRF_msg input littleEndianBytes 32 secretPrfKey ++ littleEndianBytes 16 optionalRandomness ++ framedMessage 93, each H_msg digest-call input (randomizer, public seed, root, message, big-endian call counter) 84, the WOTS+C encoding addressedHashInput at the encoding domain 68, the leanXMSS seedTag ++ secret key input 40, the randomizer-base thInput at tweakFields 7 0 0 key 96, and the message-digest thInput at the message domain 80. The eight lengths 40, 44, 45, 68, 80, 84, 93, 96 are pairwise distinct, so no input of one class equals an input of another. Inside each class, equality holds iff every parameter is equal: seed and domain; message; PRF key, optional randomness and message; randomizer, public seed, root, message and digest call; public seed, layer, tree, leaf, message digest and encoding counter; secret key; parameter, leaf key, scheme seed and message; parameter, leaf key, message and randomizer. Aggregation: the eight class lengths sum to 550 bytes and every length is attained by every parameter tuple of its class.",
+  "novelty": "Duplication scan 2027-01-01 of MuncleUscles/post-quantum-signatures: newest 600 PR titles (#5552-6151) plus a 2,300-title set scanned by keyword (framedMessage 0, prfMessage 0, keyDerivationInput 0, messageDigestCall 0, hash-input partition 0, framing hash 0, seedTag 0); slug absent from canonical research artifacts and submissions. Nearest: key-expansion frontier (#5887, the 44-byte derivation input injective and separated from PRF_msg only), publicParameterOf input (#4829, the 72-byte leanXMSS parameter-derivation input, deliberately not one of the eight classes here), addressed hash binding (#4636, tweakable-hash equality as truncated Keccak collision with the FORS alias), Address.toBytes injectivity (#4458, address layout alone), own hypertree/FORS index partition (#6052, final merit reject, index addressing deliberately not revisited) and own walkChain lifecycle (#5976, final merit reject). This is the joint partition of all eight framing inputs of both schemes: exact length of each, pairwise length separation across classes, and the full parameter iff inside each class.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5887",
+      "relationship": "Distinct key-expansion record: the 44-byte derivation input is injective in seed/domain and SK.prf/PK.seed are separated from PRF_msg. This classifies that input jointly with the other seven framing inputs of both schemes, with exact lengths and the full parameter iff in each class."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4829",
+      "relationship": "Distinct parameter-derivation record: the 72-byte leanXMSS publicParameterOf input, seed injectivity and separation from deployed tweak domains. That input is not among the eight classes here; this covers the scheme-seed, randomizer-base and message-digest inputs instead."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4636",
+      "relationship": "Distinct addressed-hash binding record: verification/PRF hash equality is a truncated Keccak collision with a sharp FORS alias. This is about the input byte strings themselves before hashing: their exact lengths, cross-class separation and parameter recovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4458",
+      "relationship": "Distinct address record: Address.toBytes injectivity, addressedHashInput prefix-freeness and keygen/hash domain separation. This uses the encoding address as one segment of the 68-byte encoding input and classifies seven further framing inputs across both schemes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/6052",
+      "relationship": "Distinct own index-addressing record (final merit reject): hypertree/FORS index partition. This deliberately leaves index, partition and fold-path surfaces and classifies framing hash inputs instead."
+    }
+  ],
+  "research_direction": "Hash-based signatures: exact leanSPHINCS/leanXMSS framing hash-input partition and parameter rigidity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/tree/b813e6792/formal/Statement",
+        "title": "leanVM Statement: LeanSphincs and LeanXmss (pinned b813e679)",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Defines keyDerivationInput, framedMessage, addressedHashInput, hashDomainFields, bigEndianBytes, seedTag, thInput, tweakFields and littleEndianBytes, whose eight framing inputs the statement classifies; the track pins LeanVM@b813e679.",
+        "priority_evidence": "Checked 2027-01-01 against the pinned Statement sources used for local Lean verification."
+      },
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/205/final",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Background for the framed message, PRF_msg and H_msg inputs of SLH-DSA; the statement itself is about the pinned Lean definitions.",
+        "priority_evidence": "Standard reference for the scheme structure; the statement itself is about the pinned Lean definitions."
+      }
+    ],
+    "discovery_basis": "Fresh-candidate audit 2027-01-01: the index/partition/fold-path family was downgraded after sphincs-index-fors-partition (#6052) flipped to a final merit reject, walkChain lifecycle (#5976) and foldPath frontier (#5846) were final merit rejects, and buildTree influence (#5696) credited only the 150 floor. The title scan shows the framing hash inputs of the two schemes unclassified jointly: no record states the eight exact lengths 40, 44, 45, 68, 80, 84, 93, 96 together, their pairwise separation, or the parameter iff inside the PRF_msg, H_msg call, encoding, scheme-seed, randomizer-base and message-digest inputs. The proof splits each input at its fixed segment lengths and recovers every parameter from little/big-endian segment injectivity, the address segment of the encoding input, and the first address word of the leanXMSS tweak inputs. Duplication scan of the newest 600 track PR titles (#5552-6151) plus a 2,300-title set, and slug absence on canonical research, on 2027-01-01 found no framing hash-input partition record."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sphincs-xmss-framing-hash-input-partition.json",
+    "reproduce": "pnp preflight on the PR (hosted 6-checker Lean verification of research/artifacts/sphincs-xmss-framing-hash-input-partition.json, theorem Contribution.result, imports Statement.LeanSphincs and Statement.LeanXmss)"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: duplication scan of the newest track PR titles, pinned-module inspection, and authoring of the Lean exact framing hash-input partition proof for pinned leanSPHINCS and leanXMSS."
+  },
+  "limitations": "Scope boundary: this classifies the eight framing hash-input byte strings before hashing; it is not a hash-collision, security or correctness statement, and it does not cover the tweakable chain/node/leaf/FORS addressed inputs or the leanXMSS parameter-derivation input, which are separate records. Cross-class separation is by exact length; inside a class the iff recovers every parameter."
+}
