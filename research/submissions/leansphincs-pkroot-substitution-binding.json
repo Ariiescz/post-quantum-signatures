@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanSPHINCS full S-CEO at (q+880)/2^34 via 35-bit PK.root substitution binding in leanVM's adaptive RP SUF-CMA format (formal)",
+  "claim": "In leanVM's own random-permutation SUF-CMA format (Common.SufCma.StronglyUnforgeable, leanVM commit b813e679 as pinned by the track), leanSPHINCS satisfies full exclusive ownership (S-CEO) against any distinct public key PK' ≠ PK at 34 bits up to the full signature limit: SceoRoot.fullSceoBinding34 : StronglyUnforgeable sceoFullScheme Sphincs.signatureLimit 880 34, where sceoFullScheme uses the statement's own keygen and signer (Sphincs.KeyGenerationAndSigning over queryPermutation) with up to Sphincs.signatureLimit = 1,182,000,000 adaptive signing queries and accepts any claim (key, message, signature) with key ≠ pk whose signature was returned by the signer and verifies under key. The new core is the complementary PK.root-substitution theorem SceoRoot.rootBinding35 : StronglyUnforgeable sceoRootScheme Sphincs.signatureLimit 880 35, covering the previously open case claim.key.fields.publicSeed = pk.fields.publicSeed ∧ claim.key.fields.root ≠ pk.fields.root. Underneath is a random-oracle bound ((265000 + Q + 256000·N)(71·L + 72 + N))/2^128 + 2(q + 1758)/2^256 (Q = q + 879, L = 265000 + 207000·N + Q) on crateRoot, transferred via Common.SufCma.stronglyUnforgeable_of_romBoundAdv, and combined with credited #5525's 60-bit PK.seed bound (SceoBits.parameterBinding60) by a union bound over the partition PK' ≠ PK ↔ PK'.seed ≠ PK.seed ∨ (PK'.seed = PK.seed ∧ PK'.root ≠ PK.root).",
+  "novelty": "New: (1) a full-log adaptive ROM reduction for PK.root substitution under the honest PK.seed (crateRoot, loggedGameRoot, Inv', NC_root, DC_root): unlike #4302/#5525 (where PK'.seed ≠ PK.seed keeps every verification query disjoint from honest tweakable hashes), a PK.root-substitution claim shares PK.seed with the honest key, so the proof tracks all non-failed-encoding honest and adversary queries in a unified collision-free log, excludes failed WOTS+C encoding retries from the log while accounting for their retry mass via FORS.Completeness.failMass_encoding_add_le (16,640·δ per layer OTS call), and shows that any winning PK.root-substitution trace forces either a log collision/forward-pointer/completion event (st.bad) or a secret-PRF hit (EsecF', reduced to #4302's Hide.esecF_le). (2) Cache-extension rerun collapsing of expandKey + keygenInternal inside adaptive signing queries (hon_run_rerun), reducing per-signature log growth to ≤ 207,000 and per-signature bad weight to ≤ 256,000·δ, yielding 35-bit security (rootBinding35) with ~40% margin at N = 1,182,000,000. (3) The random-permutation union bound (verify_union_le, fullSceoBinding34) combining rootBinding35 with #5525's parameterBinding60 to close full S-CEO (any PK' ≠ PK) at 34 bits. Reused by name from #4302 and #5525: Claim/SClaim, sceoSubScheme, CFo/tgt/CompA/CompB uniqueness and card lemmas, prEvent_run_bad_le₂₂, Hide.esecF_le, SceoBits.image_card, SceoBits.parameterBinding60, and the SUF-CMA transport lemmas.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4302",
+      "relationship": "Credited base record for PK.seed substitution at 48 bits in leanVM's adaptive RP SUF-CMA format. Its stated limitation ('Only PK.seed substitution: claims whose key keeps the honest PK.seed but changes PK.root are not covered') is the gap closed here. Reused directly as a formal dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5525",
+      "relationship": "Credited refinement sharpening #4302's PK.seed substitution bound from 48 to 60 bits via distinct randomizers (SceoBits.parameterBinding60, SceoBits.image_card). Reused directly as a formal dependency both for the distinct-randomizer pair count and for the full S-CEO union bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4560",
+      "relationship": "Credited deterministic Id-monad root-projection core for PK.root substitution (same PK.seed). Complementary: #4560 proves a deterministic projection property without a probabilistic adversary game, adaptive signing oracle, or random-permutation advantage bound; this record proves the quantitative adaptive RP SUF-CMA probability bound and closes full S-CEO."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/685",
+      "relationship": "Credited leanSPHINCS key binding in a two-phase game that charges honest calls. Different game and proof; not used."
+    },
+    {
+      "reference": "leanEthereum/leanVM@b813e679 Common/SufCma (StronglyUnforgeable, RomBoundAdv, stronglyUnforgeable_of_romBoundAdv), FORS/GraphView/Position, and FORS/Completeness (failMass_encoding_add_le)",
+      "relationship": "Pinned game, random-oracle-to-permutation transfer, input-injectivity lemmas, and WOTS+C encoding-failure mass bound, used directly."
+    }
+  ],
+  "research_direction": "Binding and exclusive-ownership bounds for leanSPHINCS in leanVM's own SUF-CMA format",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4302",
+        "title": "leanSPHINCS exclusive ownership against PK.seed substitution: (q+880)/2^48 up to the signature limit, adaptive SUF-CMA format, RP model (formal)",
+        "authors": [
+          "misaka-eth"
+        ],
+        "relationship": "Explicitly left PK.root substitution (same PK.seed, different PK.root) as an open limitation; this submission proves the quantitative PK.root bound and closes full S-CEO.",
+        "priority_evidence": "Credited record sphincs-pseed-substitution-binding (pr-4302-ba7473712b78-6b67c206931e)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5525",
+        "title": "leanSPHINCS exclusive ownership against PK.seed substitution at (q+880)/2^60: distinct randomizers sharpen credited #4302's 48 bits (formal)",
+        "authors": [
+          "misaka-eth"
+        ],
+        "relationship": "Provides the 60-bit PK.seed half of the full S-CEO union bound and the distinct-randomizer pair-count lemma.",
+        "priority_evidence": "Credited record leansphincs-pseed-substitution-binding-60-bits (pr-5525-29aee063dc28-b81be99f7c31)."
+      }
+    ],
+    "discovery_basis": "Checked credited records and recent PRs on MuncleUscles/post-quantum-signatures (research branch 2e814ca): #4302 and #5525 cover only PK.seed substitution, while #4560 proves only a deterministic Id-monad root-projection lemma without an adaptive probabilistic advantage bound. No record closes the quantitative PK.root substitution probability bound or full S-CEO in leanVM's StronglyUnforgeable format."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-pkroot-substitution-binding.json",
+    "reproduce": "Run pnp check research/submissions/leansphincs-pkroot-substitution-binding.json --lean on the pinned Policy v7 verifier. Selected theorem: SceoRoot.fullSceoBinding34 (combining SceoRoot.rootBinding35 with #5525's SceoBits.parameterBinding60)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-4302-ba7473712b78-6b67c206931e",
+      "use": "Imports Claim/SClaim, sceoSubScheme, CFo/tgt/CompA/CompB uniqueness and cardinality lemmas, prEvent_run_bad_le₂₂, Hide.esecF_le, and the SceoSub transport/cost lemmas.",
+      "importance": "Essential: provides the shared scheme/claim types, deterministic collision/completion helpers, secret-hiding transfer, and RP transport infrastructure."
+    },
+    {
+      "id": "pr-5525-29aee063dc28-b81be99f7c31",
+      "use": "Imports SceoBits.image_card (distinct-randomizer pair-count bound) and SceoBits.parameterBinding60 (60-bit PK.seed substitution bound for the full S-CEO union bound).",
+      "importance": "Essential: supplies the PK.seed half of fullSceoBinding34 and the sharp pair-count lemma used in honBad_prob_le/advBad_prob_le."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x318845423d544183fC850B8b5186A5595DD0671F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Fauzan Hidayatulloh (cruzlxyz) with an AI agent: formulated the full-log adaptive ROM reduction for PK.root substitution and the full S-CEO union bound, proved both in Lean 4 over #4302 and #5525, and locally kernel-checked the artifact.",
+    "agent": {
+      "harness": "grok-bot"
+    }
+  },
+  "limitations": "The 35-bit PK.root bound (and hence 34-bit full S-CEO bound) is limited by the honest-query log size L ≈ 207,000·N at N = 1,182,000,000 (~2.45×10^14) squared against 2^128 because honest queries share PK.seed with the forged claim and are tracked in the unified collision-free log; a tighter bound would require separating honest-tree collision events from adversary completion queries or restricting to domain-separated collision pairs. Random-permutation model via leanVM's pinned indifferentiability transfer; classical adversaries only (no quantum ROM)."
+}
