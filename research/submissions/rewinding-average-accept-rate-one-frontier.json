@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact top endpoint of the pinned VCVio average acceptance rate: average rate one iff every challenge-vector entry accepts almost surely (formal)",
+  "claim": "Contribution.result proves in Lean 4.36.0 over pinned VCVio rewinding (import VCVio.CryptoFoundations.Rewinding.FinderBridge; dependencies []) the exact top endpoint of the average acceptance rate of a random Boolean acceptance function on complete challenge vectors. For every finite round type R, challenge family C with finite fibres, a nonempty space of complete challenge vectors, and every ProbComp F of acceptance functions, averageAcceptRate F = 1 if and only if for every complete challenge vector c the entry marginal (fun f => f c) <$> F accepts with probability exactly 1. No missing mass and no single rejecting entry can be hidden by averaging over challenge vectors: a black-box finder guarantee phrased through the average acceptance rate of frozen reruns reaches the perfect endpoint exactly when every frozen-rerun entry is almost surely accepting.",
+  "novelty": "Upstream FinderBridge defines averageAcceptRate, proves averageAcceptRate_eq_of_marginals (the average over challenge vectors of entry marginals) and transfers IsFinder success/cost bounds through it, but never classifies when the average attains an endpoint. Prior rewinding work is distinct: threshold support classification (#6083 credited) concerns reachable child multisets, eager-table enumeration invariance (#6112 in judging) concerns joint table law, and coordinate-fork finder results (#5157/#5288) concern a specific finder error. The new step is the exact iff at the perfect endpoint, proved by converting the marginal-average formula through ENNReal division and a finite-sum endpoint argument, with the nonempty challenge-vector hypothesis shown essential by the statement shape.",
+  "prior_art": [
+    {
+      "reference": "VCVio pinned CryptoFoundations.Rewinding.FinderBridge: averageAcceptRate, averageAcceptRate_eq_of_marginals, IsFinder.average_success (pinned upstream)",
+      "relationship": "Defines the average rate and its marginal formula plus finder bounds; no endpoint classification."
+    },
+    {
+      "reference": "GitHub PR #6083 threshold-round support exact classification (merged, credited)",
+      "relationship": "Reachable threshold children; no average acceptance rate."
+    },
+    {
+      "reference": "GitHub PR #6112 eager-table enumeration invariance (open, in judging)",
+      "relationship": "Joint table law invariance; no average-rate endpoint."
+    },
+    {
+      "reference": "GitHub PR #5157/#5288 coordinate-fork finder error (closed)",
+      "relationship": "Specific finder error floor; no averageAcceptRate endpoint iff."
+    }
+  ],
+  "research_direction": "Exact endpoints of averaged acceptance rates for black-box finders against frozen Sigma-prover reruns in Fiat-Shamir extraction.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2027-01-01: GitHub averageAcceptRate 0 PRs, IsFinder 2 (#5157/#5288), acceptRate 2 distinct; local submissions/reserves grep averageAcceptRate only a discovery note. Discarded seededFork support #4163 duplicate, HashAndSign partition #4000, PartialVec common-extension #3469, aggregate/withPost/TimeLock crowded, BLS/Schnorr/eager families in judging, least-error/TV/bad-event dead families."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rewinding-average-accept-rate-one-frontier.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON; locally the assembled import plus source compile with Lean 4.36.0 (EthLib lake env, trust 0), axioms within propext/Classical.choice/Quot.sound, pp.all about 1.7KB."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified that upstream averageAcceptRate has a marginal-average formula and finder bounds but no endpoint classification, formulated the exact top-endpoint iff under nonempty challenge vectors, and proved it via ENNReal division plus a finite-sum endpoint argument, screening size, triviality and anchoring before claiming."
+  },
+  "limitations": "Only the top endpoint 1 is classified, for a nonempty finite challenge-vector space; no claim is made about intermediate average rates or about any specific finder attaining the endpoint."
+}
