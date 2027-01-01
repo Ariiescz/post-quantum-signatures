@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact endpoint of pinned VCVio verifyProb: equals one iff every challenge-vector marginal accepts a.s. (formal)",
+  "claim": "Contribution.result proves in Lean 4.36.0 over pinned VCVio coordinate extraction (import VCVio.CryptoFoundations.CoordinateFork.Extraction; dependencies []) the exact endpoint classification of SigmaProtocol.verifyProb. For every Sigma protocol, statement, and distribution P of prover first messages with complete response tables, verifyProb equals 1 if and only if for every challenge vector c the marginal acceptance probability over P at c equals 1. The proof identifies verifyProb with the average of the challenge-vector marginals via the upstream lintegral form, then uses that each marginal is at most 1. This is the mu = 1 regime consumed by coordinate-wise witness extraction: perfect verification probability leaves no averaging slack and forces almost-sure acceptance at every single challenge vector.",
+  "novelty": "Upstream defines verifyProb, proves verifyProb_eq_lintegral and the extraction bound sub_div_le_prEvent_extracted_coordExtractCommit, but never classifies the endpoint verifyProb = 1 or relates it to per-challenge-vector marginals. Prior coordinate-fork work is distinct: forkSuccOf success/frontier results concern the good-set extractor success, and rewinding finder averageAcceptRate concerns a random acceptance function, not the Sigma prover table law. The new step is the exact iff between the averaged verification probability attaining 1 and every challenge-vector marginal attaining 1.",
+  "prior_art": [
+    {
+      "reference": "VCVio pinned CryptoFoundations.CoordinateFork.Extraction: verifyProb, verifyProb_eq_lintegral, coordExtractCommit (pinned upstream)",
+      "relationship": "Defines verifyProb and its lintegral form and extraction bound; no endpoint or marginal classification."
+    },
+    {
+      "reference": "GitHub PR #4584 coordinate-fork success exact frontier (closed)",
+      "relationship": "forkSuccOf good-set success frontier; not verifyProb of a Sigma prover table."
+    },
+    {
+      "reference": "GitHub PR #6032 coordinate extraction success equals fork (closed)",
+      "relationship": "Extractor success probability identity; no verifyProb endpoint."
+    }
+  ],
+  "research_direction": "Exact mu = 1 endpoint for coordinate-wise Sigma witness extraction.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2027-01-01: GitHub verifyProb 0, coordExtractCommit 0 in post-quantum-signatures; local submissions and reserves grep verifyProb 0. Discarded aggregate length, TimeLock saturation, forkSuccOf crowded, Sigma unique-response/HVZK merit-rejected, Radix fiber, checksum, vector commitment and Sync families."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/coordinate-verify-prob-one-frontier.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON; locally the assembled import plus source compile with Lean 4.36.0 (EthLib lake env, trust 0), axioms within propext/Classical.choice/Quot.sound, pp.all about 2.2KB."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified that upstream verifyProb has a lintegral form and extraction bound but no endpoint classification, formulated the exact iff against every challenge-vector marginal, and proved it by averaging marginals and bounding each by one, screening size, triviality and anchoring before claiming."
+  },
+  "limitations": "The classification is at the endpoint value 1 only; it does not price near-one verification probability or extractor success below the endpoint. Challenge alphabet is nonempty and finite, as in the upstream coordinate-fork setting."
+}
