@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Complete-bipartite Pruefer checksum OTS exact frontier: K_{18,18} slice reaches 2^128 at 34 chains cap 17, K_{17,17} cannot",
+  "claim": "For the generalized Pruefer codebook of the complete bipartite graph K_{18,18} (two blocks of 17 digits, each digit in 0..17, read as 34 hash chains of cap 17), some checksum slice T <= 289 contains at least 2^(2*Sphincs.chainCount) = 2^128 codewords at the pinned leanSPHINCS chain count Sphincs.chainCount = 64; codewords in the slice are pairwise incomparable (pointwise <= forces equality), and signer work plus verifier work is exactly 578 chain steps on every codeword (544 signature bytes at 16 bytes per chain, against 64 pinned leanSPHINCS chains). The next smaller complete bipartite codebook K_{17,17} (32 chains of cap 16) has every checksum slice strictly below 2^128, so 18 is the exact diagonal threshold.",
+  "novelty": "Closest prior: credited cayley-spanning-tree-ots-frontier / PR #2218 Pruefer-sequence OTS ((a+2)^a codewords, checksum antichain, work 756 at 28 chains) is the complete-graph Pruefer codebook, one block of digits with cap a+1; no complete-bipartite / generalized Pruefer codebook (two digit blocks, caps b-1 and a-1) appears in the track. Dedup 2027-01-01: PR search (open and closed, metadata only) for complete bipartite spanning tree, bipartite Prufer, K_{18,18} signature and spanning tree checksum antichain returned 0; slug 404 on research submissions and artifacts. The diagonal threshold is exact: K_{18,18} reaches 2^128 by the pigeonhole bound 18^34/579 >= 2^128 with complement symmetry giving T <= 289, while K_{17,17} fails for every T by the prefix bound 17^31 < 2^128. Root theorem references pinned Sphincs.chainCount directly.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2218 (closed), cayley-spanning-tree-ots-frontier (credited)",
+      "relationship": "Complete-graph Pruefer-sequence OTS frontier. One digit block; the complete-bipartite two-block codebook and its diagonal threshold are not stated there."
+    },
+    {
+      "reference": "EthLib@7e6e4b91 Statement.LeanSphincs: Sphincs.chainCount = 64",
+      "relationship": "Pinned leanSPHINCS chain count anchoring the 128-bit level 2*chainCount and the chain-count comparison."
+    }
+  ],
+  "research_direction": "Exact diagonal threshold for complete-bipartite Pruefer checksum one-time signature encodings at 128 bits.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib (Statement.LeanSphincs Sphincs.chainCount, pinned in post-quantum-signatures Policy v7)",
+        "title": "leanSPHINCS chain count",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Pinned parameter read at the Policy v7 pin.",
+        "priority_evidence": "post-quantum-signatures .open-math/open-policy.json (Policy v7, EthLib@7e6e4b91)."
+      }
+    ],
+    "discovery_basis": "Generalized Pruefer sequences of K_{a,b} are two digit blocks (a-1 digits below b, b-1 digits below a). On the diagonal a=b, the checksum slices partition a^(2a-2) sequences into 2(a-1)^2+1 slices, so some slice has at least a^(2a-2)/(2(a-1)^2+1) codewords; this first reaches 2^128 at a=18 (18^34/579), complement symmetry moves the slice to T <= 289, and at a=17 every slice is at most 17^31 by fixing the first 31 digits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-bipartite-prufer-checksum-ots-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/pq-bipartite-prufer-checksum-ots-exact-frontier.json; locally the B_test-wrapped assembly (import Init + EthLib.Cryptography.Proofs.HashSignatures + Mathlib.Data.Fintype.Card + Mathlib.Combinatorics.Pigeonhole + namespace B_test + source) compiles under Lean 4.36.0 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact diagonal threshold for complete-bipartite Pruefer checksum OTS encodings: K_{18,18} has a checksum slice with at least 2^128 pairwise incomparable codewords and total work 578, K_{17,17} has no such slice."
+  },
+  "limitations": "The theorem counts checksum slices of the generalized Pruefer digit codebook (34 digits in 0..17, resp. 32 digits in 0..16); it does not reprove the generalized Pruefer bijection to spanning trees of K_{18,18}, and the slice T is existential (T <= 289), not a closed-form digit sum. Signature bytes assume 16-byte chain values as in the pinned schemes."
+}
