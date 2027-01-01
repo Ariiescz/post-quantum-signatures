@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Evaluated-cardinality frontier for OptimalOTS DAG schemes: touched-node count separated from verifier hash work (formal)",
+  "claim": "For the pinned OptimalOTS.Dag.Graph/Scheme (OptimalOTS@8b140a99): (1) For any disclosure set A, (evaluated A).card <= graph size, evaluated A is disjoint from A, and card = size forces A empty with every node visited. (2) Any set T of hash nodes inside evaluated A satisfies T.card <= reconstructCost A, since each hash costs at least one. (3) Fan-in spectrum: for every n and 1 <= c <= 11 there is a scheme of size n+2 and keygenCost c with revealBits 0 and verifyCost idxCost + c at every index, yet (evaluated (sets j)).card = n+2, so touched-node count is unbounded at fixed hash work. (4) Chain spectrum: for every 1 <= k <= keygenBudget there is a scheme of size k+1 and keygenCost k with verifyCost idxCost + k and evaluated cardinality k+1, the opposite regime where nearly every touched node is a paid hash. Evaluated cardinality therefore measures ancestor-frontier shape, not the verifier hash bill. No parameter tuple is claimed and no FORS predicate is used.",
+  "novelty": "Searched 2027-01-01, GitHub PRs (open+closed+merged) in MuncleUscles/post-quantum-signatures: slug exact 0, 'evaluated cardinality frontier optimalots' 0, 'fan-in det optimalots dag evaluated' 0, 'evaluated set size reconstructCost optimalots' 0, 'card evaluated dag scheme optimalots' 0, 'ancestor chain depth OptimalOTS' 0, 'hidden source OptimalOTS scheme' 0; search validated by 'reveal-cost barrier' finding open PR #6117. A disclosure-monotonicity concept was discarded in this prep because closed PR #3289 already states that enlarging a cut never raises reconstruction cost and never lowers revealed bits; shared-parent results (#2964) price parent sharing, not evaluated cardinality. Node-kind census counts kinds, verify-keygen gap compares verifyCost with total keygenCost, reveal-cost barrier prices disclosed parents; none separates evaluated-set cardinality from reconstructCost with fan-in and chain spectra. Repeat fresh duplicate search immediately before submit.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3289 Exact OptimalOTS DAG disclosure-cut tradeoff (closed)",
+      "relationship": "Enlarging a disclosure cut never raises reconstruction cost and never lowers revealed bits; here the quantity is evaluated-set cardinality versus hash work, with maximal-cardinality characterisation and fan-in/chain spectra."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2964 OptimalOTS shared-parent threshold exact frontier (closed)",
+      "relationship": "Size/edge counts force parent sharing; here a deterministic fan-in node makes evaluated cardinality unbounded at fixed reconstructCost, with no sharing claim."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #6117 Reveal-cost barrier frontier for OptimalOTS DAG schemes (open)",
+      "relationship": "Disclosed parents cap node cost at 11 with exact reveal spectra; here reveal is zero in the fan-in spectrum and the separation is touched-node count versus verifier hash work."
+    }
+  ],
+  "research_direction": "OptimalOTS DAG evaluated-cardinality frontier: touched-node count separated from verifier hash work, fan-in and chain spectra",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99/formal/OptimalOTS/Dag.lean",
+        "title": "The DAG signature contract (OptimalOTS.Dag)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned Graph/Visited/evaluated/reconstructCost/nodeCost/keygenCost/Scheme/verifyCost quantified over; no proof taken from it.",
+        "priority_evidence": "OptimalOTS@8b140a99 is the pin named in merged track submissions at search time 2027-01-01 (Lean 4.36.0)."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99/formal/OptimalOTS/Model.lean",
+        "title": "OptimalOTS model constants and query cost",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned keygenBudget used in the chain spectrum bound.",
+        "priority_evidence": "Same OptimalOTS@8b140a99 pin as the Dag contract."
+      }
+    ],
+    "discovery_basis": "Searched 2027-01-01 GitHub PRs (no rival for this concept; see novelty) and audited the local bench against merged/rejected/submitted families, discarding a monotonicity concept already covered by closed PR #3289. Proof: evaluated/disclosure disjointness and union cardinality for the size bound and maximal characterisation, hash nodes cost at least one by kind case split for the subset bound, a fan-in witness (n deterministic leaves under a deterministic node of length 512*(c-1) under a hash root) touching every node at hash work c, and a hash-chain witness touching k+1 nodes at hash work k. Exact-import compile against a structural OptimalOTS.Dag shim and triviality probe (0/4 conjunctions closed by fixed tactics) run 2027-01-01. Statement kept slim after the #5992 canonical-size rejection."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-dag-evaluated-cardinality-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/optimalots-dag-evaluated-cardinality-frontier.json --lean, or the hosted preflight on the PR for the 6-checker verification."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65ba277cC12aE05035f28F285C969714f00c6474",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Statement selection, Lean proof, duplicate search and packaging by the contributor agent for this wallet; no other contributor work claimed."
+  },
+  "limitations": "Cardinality/cost separation only: no forgery/security bound. The fan-in spectrum attains hash work c only for 1 <= c <= 11 with zero reveal; the chain spectrum attains the opposite regime up to keygenBudget. Evaluated cardinality counts touched nodes, not memory or time in any concrete verifier implementation."
+}
