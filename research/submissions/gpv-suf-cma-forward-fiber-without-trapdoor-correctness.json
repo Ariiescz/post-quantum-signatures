@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "GPV hash-and-sign SUF-CMA from forward fiber mass, without trapdoor correctness or regularity",
+  "claim": "GpvSufFiber.result (no dependency, pinned VCVio@de1c84d6) proves strong unforgeability (SUF-CMA) of VCVio's GPVHashAndSign (GPVHashAndSign/Basic.lean line 122) in its classical random-oracle runtime without trapdoor correctness (CorrectAt) and without regularity. For every preimage sampleable function P, key relation hr, public forward sampler F, weights a, b, kappa <= 1 and SUF-CMA adversary A with at most s signing and h hash queries on every generated key, with a finite salt type S: w * strongUnforgeableAdvantage (runtime M S) A <= C + E_keys[s * deltaS + (h + 1) * eta] + w * salt, where w = a^s * b^(h+1) * kappa, C is the collision advantage of VCVio's reduction (CollisionTelescope.lean line 81) on appendForgeQuery of A with sampler F, salt = sum_{j<s} (h + j)/|S|, and eta is #5827's forward-fiber defect, with U the uniform law on Y. deltaS(pk, sk) = sum over (y, x) of (a * U(y) * Pr[trapdoorSample pk sk y = x] - Pr[x' <- F pk : (eval pk x', x') = (y, x) and isShort x'])_+ is #5827's joint signing defect counting only F's short outputs.\nThis closes the gap #5783's limitations name (\"Parts 1-3 assume exact CorrectAt on generated keys ... and Part 1 also assumes exact joint regularity\"): SUF-CMA for GPV with an imperfect sampler. When the trapdoor sampler returns only short vectors (as a signer with a norm check does), deltaS equals #5827's delta term by term (immediate from the definitions, not a conjunct), so strong unforgeability then costs exactly #5827's EUF-CMA bound.",
+  "novelty": "New: (1) the strong forgery that reuses a signed salt with a different preimage, charged without CorrectAt: at the signing query the prefix weight of such a forgery rises from kappa to the collision indicator only when the simulated preimage is short, so the signing step is transported against F's short joint mass (deltaS in place of #5827's delta); (2) a real game logging signed (message, salt, preimage) triples with the salt-collision flag, identified with the pinned SUF-CMA experiment. Reused and adapted from credited sources (playfaculty): #5827's prefix-weight induction, hash-miss transport and eta (its weight counts every output on a signed message as a loss, so it gives EUF-CMA only); #5783's logged run of the pinned experiment, whose same-salt branch rests on CorrectAt. Upstream's salt-collision bound is used unchanged.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/Basic.lean",
+      "relationship": "Pinned upstream: GPVHashAndSign, CorrectAt, Regularity and collisionFindingAdvantage; the reduction (CollisionTelescope.lean) and appendForgeQuery (AppendQuery.lean) used unchanged."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5827",
+      "relationship": "Credited (475), playfaculty: the same bound for EUF-CMA with #5827's delta. Its proof is adapted here; its weight makes every signed message a loss, so it says nothing on SUF-CMA."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5783",
+      "relationship": "Credited (475), playfaculty: SUF-CMA under exact CorrectAt and joint regularity; its limitations name the gap closed here. Its logged-run identification is adapted."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5012",
+      "relationship": "Credited, another author: parallel-QROM SUF-CMA of salted GPV in its own abstract model, with a regular reference sampler and total-variation or Renyi lifts; not the pinned scheme."
+    }
+  ],
+  "research_direction": "Security reductions for lattice hash-and-sign (GPV, Falcon-type) signatures under imperfect samplers",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/5827",
+        "title": "GPV EUF-CMA from forward fiber mass without exact regularity or perfect sampler correctness",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Credited EUF-CMA record whose defect argument is carried here to strong unforgeability.",
+        "priority_evidence": "Merged on the post-quantum-signatures research branch before 2027-01-01."
+      }
+    ],
+    "discovery_basis": "PRs of every state up to #6130 and all credited records searched on 2027-01-01 (GPV, CorrectAt, SUF-CMA, strong unforgeability, sampler defect, regularity): no GPV SUF-CMA record without CorrectAt."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gpv-suf-cma-forward-fiber-without-trapdoor-correctness.json",
+    "reproduce": "Run pnp check research/submissions/gpv-suf-cma-forward-fiber-without-trapdoor-correctness.json --lean on the pinned Policy v7 verifier. Imports VCVio.CryptoFoundations.GPVHashAndSign.AppendQuery and VCVio.ProgramLogic.Unary.HoareTriple; the selected theorem is GpvSufFiber.result; no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "A Claude Opus agent working for the submitter designed the short-mass signing step and the triple-logging game and proved GpvSufFiber.result; portions adapted from #5827 and #5783 (CC0-1.0 OR MIT OR Apache-2.0, playfaculty)."
+  },
+  "limitations": "Classical single-key random-oracle model, not the quantum one. The bound is conditional on C and the defect terms: no sampler accuracy, collision hardness or Falcon instance is proved (VCVio's LatticeCrypto cannot be imported under the track policy), and it is vacuous when w = 0 or the defects are large. deltaS exceeds #5827's delta only through real signatures that are not short. No FORS predicate or byte and gas model applies; the tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, N/A, N/A, N/A, s) for every s, 2^16 and 2^20 included."
+}
