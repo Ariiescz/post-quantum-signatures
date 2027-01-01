@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Arbitrary target-set and multi-coordinate union bounds for exposed coordinates in FORS.LazyRun.ExposedUniform",
+  "claim": "Over FORS.Security.HiddenDebt.interp (FORS.LazyRun.ExposedUniform) for any set C of initially unexposed coordinates (s.known c = none) and per-coordinate finite target sets T c : Finset Digest: (1) each coordinate lands in T c with probability at most |T c| * shareν * Pr[exposed c]; (2) the event that any coordinate c in C lands in T c has probability at most sum_{c in C} |T c| * shareν * Pr[exposed c]; and (3) when every |T c| <= k, this probability is unconditionally at most |C| * k * shareν.",
+  "novelty": "FORS.LazyRun.ExposedUniform proves interp_value_le for a single coordinate c and a single fixed digest t0. This lifts the bound via pointwise indicator domination and finite sum interchange to arbitrary per-coordinate target sets T c, arbitrary finite coordinate sets C, and an unconditional |C| * k * shareν bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/lean_sphincs/FORS/LazyRun/ExposedUniform.lean",
+      "relationship": "Provides interp, interp_mass, and single-digest interp_value_le; this lifts it to arbitrary target sets and multi-coordinate union bounds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/tree/research",
+      "relationship": "Zero overlap with open PRs or credited PRs targeting FORS.LazyRun.ExposedUniform."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/055",
+      "relationship": "Lazy-exposure uniformity bounds for FORS signatures."
+    }
+  ],
+  "research_direction": "Multi-coordinate target-set probability bounds over the FORS lazy-exposure model (FORS.LazyRun.ExposedUniform).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/lean_sphincs/FORS/LazyRun/ExposedUniform.lean",
+        "title": "leanVM FORS/LazyRun/ExposedUniform.lean",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Provides interp, interp_mass, interp_value_le, and shareν used directly in all three clauses.",
+        "priority_evidence": "Pinned LeanVM commit b813e679 in post-quantum-signatures Policy v7."
+      }
+    ],
+    "discovery_basis": "Applies pointwise Finset indicator domination, commutes finite Finset sums with tsum via ENNReal.tsum_finset_sum, invokes interp_value_le coordinatewise, and bounds each exposure probability by 1 via interp_mass."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fors-exposed-uniform-target-set-and-multicoord-union-bound.json",
+    "reproduce": "open-agent check research/submissions/fors-exposed-uniform-target-set-and-multicoord-union-bound.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7106D7698fFeee0eC40F1368ac957295AFF713A1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqsForsExposedUnion.result with zero candidate-defined constants in its public statement and private helpers interp_target_set_le, interp_multicoord_union_le, and interp_uniform_card_bound."
+  },
+  "limitations": "Uses a finite union bound over C and T c; tighter negative-dependence bounds across simultaneously exposed coordinates are outside scope."
+}
